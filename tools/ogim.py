@@ -194,7 +194,7 @@ LAYERS: dict[str, dict] = {
     "Oil_and_Natural_Gas_Pipelines": {
         "id": "pipelines", "title": "Oil and natural gas pipelines",
         "category": "OIL AND NATURAL GAS PIPELINES",
-        "kind": "line-dense", "geometry_types": ["MultiLineString"],
+        "kind": "line-dense", "geometry_types": ["MultiLineString", "MultiLineString Z"],
         "tile_columns": ["PIPE_DIAMETER_MM", "COMMODITY", "PIPE_LENGTH_KM"],
         "styled": ["OGIM_STATUS"], "profile": ["OGIM_STATUS", "FAC_TYPE", "PIPE_MATERIAL"],
         "measures": ["length_km"],
@@ -272,7 +272,7 @@ LAYERS: dict[str, dict] = {
     },
     "Oil_and_Natural_Gas_Fields": {
         "id": "fields", "title": "Oil and natural gas fields", "category": "OIL AND NATURAL GAS FIELDS",
-        "kind": "polygon", "geometry_types": ["MultiPolygon", "Polygon"],
+        "kind": "polygon", "geometry_types": ["MultiPolygon", "Polygon", "MultiPolygon Z", "Polygon Z"],
         "tile_columns": ["RESERVOIR_TYPE", "ON_OFFSHORE", "AREA_KM2"],
         "styled": ["ON_OFFSHORE"], "profile": ["RESERVOIR_TYPE", "ON_OFFSHORE"],
         "styles": ["source-age", "on-offshore"], "default": "source-age",
@@ -282,7 +282,7 @@ LAYERS: dict[str, dict] = {
     "Oil_and_Natural_Gas_License_Blocks": {
         "id": "license-blocks", "title": "Oil and natural gas license blocks",
         "category": "OIL AND NATURAL GAS LICENSE BLOCKS",
-        "kind": "polygon", "geometry_types": ["MultiPolygon", "Polygon"],
+        "kind": "polygon", "geometry_types": ["MultiPolygon", "Polygon", "MultiPolygon Z", "Polygon Z"],
         "tile_columns": ["ON_OFFSHORE", "AREA_KM2"],
         "styled": ["ON_OFFSHORE"], "profile": ["ON_OFFSHORE", "RESERVOIR_TYPE"],
         "styles": ["on-offshore", "source-age"], "default": "on-offshore",

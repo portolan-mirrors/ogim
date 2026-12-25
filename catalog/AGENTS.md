@@ -108,4 +108,4 @@ Nineteen collections under the root, each with its `collection.json`, `README.md
 of guide; the eighteen map collections add styles in `styles/` and a thumbnail. Assets resolve
 relative to the object that lists them; the root and each collection carry an absolute `self`
 link. When a sync replaces a data file with one from a newer OGIM version, the previous file stays
-at `<collection>/versions/<version>/` and appears as an asset with the role `archive`.
+at `<collection>/versions/<sync time>/` and appears as an asset with the role `archive`.

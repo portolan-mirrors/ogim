@@ -272,6 +272,9 @@ def table_columns(cid: str, r: dict) -> list[dict]:
             desc = (f"The {', '.join(r['geometry_types'])} geometry, WKB, in OGC:CRS84 "
                     "(longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), "
                     "unchanged.")
+            if any(t.endswith(" Z") for t in r["geometry_types"]):
+                desc += (" Some geometries carry a Z coordinate, copied as published; EDF's "
+                         "README does not describe it.")
         elif name == "bbox":
             desc = ("Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), "
                     "for fast spatial filters.")
@@ -450,7 +453,7 @@ def provenance(cid: str, r: dict, rep: dict, up: dict) -> str:
             f"GeoPackage `last_change` is {r['gpkg_last_change']}.\n"
             f"- Conversion: [`tools/build_data.py`]({REPO}/blob/main/tools/build_data.py), with "
             "DuckDB's GDAL reader. Values copied unchanged; the GeoPackage row id `fid` dropped "
-            f"(`OGIM_ID` is the key){conv}\n"
+            f"(`{'SRC_ID' if cid == ogim.CATALOG_ID else 'OGIM_ID'}` is the key){conv}\n"
             f"- Metadata last regenerated: {up['checked']}. A weekly job asks Zenodo for a newer "
             f"OGIM version ([`tools/sync.py`]({REPO}/blob/main/tools/sync.py)).\n")
 
@@ -467,7 +470,11 @@ def sources_section(r: dict) -> str:
     if len(rows) > 12:
         rest = sum(x[3] for x in rows[12:])
         more = (f"\n\n{len(rows) - 12} more source combinations hold the other {rest:,} records; "
-                "the agent guide's source query lists them all.")
+                "the agent guide's source recipe counts records per source.")
+    gone = r.get("source_ids_not_in_catalog", 0)
+    if gone:
+        more += (f"\n\n{gone} of the `SRC_REF_ID` values in this layer are not in the "
+                 "data-catalog table.")
     return ("## Sources and dates\n\nWhere the records come from, measured at build time: "
             "`SRC_REF_ID` joined to the [data-catalog](../data-catalog/README.md) collection, "
             "and the range of `SRC_DATE` (the publication date of the original source) in each "
@@ -651,8 +658,7 @@ WITH r AS (
 SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
 FROM r LEFT JOIN read_parquet('{cat}') c ON c.SRC_ID = r.id
 GROUP BY ALL
-ORDER BY records DESC
-LIMIT 10;
+ORDER BY records DESC;
 ```
 
 `OGIM_ID` is unique in this collection.

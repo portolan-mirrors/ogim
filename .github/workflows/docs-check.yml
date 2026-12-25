@@ -2,7 +2,8 @@ name: Docs check
 
 # Run every documented query and claim check in catalog/**/*.md against the
 # published bucket, run rashid on the published catalog, and check that the
-# bucket matches main. Weekly, because upstream has not changed since 2021, and
+# bucket matches main. Weekly, to catch bucket or documentation drift soon after a
+# sync (EDF publishes a new OGIM version every few months), and
 # on demand. A failure opens (or comments on) one issue.
 
 on:

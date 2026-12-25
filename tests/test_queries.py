@@ -9,9 +9,6 @@ claim (git-backed-catalog skill, "Test the documented queries and claims").
 The queries read the published URLs. Set QUERY_DATA_DIR to a local build
 (for example ../ogim-work/publish) to run them against local files
 before publishing; the public base URL is then rewritten to that directory.
-With QUERY_LOCAL_COLLECTIONS (comma-separated ids) as well, only those
-collections are read locally and the rest from the bucket: the sync job's
-partial rebuilds set it.
 
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows
@@ -58,32 +55,23 @@ def claims():
             yield md.relative_to(ROOT), m.group(1).strip()
 
 
-def localise(sql: str, local: str | None, only: set[str] | None) -> str:
-    """Point the bucket URLs of a query at QUERY_DATA_DIR. With
-    QUERY_LOCAL_COLLECTIONS set, only those collections' URLs move (a partial
-    rebuild has only them locally; the rest stay on the bucket, unchanged).
-    The path is escaped for a SQL string literal."""
+def localise(sql: str, local: str | None) -> str:
+    """Point the bucket URLs of a query at QUERY_DATA_DIR, escaped for a SQL
+    string literal."""
     if not local:
         return sql
-    base = str(Path(local).resolve()).replace("'", "''") + "/"
-    if only is None:
-        return sql.replace(PUBLIC, base)
-    for cid in sorted(only):
-        sql = sql.replace(f"{PUBLIC}{cid}/", f"{base}{cid}/")
-    return sql
+    return sql.replace(PUBLIC, str(Path(local).resolve()).replace("'", "''") + "/")
 
 
 def main() -> int:
     local = os.environ.get("QUERY_DATA_DIR")
-    only_env = os.environ.get("QUERY_LOCAL_COLLECTIONS")
-    only = {c for c in only_env.split(",") if c} if only_env is not None else None
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs")
     failures = 0
     n = 0
     for path, sql, before in blocks():
         n += 1
-        sql = localise(sql, local, only)
+        sql = localise(sql, local)
         try:
             # DuckDB parses the block itself, so a ';' inside a string or a
             # comment is fine; the result is that of the last statement.
@@ -129,7 +117,7 @@ def main() -> int:
                       f"record {built}: re-measure the sentence and its check")
                 failures += 1
             continue
-        sql = localise(sql, local, only)
+        sql = localise(sql, local)
         try:
             rows = con.execute(sql).fetchall()
         except Exception as exc:  # noqa: BLE001

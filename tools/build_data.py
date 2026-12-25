@@ -108,6 +108,8 @@ def fetch(work: Path, upstream: dict, fresh: bool = False) -> Path:
     url = f["url"]
     for attempt in range(6):
         have = tmp.stat().st_size if tmp.exists() else 0
+        if have >= f["size"]:
+            break  # complete (or too long): the MD5 check below decides
         headers = {"User-Agent": ogim.USER_AGENT}
         if have:
             headers["Range"] = f"bytes={have}-"
@@ -118,7 +120,6 @@ def fetch(work: Path, upstream: dict, fresh: bool = False) -> Path:
                 mode = "ab" if have and r.status == 206 else "wb"
                 with tmp.open(mode) as out:
                     shutil.copyfileobj(r, out, 1 << 22)
-            break
         except urllib.error.HTTPError as exc:
             if exc.code not in (403, 429) or attempt == 5:
                 raise
@@ -126,12 +127,25 @@ def fetch(work: Path, upstream: dict, fresh: bool = False) -> Path:
             pause = int(wait) if wait and wait.isdigit() else 60 * 2 ** attempt
             print(f"HTTP {exc.code}; waiting {pause} s", flush=True)
             time.sleep(pause)
+            continue
         except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
             if attempt == 5:
                 raise
             print(f"{exc}; retrying in 60 s", flush=True)
             time.sleep(60)
-    got_size, got = tmp.stat().st_size, md5(tmp)
+            continue
+        # A connection closed early ends the copy without an error: keep the
+        # part and resume it with a Range request.
+        if tmp.stat().st_size < f["size"]:
+            if attempt == 5:
+                break
+            print(f"short read ({tmp.stat().st_size:,} of {f['size']:,} bytes); resuming",
+                  flush=True)
+    got_size = tmp.stat().st_size if tmp.exists() else 0
+    if got_size < f["size"]:
+        raise SystemExit(f"{f['key']}: {got_size:,} of {f['size']:,} bytes after six "
+                         f"attempts; {tmp} is kept, run again to resume")
+    got = md5(tmp)
     if got_size != f["size"] or got != f["md5"]:
         tmp.unlink()
         raise SystemExit(f"{f['key']}: {got_size} bytes, md5 {got}; Zenodo lists "

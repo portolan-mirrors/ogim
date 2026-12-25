@@ -126,9 +126,14 @@ def probe() -> dict:
 
 
 def compare(old: dict, new: dict) -> dict:
+    """What changed since the version built, or since the last version a
+    rebuild found identical in content (`latest_seen`): a version already
+    checked is not rebuilt again every week."""
+    seen = old.get("latest_seen") or {}
+    md5 = (new["file"] or {}).get("md5")
     return {
-        "record": old["record_id"] != new["record_id"],
-        "file": (new["file"] or {}).get("md5") != old["file"]["md5"],
+        "record": new["record_id"] not in (old["record_id"], seen.get("record_id")),
+        "file": md5 not in (old["file"]["md5"], seen.get("md5")),
         "files": [f["key"] for f in new["files"]] != [f["key"] for f in old["files"]],
         "license": old["license"] != new["license"],
         "layout": new["gpkg_count"] != 1,
@@ -146,12 +151,13 @@ def output(**kv) -> None:
 
 
 def generated_files() -> list[Path]:
-    """The files tools/make_catalog.py and tools/thumbnail.py write. The
-    hand-written AGENTS.md guides are never touched by a rollback."""
+    """The files tools/make_catalog.py and tools/thumbnail.py write, every
+    collection's AGENTS.md included. Only the root catalog/AGENTS.md is
+    hand-written, and a rollback never touches it."""
     out = [CATALOG / "catalog.json", CATALOG / "README.md", ARCHIVES]
     for cid in ogim.COLLECTION_IDS:
         d = CATALOG / cid
-        out += [d / "collection.json", d / "README.md", d / "thumbnail.png"]
+        out += [d / "collection.json", d / "README.md", d / "AGENTS.md", d / "thumbnail.png"]
         out += sorted((d / "styles").glob("*.json")) if (d / "styles").exists() else []
     return [p for p in out if p.exists()]
 
@@ -253,7 +259,8 @@ def rebuild(args, old: dict, candidate: dict, stamp: str) -> int:
         # the files were built from.
         REPORT.write_text(json.dumps(old_report, indent=1, sort_keys=True) + "\n")
         kept = {**old, "checked": stamp, "synced": stamp, "latest_seen": {
-            k: candidate[k] for k in ("record_id", "version", "doi", "published")}}
+            **{k: candidate[k] for k in ("record_id", "version", "doi", "published")},
+            "md5": candidate["file"]["md5"]}}
         UPSTREAM.write_text(json.dumps(kept, indent=1) + "\n")
         print("rebuilt, same content; recording the check, metadata only")
         subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py")], check=True)
@@ -268,6 +275,8 @@ def rebuild(args, old: dict, candidate: dict, stamp: str) -> int:
     for cid in changed:
         coll = json.loads((CATALOG / cid / "collection.json").read_text())
         for key in ("data", "pmtiles"):
+            if key not in coll["assets"]:
+                continue  # the source table has no PMTiles
             a = coll["assets"][key]
             rel = a["href"].removeprefix("./")
             pending.append({"collection": cid, "key": key, "label": label,

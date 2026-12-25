@@ -118,6 +118,21 @@ with tempfile.TemporaryDirectory() as tmp:
         expect(all(c.get("User-agent") == ogim.USER_AGENT for c in calls),
                f"fetch headers {calls}")
         expect(calls[-1].get("Range") == "bytes=400-", f"no Range header: {calls[-1]}")
+        # A body that ends early without an error, then the rest by Range.
+        calls.clear()
+        script[:] = [Resp(body[:300], 200), Resp(body[300:], 206)]
+        with quiet:
+            got = build_data.fetch(tmp / "d", up)
+        expect(got.read_bytes() == body, "fetch did not resume after a short read")
+        expect(calls[-1].get("Range") == "bytes=300-", f"short read not resumed: {calls}")
+        # A complete .part left by a killed run: no request, straight to the MD5.
+        calls.clear()
+        done = tmp / "e" / "src" / "1" / "f.gpkg.part"
+        done.parent.mkdir(parents=True)
+        done.write_bytes(body)
+        with quiet:
+            got = build_data.fetch(tmp / "e", up)
+        expect(got.read_bytes() == body and not calls, f"a complete part was fetched again: {calls}")
         # A file that does not match Zenodo's MD5 is refused and removed.
         script[:] = [Resp(b"y" * 1000, 200)]
         try:

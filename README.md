@@ -67,7 +67,7 @@ person or agent involved:
 3. If every layer's rows hash the same as before, nothing is republished; only the record of the
    check changes. Otherwise, before any upload, each outgoing GeoParquet and PMTiles is
    downloaded, checked against its `file:checksum`, and copied create-only to
-   `<collection>/versions/<version>/` ([`tools/archive.py`](tools/archive.py)). Then the new data
+   `<collection>/versions/<sync time>/` ([`tools/archive.py`](tools/archive.py)). Then the new data
    and the metadata are uploaded with the portolan-mirrors org OIDC role. A separate job commits
    the new metadata.
 4. **A changed licence, or anything other than exactly one GeoPackage in the record**: the run
