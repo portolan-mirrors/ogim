@@ -1,0 +1,9953 @@
+{
+ "collections": {
+  "basins": {
+   "bbox": [
+    -179.999989,
+    -89.0,
+    179.999989,
+    83.26499
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "NAME",
+     "VARCHAR"
+    ],
+    [
+     "RESERVOIR_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "AREA_KM2",
+     "BIGINT"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 299,
+   "distributions": {
+    "ON_OFFSHORE": [
+     [
+      "ONSHORE, OFFSHORE",
+      566
+     ],
+     [
+      "ONSHORE",
+      114
+     ],
+     [
+      "OFFSHORE",
+      29
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiPolygon"
+   ],
+   "gpkg_last_change": "2026-09-17T17:58:34.253Z",
+   "layer": "Oil_and_Natural_Gas_Basins",
+   "match": {
+    "ON_OFFSHORE": [
+     [
+      "ONSHORE, OFFSHORE",
+      566
+     ],
+     [
+      "ONSHORE",
+      114
+     ],
+     [
+      "OFFSHORE",
+      29
+     ]
+    ]
+   },
+   "numeric": {
+    "AREA_KM2": {
+     "missing": 0,
+     "positive": 709,
+     "quantiles": [
+      14580.0,
+      37200.0,
+      81900.0,
+      186000.0,
+      415000.0,
+      1289199.9999999995
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "6480585081985387352297:709",
+   "rows": 709,
+   "source_ids_not_in_catalog": 0,
+   "sources": 9,
+   "sources_table": [
+    [
+     "198",
+     "2019-01-21",
+     "2019-01-21",
+     676,
+     "CGG ROBERTSON SEDIMENTARY BASINS OF THE WORLD (2019)"
+    ],
+    [
+     "99",
+     "2021-12-01",
+     "2021-12-01",
+     11,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2021)"
+    ],
+    [
+     "147",
+     "2017-08-25",
+     "2017-08-25",
+     8,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2017)"
+    ],
+    [
+     "98",
+     "2024-02-01",
+     "2024-02-01",
+     7,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2024)"
+    ],
+    [
+     "206",
+     "1994-03-01",
+     "1994-03-01",
+     2,
+     "ATLAS OF THE WESTERN CANADA SEDIMENTARY BASIN (1994)"
+    ],
+    [
+     "300",
+     "2024-11-01",
+     "2024-11-01",
+     2,
+     "THE AUTHORS (ENVIRONMENTAL DEFENSE FUND) (2024)"
+    ],
+    [
+     "203",
+     "2017-12-01",
+     "2017-12-01",
+     1,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2017)"
+    ],
+    [
+     "204",
+     "2018-06-01",
+     "2018-06-01",
+     1,
+     "W\u00dcST AND CUI, 2018 (2018)"
+    ],
+    [
+     "205",
+     "2006-02-01",
+     "2006-02-01",
+     1,
+     "SOUBOTCHEVA AND STEWART, 2006 (2006)"
+    ]
+   ],
+   "src_date": [
+    "1994-03-01",
+    "2024-11-01",
+    0
+   ],
+   "src_years": [
+    [
+     "1994",
+     2
+    ],
+    [
+     "2006",
+     1
+    ],
+    [
+     "2017",
+     9
+    ],
+    [
+     "2018",
+     1
+    ],
+    [
+     "2019",
+     676
+    ],
+    [
+     "2021",
+     11
+    ],
+    [
+     "2024",
+     9
+    ]
+   ],
+   "step_counts": {
+    "area": {
+     "classes": [
+      45,
+      362,
+      302
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "ON_OFFSHORE": [
+     "OFFSHORE",
+     "ONSHORE",
+     "ONSHORE, OFFSHORE"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "SRC_DATE",
+    "NAME",
+    "ON_OFFSHORE",
+    "AREA_KM2"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z11",
+    "--no-feature-limit",
+    "--no-tile-size-limit",
+    "--detect-shared-borders"
+   ],
+   "top_countries": [
+    [
+     "INDONESIA",
+     33
+    ],
+    [
+     "AUSTRALIA",
+     32
+    ],
+    [
+     "BRAZIL",
+     31
+    ],
+    [
+     "RUSSIAN FEDERATION",
+     31
+    ],
+    [
+     "CHINA",
+     29
+    ],
+    [
+     "ANTARCTICA",
+     19
+    ],
+    [
+     "JAPAN",
+     17
+    ],
+    [
+     "NEW ZEALAND",
+     17
+    ],
+    [
+     "UNITED KINGDOM",
+     15
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     15
+    ],
+    [
+     "INDIA",
+     14
+    ],
+    [
+     "ARGENTINA",
+     12
+    ],
+    [
+     "PHILIPPINES",
+     10
+    ],
+    [
+     "CHINA, VIETNAM",
+     7
+    ],
+    [
+     "IRELAND, UNITED KINGDOM",
+     7
+    ]
+   ]
+  },
+  "compressor-stations": {
+   "bbox": [
+    -128.87032,
+    -54.15588,
+    -35.00772,
+    59.97223
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_COMPR_UNITS",
+     "BIGINT"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "SITE_HP",
+     "DOUBLE"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 7,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "COMPRESSOR STATION",
+      7031
+     ],
+     [
+      "GATHERING COMPRESSOR STATION",
+      2220
+     ],
+     [
+      "BOOSTER PUMPING STATION, NATURAL GAS TRANSPORTATION",
+      1840
+     ],
+     [
+      "GAS COMPRESSION FACILITY",
+      448
+     ],
+     [
+      "TRANSMISSION COMPRESSOR STATION",
+      179
+     ],
+     [
+      "N/A",
+      134
+     ],
+     [
+      "GAS COMPRESSION PLANT",
+      89
+     ],
+     [
+      "GAS COMPRESSOR STATION",
+      78
+     ],
+     [
+      "COMPRESSOR PLANT",
+      48
+     ],
+     [
+      "DISTRIBUTION COMPRESSOR STATION",
+      22
+     ],
+     [
+      "STORAGE COMPRESSOR STATION",
+      12
+     ],
+     [
+      "MOTOR COMPRESSOR",
+      8
+     ],
+     [
+      "GAS COMPRESSION STATION",
+      7
+     ],
+     [
+      "GAS COMPRESSOR PLANT",
+      6
+     ],
+     [
+      "COMPRESSOR PLANT (FUTURE PROJECT)",
+      4
+     ],
+     [
+      "COLLECTION AND COMPRESSOR STATION",
+      3
+     ],
+     [
+      "COLLECTION, SEPARATION AND COMPRESSOR STATION",
+      3
+     ],
+     [
+      "BATTERY AND COMPRESSOR STATION",
+      2
+     ],
+     [
+      "CENTRAL COMPRESSOR PLANT",
+      2
+     ],
+     [
+      "COMPRESSION CENTER",
+      2
+     ],
+     [
+      "COMPRESSOR PLANT WELL R-1009",
+      2
+     ],
+     [
+      "CORNEJO COMPRESSOR PLANT",
+      2
+     ],
+     [
+      "ELECTRIC COMPRESSOR",
+      2
+     ],
+     [
+      "NORTH COMPRESSOR PLANT",
+      2
+     ],
+     [
+      "ADIS COMPRESSOR STATION",
+      1
+     ],
+     [
+      "COMPRESSOR PLANT (COMPRESSOR OUT OF SERVICE)",
+      1
+     ],
+     [
+      "COMPRESSOR STATION 13-S",
+      1
+     ],
+     [
+      "COMPRESSOR STATION 28-S",
+      1
+     ],
+     [
+      "GAS COMPRESSOR AND COLLECTION STATION",
+      1
+     ],
+     [
+      "LOS LEONES COMPRESSOR PLANT",
+      1
+     ],
+     [
+      "NATURAL GAS COMPRESSOR AND CONDITIONING PLANT",
+      1
+     ],
+     [
+      "SIERRA CHATA NORTH ZONE COMPRESSOR PLANT",
+      1
+     ],
+     [
+      "SOUTH CONFLUENCE COMPRESSOR PLANT",
+      1
+     ],
+     [
+      "TURBO-COMPRESSOR",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      5311
+     ],
+     [
+      "N/A",
+      2853
+     ],
+     [
+      "INACTIVE",
+      1918
+     ],
+     [
+      "ABANDONED",
+      1824
+     ],
+     [
+      "OTHER",
+      182
+     ],
+     [
+      "PERMITTING",
+      62
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      6
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:55:13.639Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Natural_Gas_Compressor_Stations",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      5311
+     ],
+     [
+      "N/A",
+      2853
+     ],
+     [
+      "INACTIVE",
+      1918
+     ],
+     [
+      "ABANDONED",
+      1824
+     ],
+     [
+      "OTHER",
+      182
+     ],
+     [
+      "PERMITTING",
+      62
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      6
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 12156,
+     "quantiles": [
+      0.4166666666666667,
+      0.7222222222222222,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 12087,
+     "positive": 63,
+     "quantiles": [
+      0.7202,
+      1.57,
+      2.47,
+      3.565,
+      8.83,
+      108.86600000000008
+     ],
+     "zero": 6
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 11991,
+     "positive": 143,
+     "quantiles": [
+      106.80000000000003,
+      637.0,
+      2010.0,
+      5740.0,
+      10839.999999999998,
+      18900.0
+     ],
+     "zero": 22
+    },
+    "SITE_HP": {
+     "missing": 8574,
+     "positive": 3582,
+     "quantiles": [
+      630.0,
+      1431.0,
+      4100.0,
+      10936.5,
+      26400.0,
+      59386.90000000003
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "112195166628923079035639:12156",
+   "rows": 12156,
+   "source_ids_not_in_catalog": 0,
+   "sources": 13,
+   "sources_table": [
+    [
+     "3,4",
+     "2025-02-03",
+     "2025-02-03",
+     6257,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "90",
+     "2015-08-01",
+     "2015-08-01",
+     2433,
+     "MARCHESE ET AL, 2015 (2015)"
+    ],
+    [
+     "87",
+     "2022-12-10",
+     "2022-12-10",
+     1840,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2022)"
+    ],
+    [
+     "40,41,42,43",
+     "2025-02-02",
+     "2025-02-02",
+     448,
+     "GOVERNMENT OF SASKATCHEWAN (2022); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     447,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "9",
+     "2025-02-02",
+     "2025-02-02",
+     327,
+     "ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     155,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     87,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ],
+    [
+     "237",
+     "2023-06-29",
+     "2023-06-29",
+     61,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "123",
+     "2013-03-01",
+     "2013-03-01",
+     41,
+     "GEOBOLIVIA (2013)"
+    ],
+    [
+     "267",
+     "2024-07-01",
+     "2024-07-01",
+     32,
+     "EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     17,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "238",
+     "2023-06-29",
+     "2023-06-29",
+     11,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ]
+   ],
+   "src_date": [
+    "2013-03-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2013",
+     41
+    ],
+    [
+     "2015",
+     2433
+    ],
+    [
+     "2017",
+     17
+    ],
+    [
+     "2022",
+     1927
+    ],
+    [
+     "2023",
+     72
+    ],
+    [
+     "2024",
+     32
+    ],
+    [
+     "2025",
+     7634
+    ]
+   ],
+   "step_counts": {
+    "horsepower": {
+     "classes": [
+      1081,
+      1526,
+      975
+     ],
+     "missing": 8574
+    },
+    "quality": {
+     "classes": [
+      2491,
+      2031,
+      543,
+      7091
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "SITE_HP"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     7479
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     4273
+    ],
+    [
+     "ARGENTINA",
+     227
+    ],
+    [
+     "MEXICO",
+     87
+    ],
+    [
+     "BOLIVIA",
+     41
+    ],
+    [
+     "BRAZIL",
+     32
+    ],
+    [
+     "VENEZUELA",
+     17
+    ]
+   ]
+  },
+  "data-catalog": {
+   "columns": [
+    [
+     "SRC_ID",
+     "BIGINT"
+    ],
+    [
+     "SRC_URL",
+     "VARCHAR"
+    ],
+    [
+     "SRC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "SRC_ALIAS",
+     "VARCHAR"
+    ],
+    [
+     "SRC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "SRC_YEAR",
+     "BIGINT"
+    ],
+    [
+     "SRC_MNTH",
+     "BIGINT"
+    ],
+    [
+     "PUB_PRIV",
+     "VARCHAR"
+    ],
+    [
+     "PROD_DATA",
+     "BIGINT"
+    ],
+    [
+     "UPDATE_FREQ",
+     "VARCHAR"
+    ],
+    [
+     "LASTVISIT",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "NOTES",
+     "VARCHAR"
+    ],
+    [
+     "HAS_WELLS",
+     "BIGINT"
+    ],
+    [
+     "HAS_PLATFORMS",
+     "BIGINT"
+    ],
+    [
+     "HAS_COMPRESSORS",
+     "BIGINT"
+    ],
+    [
+     "HAS_PROCESSING",
+     "BIGINT"
+    ],
+    [
+     "HAS_REFINERIES",
+     "BIGINT"
+    ],
+    [
+     "HAS_TERMINALS",
+     "BIGINT"
+    ],
+    [
+     "HAS_LNG",
+     "BIGINT"
+    ],
+    [
+     "HAS_INJ_DISP",
+     "BIGINT"
+    ],
+    [
+     "HAS_TANKS",
+     "BIGINT"
+    ],
+    [
+     "HAS_EQUIP_COMP",
+     "BIGINT"
+    ],
+    [
+     "HAS_OTHER",
+     "BIGINT"
+    ],
+    [
+     "HAS_PIPELINES",
+     "BIGINT"
+    ],
+    [
+     "HAS_BASINS",
+     "BIGINT"
+    ],
+    [
+     "HAS_FIELDS",
+     "BIGINT"
+    ],
+    [
+     "HAS_BLOCKS",
+     "BIGINT"
+    ],
+    [
+     "HAS_PRODUCTION",
+     "BIGINT"
+    ],
+    [
+     "HAS_FLARES",
+     "BIGINT"
+    ]
+   ],
+   "distributions": {
+    "SRC_TYPE": [
+     [
+      "GOVERNMENT",
+      177
+     ],
+     [
+      "COMPANY",
+      12
+     ],
+     [
+      "ACADEMIA",
+      10
+     ],
+     [
+      "ARCGIS ONLINE",
+      4
+     ],
+     [
+      "NGO",
+      4
+     ],
+     [
+      "OGINFRA.COM",
+      1
+     ]
+    ],
+    "SRC_YEAR": [
+     [
+      2025,
+      72
+     ],
+     [
+      2024,
+      48
+     ],
+     [
+      2019,
+      20
+     ],
+     [
+      2022,
+      18
+     ],
+     [
+      2021,
+      12
+     ],
+     [
+      2023,
+      12
+     ],
+     [
+      2017,
+      7
+     ],
+     [
+      2005,
+      3
+     ],
+     [
+      2006,
+      3
+     ],
+     [
+      2016,
+      3
+     ],
+     [
+      2014,
+      2
+     ],
+     [
+      2018,
+      2
+     ],
+     [
+      2020,
+      2
+     ],
+     [
+      1994,
+      1
+     ],
+     [
+      2011,
+      1
+     ],
+     [
+      2013,
+      1
+     ],
+     [
+      2015,
+      1
+     ]
+    ],
+    "UPDATE_FREQ": [
+     [
+      "IRREGULARLY",
+      100
+     ],
+     [
+      "MONTHLY",
+      40
+     ],
+     [
+      "DAILY",
+      34
+     ],
+     [
+      "ANNUALLY",
+      11
+     ],
+     [
+      "WEEKLY",
+      9
+     ],
+     [
+      "ONE-TIME",
+      7
+     ],
+     [
+      "QUARTERLY",
+      4
+     ],
+     [
+      "UNCERTAIN",
+      3
+     ]
+    ]
+   },
+   "gpkg_last_change": "2026-09-17T18:07:32.174Z",
+   "layer": "Data_Catalog",
+   "row_hash": "2008513738754082855693:208",
+   "rows": 208
+  },
+  "equipment-components": {
+   "bbox": [
+    -130.33065,
+    -53.97902,
+    -61.32996,
+    68.77372
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 3,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "VALVE",
+      73294
+     ],
+     [
+      "CRUDE OIL COLLECTOR",
+      7486
+     ],
+     [
+      "RISER",
+      7081
+     ],
+     [
+      "PETROLEUM TANK",
+      2348
+     ],
+     [
+      "PURGE VALVE",
+      1403
+     ],
+     [
+      "SCRAPPER",
+      1334
+     ],
+     [
+      "GAS MANIFOLD",
+      1268
+     ],
+     [
+      "FARM TAPS",
+      689
+     ],
+     [
+      "REGULATOR",
+      471
+     ],
+     [
+      "BLOCK VALVE",
+      458
+     ],
+     [
+      "COMPRESSOR DEHYDRATOR",
+      411
+     ],
+     [
+      "WATER COLLECTOR",
+      379
+     ],
+     [
+      "LINE HEATER",
+      370
+     ],
+     [
+      "VALVES",
+      311
+     ],
+     [
+      "VENTS",
+      190
+     ],
+     [
+      "GAS DEHYDRATOR",
+      108
+     ],
+     [
+      "HEAD",
+      94
+     ],
+     [
+      "FLARING",
+      90
+     ],
+     [
+      "TRAP",
+      77
+     ],
+     [
+      "PUMP",
+      71
+     ],
+     [
+      "N/A",
+      53
+     ],
+     [
+      "RIG",
+      28
+     ],
+     [
+      "COLLECTION HEAD",
+      14
+     ],
+     [
+      "SEPARATOR",
+      8
+     ],
+     [
+      "PIPELINE EQUIPMENT",
+      5
+     ],
+     [
+      "TANK",
+      5
+     ],
+     [
+      "GENERATOR",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      97221
+     ],
+     [
+      "OPERATIONAL",
+      510
+     ],
+     [
+      "ABANDONED",
+      190
+     ],
+     [
+      "INACTIVE",
+      111
+     ],
+     [
+      "PERMITTING",
+      13
+     ],
+     [
+      "OTHER",
+      1
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:51:30.237Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Equipment_and_Components",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      97221
+     ],
+     [
+      "OPERATIONAL",
+      510
+     ],
+     [
+      "ABANDONED",
+      190
+     ],
+     [
+      "INACTIVE",
+      111
+     ],
+     [
+      "PERMITTING",
+      13
+     ],
+     [
+      "OTHER",
+      1
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 98047,
+     "quantiles": [
+      0.8333333333333334,
+      0.8333333333333334,
+      0.8333333333333334,
+      0.8333333333333334,
+      0.8333333333333334,
+      0.8333333333333334
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "902539632629303749918854:98047",
+   "rows": 98047,
+   "source_ids_not_in_catalog": 0,
+   "sources": 14,
+   "sources_table": [
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     77454,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "29",
+     "2025-01-29",
+     "2025-01-29",
+     16350,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "59",
+     "2014-06-20",
+     "2014-06-20",
+     2348,
+     "GOVERNMENT OF ONTARIO (2014)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     524,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "61",
+     "2019-07-24",
+     "2019-07-24",
+     269,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     233,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ],
+    [
+     "10",
+     "2019-07-24",
+     "2019-07-24",
+     224,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "44",
+     "2019-07-24",
+     "2019-07-24",
+     206,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "109",
+     "2023-05-02",
+     "2023-05-02",
+     190,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "9",
+     "2025-02-02",
+     "2025-02-02",
+     123,
+     "ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "63",
+     "2019-07-24",
+     "2019-07-24",
+     67,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "53",
+     "2019-07-24",
+     "2019-07-24",
+     53,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "73",
+     "2019-07-24",
+     "2019-07-24",
+     4,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "69",
+     "2019-07-24",
+     "2019-07-24",
+     2,
+     "NATURAL RESOURCES CANADA (2019)"
+    ]
+   ],
+   "src_date": [
+    "2014-06-20",
+    "2025-02-02",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     2348
+    ],
+    [
+     "2019",
+     825
+    ],
+    [
+     "2022",
+     233
+    ],
+    [
+     "2023",
+     190
+    ],
+    [
+     "2025",
+     94451
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      3173,
+      423,
+      93927,
+      524
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "ARGENTINA",
+     77644
+    ],
+    [
+     "CANADA",
+     20170
+    ],
+    [
+     "MEXICO",
+     233
+    ]
+   ]
+  },
+  "fields": {
+   "bbox": [
+    -157.093378,
+    -40.364975,
+    176.874664,
+    74.992706
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "NAME",
+     "VARCHAR"
+    ],
+    [
+     "RESERVOIR_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "AREA_KM2",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 85,
+   "distributions": {
+    "ON_OFFSHORE": [
+     [
+      "ONSHORE",
+      15046
+     ],
+     [
+      "OFFSHORE",
+      2222
+     ],
+     [
+      "ONSHORE, OFFSHORE",
+      474
+     ]
+    ],
+    "RESERVOIR_TYPE": [
+     [
+      "N/A",
+      8929
+     ],
+     [
+      "OIL",
+      2486
+     ],
+     [
+      "GAS",
+      1648
+     ],
+     [
+      "OIL FIELD",
+      1060
+     ],
+     [
+      "OIL FIELDS",
+      878
+     ],
+     [
+      "GAS FIELDS",
+      560
+     ],
+     [
+      "RESERVES FIELDS",
+      477
+     ],
+     [
+      "AREAS WITH RESOURCES",
+      388
+     ],
+     [
+      "OIL & GAS FIELDS",
+      387
+     ],
+     [
+      "OIL AND GAS",
+      357
+     ],
+     [
+      "GAS FIELD",
+      328
+     ],
+     [
+      "OIL & GAS",
+      96
+     ],
+     [
+      "CONDENSATE",
+      65
+     ],
+     [
+      "OIL/GAS",
+      30
+     ],
+     [
+      "GAS/CONDENSATE",
+      28
+     ],
+     [
+      "CONDENSATE FIELD",
+      24
+     ],
+     [
+      "OIL/CONDENSATE",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiPolygon",
+    "MultiPolygon Z"
+   ],
+   "gpkg_last_change": "2026-09-17T17:59:06.889Z",
+   "layer": "Oil_and_Natural_Gas_Fields",
+   "match": {
+    "ON_OFFSHORE": [
+     [
+      "ONSHORE",
+      15046
+     ],
+     [
+      "OFFSHORE",
+      2222
+     ],
+     [
+      "ONSHORE, OFFSHORE",
+      474
+     ]
+    ]
+   },
+   "numeric": {
+    "AREA_KM2": {
+     "missing": 0,
+     "positive": 17742,
+     "quantiles": [
+      2.01,
+      3.83,
+      8.6,
+      30.9,
+      92.98999999999997,
+      668.3817600000009
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "162842481529521665997790:17742",
+   "rows": 17742,
+   "source_ids_not_in_catalog": 0,
+   "sources": 16,
+   "sources_table": [
+    [
+     "143,144,145",
+     "2005-05-20",
+     "2005-05-20",
+     8219,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2005); U.S. ENERGY INFORMATION ADMINISTRATION (2005); U.S. ENERGY INFORMATION ADMINISTRATION (2005)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     2740,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "166",
+     "2017-06-24",
+     "2017-06-24",
+     1825,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "181",
+     "2016-08-01",
+     "2016-08-01",
+     1057,
+     "GIS LAB USER FORUM (2016)"
+    ],
+    [
+     "47",
+     "2025-02-04",
+     "2025-02-04",
+     825,
+     "SASKATCHEWAN MINING AND PETROLEUM ATLAS (2025)"
+    ],
+    [
+     "35",
+     "2023-12-14",
+     "2023-12-14",
+     572,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2023)"
+    ],
+    [
+     "34",
+     "2025-02-01",
+     "2025-02-01",
+     559,
+     "NETHERLANDS OIL AND GAS PORTAL (2025)"
+    ],
+    [
+     "264",
+     "2025-02-02",
+     "2025-02-02",
+     479,
+     "NORTH SEA TRANSITION AUTHORITY (2025)"
+    ],
+    [
+     "233",
+     "2024-01-01",
+     "2024-01-01",
+     477,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2024)"
+    ],
+    [
+     "232",
+     "2024-06-24",
+     "2024-06-24",
+     388,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2024)"
+    ],
+    [
+     "55",
+     "2024-10-21",
+     "2024-10-21",
+     203,
+     "GOVERNMENT OF MANITOBA (2024)"
+    ],
+    [
+     "36",
+     "2025-01-31",
+     "2025-01-31",
+     173,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2025)"
+    ],
+    [
+     "30",
+     "2025-01-29",
+     "2025-01-29",
+     141,
+     "NORWEGIAN OFFSHORE DIRECTORATE (2025)"
+    ],
+    [
+     "51",
+     "2024-02-13",
+     "2024-02-13",
+     36,
+     "DANISH ENERGY AGENCY (2024)"
+    ],
+    [
+     "60",
+     "2011-10-31",
+     "2011-10-31",
+     33,
+     "GOVERNMENT OF ONTARIO (2011)"
+    ],
+    [
+     "163",
+     "2006-04-01",
+     "2006-04-01",
+     15,
+     "U.S. GEOLOGICAL SURVEY (2006)"
+    ]
+   ],
+   "src_date": [
+    "2005-05-20",
+    "2025-02-04",
+    0
+   ],
+   "src_years": [
+    [
+     "2005",
+     8219
+    ],
+    [
+     "2006",
+     15
+    ],
+    [
+     "2011",
+     33
+    ],
+    [
+     "2014",
+     2740
+    ],
+    [
+     "2016",
+     1057
+    ],
+    [
+     "2017",
+     1825
+    ],
+    [
+     "2023",
+     572
+    ],
+    [
+     "2024",
+     1104
+    ],
+    [
+     "2025",
+     2177
+    ]
+   ],
+   "step_counts": {
+    "source-age": {
+     "classes": [
+      11007,
+      2882,
+      572,
+      3281
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "ON_OFFSHORE": [
+     "OFFSHORE",
+     "ONSHORE",
+     "ONSHORE, OFFSHORE"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "SRC_DATE",
+    "NAME",
+    "RESERVOIR_TYPE",
+    "ON_OFFSHORE",
+    "AREA_KM2"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z11",
+    "--no-feature-limit",
+    "--no-tile-size-limit",
+    "--detect-shared-borders"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     8213
+    ],
+    [
+     "CANADA",
+     1633
+    ],
+    [
+     "RUSSIAN FEDERATION",
+     1049
+    ],
+    [
+     "MEXICO",
+     852
+    ],
+    [
+     "EGYPT",
+     779
+    ],
+    [
+     "LIBYA",
+     743
+    ],
+    [
+     "UNITED KINGDOM",
+     555
+    ],
+    [
+     "NETHERLANDS",
+     545
+    ],
+    [
+     "ALGERIA",
+     522
+    ],
+    [
+     "AUSTRALIA",
+     498
+    ],
+    [
+     "NIGERIA",
+     392
+    ],
+    [
+     "OMAN",
+     243
+    ],
+    [
+     "ITALY",
+     170
+    ],
+    [
+     "TURKMENISTAN",
+     164
+    ],
+    [
+     "NORWAY",
+     131
+    ]
+   ]
+  },
+  "flaring-detections": {
+   "bbox": [
+    -152.152734,
+    -53.885872,
+    174.396323,
+    71.990791
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "BIGINT"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "MMCF_2012",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2013",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2014",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2015",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2016",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2017",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2018",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2019",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2020",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2021",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2022",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2023",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2024",
+     "DOUBLE"
+    ],
+    [
+     "MMCF_2025",
+     "DOUBLE"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 101,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "OIL",
+      18934
+     ],
+     [
+      "GAS",
+      5793
+     ],
+     [
+      "N/A",
+      2491
+     ],
+     [
+      "LNG",
+      146
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:56:12.261Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Natural_Gas_Flaring_Detections",
+   "match": {
+    "FAC_TYPE": [
+     [
+      "OIL",
+      18934
+     ],
+     [
+      "GAS",
+      5793
+     ],
+     [
+      "N/A",
+      2491
+     ],
+     [
+      "LNG",
+      146
+     ]
+    ]
+   },
+   "numeric": {
+    "MMCF_2025": {
+     "missing": 0,
+     "positive": 20292,
+     "quantiles": [
+      0.19850066956215212,
+      1.0487755149359348,
+      6.637476296635001,
+      43.95396560948146,
+      315.2817827664234,
+      5609.973641412044
+     ],
+     "zero": 7072
+    }
+   },
+   "reader_duplicates": 32,
+   "row_hash": "251623680998799595618029:27364",
+   "rows": 27364,
+   "source_ids_not_in_catalog": 0,
+   "sources": 1,
+   "sources_table": [
+    [
+     "301",
+     "2026-09-14",
+     "2026-09-14",
+     27364,
+     "GLOBAL GAS FLARING DATA (2025)"
+    ]
+   ],
+   "src_date": [
+    "2026-09-14",
+    "2026-09-14",
+    0
+   ],
+   "src_years": [
+    [
+     "2026",
+     27364
+    ]
+   ],
+   "step_counts": {
+    "flared-2025": {
+     "classes": [
+      11440,
+      5277,
+      2602,
+      973
+     ],
+     "missing": 7072
+    }
+   },
+   "styled": {
+    "FAC_TYPE": [
+     "GAS",
+     "LNG",
+     "N/A",
+     "OIL"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "MMCF_2025",
+    "MMCF_2024",
+    "MMCF_2012"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     11691
+    ],
+    [
+     "RUSSIAN FEDERATION",
+     3502
+    ],
+    [
+     "CHINA",
+     2469
+    ],
+    [
+     "CANADA",
+     1578
+    ],
+    [
+     "IRAN",
+     545
+    ],
+    [
+     "SAUDI ARABIA",
+     510
+    ],
+    [
+     "ALGERIA",
+     498
+    ],
+    [
+     "NIGERIA",
+     476
+    ],
+    [
+     "ARGENTINA",
+     431
+    ],
+    [
+     "INDONESIA",
+     401
+    ],
+    [
+     "MEXICO",
+     337
+    ],
+    [
+     "EGYPT",
+     320
+    ],
+    [
+     "IRAQ",
+     300
+    ],
+    [
+     "KAZAKHSTAN",
+     283
+    ],
+    [
+     "OMAN",
+     256
+    ]
+   ]
+  },
+  "gathering-processing": {
+   "bbox": [
+    -123.11624,
+    -53.96927,
+    150.03034,
+    63.75352
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_COMPR_UNITS",
+     "BIGINT"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "SITE_HP",
+     "DOUBLE"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 27,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "GAS GATHERING SYSTEM",
+      6425
+     ],
+     [
+      "GAS PLANT SWEET",
+      821
+     ],
+     [
+      "N/A",
+      634
+     ],
+     [
+      "GATHERING STATION",
+      278
+     ],
+     [
+      "GAS PROCESSING PLANT",
+      247
+     ],
+     [
+      "OIL TREATMENT PLANT",
+      247
+     ],
+     [
+      "GAS PLANT",
+      235
+     ],
+     [
+      "OIL AND GAS FACILITY",
+      208
+     ],
+     [
+      "GAS TREATMENT PLANT",
+      206
+     ],
+     [
+      "CUSTOM TREATING FACILITY",
+      159
+     ],
+     [
+      "GAS PLANT ACID GAS FLARING < 1 T/D SULPHUR",
+      119
+     ],
+     [
+      "GGS (PIPES ONLY OR COMPRESSOR < 75KW. ISSUED BY ERCB ONLY) NO LICENSE REQUIRED (NLR)",
+      103
+     ],
+     [
+      "GAS PLANT SULPHUR RECOVERY",
+      83
+     ],
+     [
+      "GAS PLANT ACID GAS FLARING > 1 T/D SULPHUR",
+      66
+     ],
+     [
+      "GAS PLANT ACID GAS INJECTION",
+      65
+     ],
+     [
+      "CUSTOM TREATING FACILITY (APPROVED AS PART OF A WASTE PLANT)",
+      60
+     ],
+     [
+      "GAS SEPARATION PLANT",
+      53
+     ],
+     [
+      "CENTRAL PROCESSING FACILITY",
+      43
+     ],
+     [
+      "CLEANING PLANT/SKIM OIL",
+      37
+     ],
+     [
+      "PROCESSING PLANT",
+      36
+     ],
+     [
+      "CUSTOM TREATING PLANT",
+      23
+     ],
+     [
+      "GAS PLANT FRACTIONATION",
+      22
+     ],
+     [
+      "OIL GATHERING STATION",
+      20
+     ],
+     [
+      "CONDITIONING PLANT",
+      19
+     ],
+     [
+      "GATHERING MODULE",
+      19
+     ],
+     [
+      "DEHYDRATING PLANT",
+      17
+     ],
+     [
+      "OIL SANDS PROCESSING PLANT",
+      17
+     ],
+     [
+      "GAS GATHERING STATION",
+      15
+     ],
+     [
+      "GAS CONDITIONING PLANT",
+      13
+     ],
+     [
+      "GAS AND CONDENSATE GATHERING STATION",
+      12
+     ],
+     [
+      "OIL AND GAS FIELD",
+      12
+     ],
+     [
+      "GAS PLANT MAINLINE STRADDLE",
+      10
+     ],
+     [
+      "NATURAL GAS PROCESSING COMPLEX",
+      9
+     ],
+     [
+      "MODULAR GATHERING STATION",
+      8
+     ],
+     [
+      "DEHYDRATION PLANT",
+      7
+     ],
+     [
+      "COLLECTION STATION",
+      5
+     ],
+     [
+      "GAS GATHERING MODULE",
+      5
+     ],
+     [
+      "GAS HANDLING",
+      5
+     ],
+     [
+      "GAS PROCESSING PLANT (FUTURE PROJECT)",
+      5
+     ],
+     [
+      "GATHERING AND SEPARATION STATION",
+      4
+     ],
+     [
+      "CRUDE UPGRADING COMPLEX (FUTURE PROJECT)",
+      3
+     ],
+     [
+      "FRACTIONATION PLANT",
+      3
+     ],
+     [
+      "TREATMENT",
+      3
+     ],
+     [
+      "COND SEPARATION",
+      2
+     ],
+     [
+      "CONDENSATE SEPARATION AND TREATMENT",
+      2
+     ],
+     [
+      "FRACTIONATION PLANT (FUTURE PROJECT)",
+      2
+     ],
+     [
+      "GAS PROCESSING COMPLEX",
+      2
+     ],
+     [
+      "GAS SWEETENING PLANT",
+      2
+     ],
+     [
+      "CRUDE UPGRADING COMPLEX",
+      1
+     ],
+     [
+      "GAS PROCESSING PLANT (DISINCORPORATION)",
+      1
+     ],
+     [
+      "GATHERING AND CONDITIONING STATION",
+      1
+     ],
+     [
+      "NGL FRACTIONATION FACILITY",
+      1
+     ],
+     [
+      "PIPELINE GATHERING",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      4360
+     ],
+     [
+      "OPERATIONAL",
+      3309
+     ],
+     [
+      "N/A",
+      2013
+     ],
+     [
+      "ABANDONED",
+      597
+     ],
+     [
+      "OTHER",
+      108
+     ],
+     [
+      "PERMITTING",
+      8
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:52:01.936Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Gathering_and_Processing",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      4360
+     ],
+     [
+      "OPERATIONAL",
+      3309
+     ],
+     [
+      "N/A",
+      2013
+     ],
+     [
+      "ABANDONED",
+      597
+     ],
+     [
+      "OTHER",
+      108
+     ],
+     [
+      "PERMITTING",
+      8
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 10396,
+     "quantiles": [
+      0.5277777777777778,
+      0.9444444444444445,
+      0.9444444444444445,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 6500,
+     "positive": 3862,
+     "quantiles": [
+      0.22210000000000002,
+      1.0,
+      5.08,
+      22.9,
+      99.99000000000001,
+      496.94999999999936
+     ],
+     "zero": 34
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 10322,
+     "positive": 61,
+     "quantiles": [
+      10.1,
+      157.0,
+      1130.0,
+      2980.0,
+      8810.0,
+      77099.99999999988
+     ],
+     "zero": 13
+    },
+    "SITE_HP": {
+     "missing": 10396,
+     "positive": 0,
+     "quantiles": null,
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "95999251129725929538200:10396",
+   "rows": 10396,
+   "source_ids_not_in_catalog": 0,
+   "sources": 23,
+   "sources_table": [
+    [
+     "3,4,5,6,7,8",
+     "2025-02-03",
+     "2025-02-03",
+     7944,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025); ALBERTA ENERGY REGULATOR (2025); ALBERTA ENERGY REGULATOR (2025); ALBERTA ENERGY REGULATOR (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     554,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "91",
+     "2017-12-31",
+     "2017-12-31",
+     478,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2017)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     371,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ],
+    [
+     "109",
+     "2023-05-02",
+     "2023-05-02",
+     256,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     171,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "40,41,42,43",
+     "2025-02-02",
+     "2025-02-02",
+     126,
+     "GOVERNMENT OF SASKATCHEWAN (2022); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025)"
+    ],
+    [
+     "61",
+     "2019-07-24",
+     "2019-07-24",
+     111,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "26, 27",
+     "2025-02-02",
+     "2025-02-02",
+     106,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025); BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "235",
+     "2024-11-11",
+     "2024-11-11",
+     80,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2024)"
+    ],
+    [
+     "62",
+     "2019-07-24",
+     "2019-07-24",
+     49,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "63",
+     "2019-07-24",
+     "2019-07-24",
+     45,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     25,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "122",
+     "2024-07-11",
+     "2024-07-11",
+     21,
+     "GEOBOLIVIA (2024)"
+    ],
+    [
+     "267",
+     "2024-07-01",
+     "2024-07-01",
+     19,
+     "EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "166",
+     "2017-06-24",
+     "2017-06-24",
+     10,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "226",
+     "2021-07-29",
+     "2021-07-29",
+     9,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2021)"
+    ],
+    [
+     "52",
+     "2025-02-02",
+     "2025-02-02",
+     6,
+     "PETRINEX (MANITOBA) (2025)"
+    ],
+    [
+     "65",
+     "2019-07-24",
+     "2019-07-24",
+     5,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "69",
+     "2019-07-24",
+     "2019-07-24",
+     5,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "67",
+     "2019-07-24",
+     "2019-07-24",
+     3,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "71",
+     "2019-07-24",
+     "2019-07-24",
+     1,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "73",
+     "2019-07-24",
+     "2019-07-24",
+     1,
+     "NATURAL RESOURCES CANADA (2019)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     171
+    ],
+    [
+     "2017",
+     513
+    ],
+    [
+     "2019",
+     220
+    ],
+    [
+     "2021",
+     9
+    ],
+    [
+     "2022",
+     371
+    ],
+    [
+     "2023",
+     256
+    ],
+    [
+     "2024",
+     120
+    ],
+    [
+     "2025",
+     8736
+    ]
+   ],
+   "step_counts": {
+    "gas-throughput": {
+     "classes": [
+      951,
+      1454,
+      1457
+     ],
+     "missing": 6534
+    },
+    "quality": {
+     "classes": [
+      461,
+      1102,
+      694,
+      8139
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "GAS_CAPACITY_MMCFD",
+    "GAS_THROUGHPUT_MMCFD"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     8402
+    ],
+    [
+     "ARGENTINA",
+     810
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     478
+    ],
+    [
+     "MEXICO",
+     380
+    ],
+    [
+     "ITALY",
+     80
+    ],
+    [
+     "LIBYA",
+     53
+    ],
+    [
+     "UNITED ARAB EMIRATES",
+     26
+    ],
+    [
+     "VENEZUELA",
+     25
+    ],
+    [
+     "BOLIVIA",
+     21
+    ],
+    [
+     "BRAZIL",
+     19
+    ],
+    [
+     "BANGLADESH",
+     15
+    ],
+    [
+     "SUDAN",
+     14
+    ],
+    [
+     "KAZAKHSTAN",
+     12
+    ],
+    [
+     "QATAR",
+     10
+    ],
+    [
+     "OMAN",
+     9
+    ]
+   ]
+  },
+  "injection-disposal": {
+   "bbox": [
+    -151.2737,
+    -53.43589,
+    50.09916,
+    61.263
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 4,
+   "distributions": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      6790
+     ],
+     [
+      "N/A",
+      4076
+     ],
+     [
+      "INACTIVE",
+      2607
+     ],
+     [
+      "ABANDONED",
+      391
+     ],
+     [
+      "PERMITTING",
+      204
+     ],
+     [
+      "OTHER",
+      138
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:52:19.576Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Injection_and_Disposal",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      6790
+     ],
+     [
+      "N/A",
+      4076
+     ],
+     [
+      "INACTIVE",
+      2607
+     ],
+     [
+      "ABANDONED",
+      391
+     ],
+     [
+      "PERMITTING",
+      204
+     ],
+     [
+      "OTHER",
+      138
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 14207,
+     "quantiles": [
+      0.8333333333333334,
+      0.8333333333333334,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 13775,
+     "positive": 347,
+     "quantiles": [
+      0.03956000000000001,
+      0.177,
+      0.53,
+      1.4,
+      3.71,
+      20.514000000000287
+     ],
+     "zero": 85
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 12033,
+     "positive": 2116,
+     "quantiles": [
+      53.75,
+      157.0,
+      441.5,
+      1260.0,
+      5660.0,
+      18700.0
+     ],
+     "zero": 58
+    }
+   },
+   "reader_duplicates": 2,
+   "row_hash": "129930328434080620907548:14207",
+   "rows": 14207,
+   "source_ids_not_in_catalog": 0,
+   "sources": 7,
+   "sources_table": [
+    [
+     "40,41,42,43",
+     "2025-02-02",
+     "2025-02-02",
+     5109,
+     "GOVERNMENT OF SASKATCHEWAN (2022); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025)"
+    ],
+    [
+     "3,4",
+     "2025-02-03",
+     "2025-02-03",
+     4303,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     4069,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "100",
+     "2022-12-01",
+     "2022-12-01",
+     411,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2022)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     168,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "52",
+     "2025-02-02",
+     "2025-02-02",
+     140,
+     "PETRINEX (MANITOBA) (2025)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     7,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     7
+    ],
+    [
+     "2022",
+     411
+    ],
+    [
+     "2025",
+     13789
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      7,
+      411,
+      5247,
+      8542
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     9720
+    ],
+    [
+     "ARGENTINA",
+     4069
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     411
+    ],
+    [
+     "SAUDI ARABIA",
+     7
+    ]
+   ]
+  },
+  "license-blocks": {
+   "bbox": [
+    -69.528014,
+    -42.524128,
+    174.5,
+    74.500358
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "NAME",
+     "VARCHAR"
+    ],
+    [
+     "RESERVOIR_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "AREA_KM2",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 40,
+   "distributions": {
+    "ON_OFFSHORE": [
+     [
+      "OFFSHORE",
+      2162
+     ],
+     [
+      "ONSHORE",
+      339
+     ],
+     [
+      "ONSHORE, OFFSHORE",
+      332
+     ]
+    ],
+    "RESERVOIR_TYPE": [
+     [
+      "N/A",
+      2796
+     ],
+     [
+      "CONDENSATE, GAS, LPG, OIL, PETROLEUM",
+      16
+     ],
+     [
+      "CONVENTIONAL PETROLEUM (EXCLUDING COAL SEAM GAS AND GAS HYDRATES)",
+      8
+     ],
+     [
+      "CONDENSATE, GAS, OIL",
+      2
+     ],
+     [
+      "PETROLEUM",
+      2
+     ],
+     [
+      "COAL SEAM GAS, CONDENSATE, GAS, LPG, OIL, PETROLEUM",
+      1
+     ],
+     [
+      "CONDENSATE, GAS",
+      1
+     ],
+     [
+      "CONDENSATE, GAS, LPG, OIL",
+      1
+     ],
+     [
+      "CONDENSATE, GAS, LPG, PETROLEUM",
+      1
+     ],
+     [
+      "GAS",
+      1
+     ],
+     [
+      "GAS, LPG, PETROLEUM",
+      1
+     ],
+     [
+      "GAS, OIL",
+      1
+     ],
+     [
+      "GAS, OIL, PETROLEUM",
+      1
+     ],
+     [
+      "GAS, PETROLEUM, CONDENSATE, LPG, OIL",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiPolygon",
+    "MultiPolygon Z"
+   ],
+   "gpkg_last_change": "2026-09-17T17:59:46.376Z",
+   "layer": "Oil_and_Natural_Gas_License_Blocks",
+   "match": {
+    "ON_OFFSHORE": [
+     [
+      "OFFSHORE",
+      2162
+     ],
+     [
+      "ONSHORE",
+      339
+     ],
+     [
+      "ONSHORE, OFFSHORE",
+      332
+     ]
+    ]
+   },
+   "numeric": {
+    "AREA_KM2": {
+     "missing": 0,
+     "positive": 2833,
+     "quantiles": [
+      80.8,
+      287.0,
+      334.0,
+      495.0,
+      2256.0000000000036,
+      10867.999999999984
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "25933840668896729641072:2833",
+   "rows": 2833,
+   "source_ids_not_in_catalog": 0,
+   "sources": 8,
+   "sources_table": [
+    [
+     "88",
+     "2025-01-29",
+     "2025-01-29",
+     1827,
+     "NORWEGIAN OFFSHORE DIRECTORATE (2025)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     477,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "135",
+     "2025-01-01",
+     "2025-01-01",
+     354,
+     "NATIONAL OFFSHORE PETROLEUM TITLES ADMINISTRATOR (2025)"
+    ],
+    [
+     "125",
+     "2017-09-01",
+     "2017-09-01",
+     89,
+     "GEOBOLIVIA (2017)"
+    ],
+    [
+     "148",
+     "2024-11-27",
+     "2024-11-27",
+     37,
+     "NEW ZEALAND PETROLEUM & MINERALS (2024)"
+    ],
+    [
+     "236",
+     "2023-04-28",
+     "2023-04-28",
+     22,
+     "DANISH ENERGY AGENCY (2023)"
+    ],
+    [
+     "140",
+     "2024-07-23",
+     "2024-07-23",
+     15,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2024)"
+    ],
+    [
+     "141",
+     "2024-11-14",
+     "2024-11-14",
+     12,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2024)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-01-29",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     477
+    ],
+    [
+     "2017",
+     89
+    ],
+    [
+     "2023",
+     22
+    ],
+    [
+     "2024",
+     64
+    ],
+    [
+     "2025",
+     2181
+    ]
+   ],
+   "step_counts": {
+    "source-age": {
+     "classes": [
+      477,
+      89,
+      22,
+      2245
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "ON_OFFSHORE": [
+     "OFFSHORE",
+     "ONSHORE",
+     "ONSHORE, OFFSHORE"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "SRC_DATE",
+    "NAME",
+    "ON_OFFSHORE",
+    "AREA_KM2"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z11",
+    "--no-feature-limit",
+    "--no-tile-size-limit",
+    "--detect-shared-borders"
+   ],
+   "top_countries": [
+    [
+     "NORWAY",
+     1783
+    ],
+    [
+     "AUSTRALIA",
+     312
+    ],
+    [
+     "INDIA",
+     226
+    ],
+    [
+     "KAZAKHSTAN",
+     134
+    ],
+    [
+     "BOLIVIA",
+     82
+    ],
+    [
+     "NEW ZEALAND",
+     37
+    ],
+    [
+     "BANGLADESH",
+     34
+    ],
+    [
+     "NORWAY, UNITED KINGDOM",
+     34
+    ],
+    [
+     "BANGLADESH, INDIA",
+     28
+    ],
+    [
+     "CANADA",
+     27
+    ],
+    [
+     "TIMOR-LESTE",
+     23
+    ],
+    [
+     "TURKMENISTAN",
+     20
+    ],
+    [
+     "DENMARK",
+     13
+    ],
+    [
+     "DENMARK, NORWAY",
+     12
+    ],
+    [
+     "AUSTRALIA, INDONESIA",
+     9
+    ]
+   ]
+  },
+  "lng-facilities": {
+   "bbox": [
+    -151.38834,
+    -38.78598,
+    151.2103,
+    71.2733
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 75,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "IMPORT",
+      309
+     ],
+     [
+      "EXPORT",
+      238
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      380
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      112
+     ],
+     [
+      "INACTIVE",
+      31
+     ],
+     [
+      "ABANDONED",
+      24
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:52:32.374Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "LNG_Facilities",
+   "match": {
+    "FAC_TYPE": [
+     [
+      "IMPORT",
+      309
+     ],
+     [
+      "EXPORT",
+      238
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      380
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      112
+     ],
+     [
+      "INACTIVE",
+      31
+     ],
+     [
+      "ABANDONED",
+      24
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 547,
+     "quantiles": [
+      0.6944444444444445,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 547,
+     "positive": 0,
+     "quantiles": null,
+     "zero": 0
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 547,
+     "positive": 0,
+     "quantiles": null,
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "5030834523435686462856:547",
+   "rows": 547,
+   "source_ids_not_in_catalog": 0,
+   "sources": 1,
+   "sources_table": [
+    [
+     "239",
+     "2024-09-01",
+     "2024-09-01",
+     547,
+     "GLOBAL ENERGY MONITOR (2024)"
+    ]
+   ],
+   "src_date": [
+    "2024-09-01",
+    "2024-09-01",
+    0
+   ],
+   "src_years": [
+    [
+     "2024",
+     547
+    ]
+   ],
+   "styled": {
+    "FAC_TYPE": [
+     "EXPORT",
+     "IMPORT"
+    ],
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "OPERATIONAL",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "GAS_CAPACITY_MMCFD"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "CHINA",
+     77
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     77
+    ],
+    [
+     "JAPAN",
+     46
+    ],
+    [
+     "INDONESIA",
+     26
+    ],
+    [
+     "AUSTRALIA",
+     24
+    ],
+    [
+     "ALGERIA",
+     21
+    ],
+    [
+     "QATAR",
+     20
+    ],
+    [
+     "INDIA",
+     14
+    ],
+    [
+     "MALAYSIA",
+     14
+    ],
+    [
+     "RUSSIAN FEDERATION",
+     14
+    ],
+    [
+     "REPUBLIC OF KOREA",
+     11
+    ],
+    [
+     "BRAZIL",
+     10
+    ],
+    [
+     "GERMANY",
+     9
+    ],
+    [
+     "ITALY",
+     8
+    ],
+    [
+     "NORWAY",
+     8
+    ]
+   ]
+  },
+  "ml-well-pads": {
+   "bbox": [
+    -1.221173,
+    25.572036,
+    14.771437,
+    34.743809
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "BIGINT"
+    ],
+    [
+     "BBOX_SCORE_GOOGLE",
+     "DOUBLE"
+    ],
+    [
+     "VERIFIED_ML_GOOGLE",
+     "BOOLEAN"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 3,
+   "distributions": {
+    "COUNTRY": [
+     [
+      "ALGERIA",
+      8330
+     ],
+     [
+      "LIBYA",
+      354
+     ],
+     [
+      "TUNISIA",
+      308
+     ]
+    ],
+    "VERIFIED_ML_GOOGLE": [
+     [
+      true,
+      8992
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Polygon"
+   ],
+   "gpkg_last_change": "2026-09-17T19:11:32.825Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "ML_Oil_and_Natural_Gas_Well_Pads",
+   "numeric": {
+    "BBOX_SCORE_GOOGLE": {
+     "missing": 0,
+     "positive": 8992,
+     "quantiles": [
+      0.5495491206645966,
+      0.7601424753665924,
+      0.9066491425037384,
+      0.9578182995319366,
+      0.9740811109542846,
+      0.9866003960371017
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "82186541069818489401275:8992",
+   "rows": 8992,
+   "source_ids_not_in_catalog": 0,
+   "sources": 1,
+   "sources_table": [
+    [
+     "300",
+     null,
+     null,
+     8992,
+     "THE AUTHORS (ENVIRONMENTAL DEFENSE FUND) (2024)"
+    ]
+   ],
+   "src_date": null,
+   "src_years": [],
+   "step_counts": {
+    "detection-score": {
+     "classes": [
+      670,
+      1992,
+      1635,
+      4695
+     ],
+     "missing": 0
+    }
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "BBOX_SCORE_GOOGLE",
+    "VERIFIED_ML_GOOGLE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z11",
+    "--no-feature-limit",
+    "--no-tile-size-limit",
+    "--detect-shared-borders"
+   ],
+   "top_countries": [
+    [
+     "ALGERIA",
+     8330
+    ],
+    [
+     "LIBYA",
+     354
+    ],
+    [
+     "TUNISIA",
+     308
+    ]
+   ]
+  },
+  "offshore-platforms": {
+   "bbox": [
+    -97.53215,
+    -53.29892,
+    148.70435,
+    66.02729
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 28,
+   "distributions": {
+    "COMMODITY": [
+     [
+      "N/A",
+      2853
+     ],
+     [
+      "OIL, GAS",
+      431
+     ],
+     [
+      "OIL, GAS, CONDENSATE",
+      265
+     ],
+     [
+      "GAS",
+      178
+     ],
+     [
+      "GAS, CONDENSATE",
+      100
+     ],
+     [
+      "OIL",
+      73
+     ],
+     [
+      "CONDENSATE",
+      3
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      2009
+     ],
+     [
+      "OPERATIONAL",
+      1312
+     ],
+     [
+      "INACTIVE",
+      524
+     ],
+     [
+      "PERMITTING",
+      43
+     ],
+     [
+      "ABANDONED",
+      14
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:57:27.578Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Offshore_Platforms",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      2009
+     ],
+     [
+      "OPERATIONAL",
+      1312
+     ],
+     [
+      "INACTIVE",
+      524
+     ],
+     [
+      "PERMITTING",
+      43
+     ],
+     [
+      "ABANDONED",
+      14
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 3903,
+     "quantiles": [
+      0.16666666666666666,
+      0.27777777777777773,
+      0.7777777777777778,
+      0.9444444444444445,
+      1.0,
+      1.0
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "35894159406927985620192:3903",
+   "rows": 3903,
+   "source_ids_not_in_catalog": 0,
+   "sources": 11,
+   "sources_table": [
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     1449,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "266",
+     "2025-02-03",
+     "2025-02-03",
+     1419,
+     "BUREAU OF OCEAN ENERGY MANAGEMENT (2025)"
+    ],
+    [
+     "265",
+     "2024-01-24",
+     "2024-01-24",
+     282,
+     "NORTH SEA TRANSITION AUTHORITY (2024)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     222,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ],
+    [
+     "165",
+     "2019-11-01",
+     "2019-11-01",
+     171,
+     "NIGERIAN OIL SPILL DETECTION AND RESPONSE AGENCY (2019)"
+    ],
+    [
+     "263",
+     "2025-02-01",
+     "2025-02-01",
+     142,
+     "NETHERLANDS OIL AND GAS PORTAL (2025)"
+    ],
+    [
+     "37",
+     "2024-05-28",
+     "2024-05-28",
+     138,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2024)"
+    ],
+    [
+     "81",
+     "2023-03-22",
+     "2023-03-22",
+     67,
+     "DANISH ENERGY AGENCY (2023)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     6,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     5,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "109",
+     "2023-05-02",
+     "2023-05-02",
+     2,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     1449
+    ],
+    [
+     "2017",
+     5
+    ],
+    [
+     "2019",
+     171
+    ],
+    [
+     "2022",
+     222
+    ],
+    [
+     "2023",
+     69
+    ],
+    [
+     "2024",
+     420
+    ],
+    [
+     "2025",
+     1567
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      1625,
+      224,
+      669,
+      1385
+     ],
+     "missing": 0
+    },
+    "source-age": {
+     "classes": [
+      1449,
+      176,
+      291,
+      1987
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     1419
+    ],
+    [
+     "AZERBAIJAN",
+     388
+    ],
+    [
+     "UNITED ARAB EMIRATES",
+     381
+    ],
+    [
+     "NIGERIA",
+     335
+    ],
+    [
+     "UNITED KINGDOM",
+     282
+    ],
+    [
+     "MEXICO",
+     222
+    ],
+    [
+     "NETHERLANDS",
+     142
+    ],
+    [
+     "ITALY",
+     138
+    ],
+    [
+     "SAUDI ARABIA",
+     87
+    ],
+    [
+     "IRAN",
+     81
+    ],
+    [
+     "DENMARK",
+     67
+    ],
+    [
+     "NORWAY",
+     59
+    ],
+    [
+     "QATAR",
+     59
+    ],
+    [
+     "AUSTRALIA",
+     58
+    ],
+    [
+     "CAMEROON",
+     44
+    ]
+   ]
+  },
+  "petroleum-terminals": {
+   "bbox": [
+    -176.64223,
+    -54.80378,
+    145.72625,
+    70.68745
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 55,
+   "distributions": {
+    "COMMODITY": [
+     [
+      "N/A",
+      1211
+     ],
+     [
+      "REFINED",
+      763
+     ],
+     [
+      "REFINED, CHEMICALS",
+      388
+     ],
+     [
+      "CRUDE",
+      189
+     ],
+     [
+      "CRUDE OIL",
+      172
+     ],
+     [
+      "REFINED, BIOFUEL",
+      148
+     ],
+     [
+      "ASPHALT",
+      141
+     ],
+     [
+      "REFINED, BIOFUEL, CHEMICALS",
+      91
+     ],
+     [
+      "CHEMICALS",
+      77
+     ],
+     [
+      "REFINED, ASPHALT",
+      55
+     ],
+     [
+      "CRUDE, REFINED, CHEMICALS",
+      52
+     ],
+     [
+      "CRUDE, REFINED, ASPHALT, CHEMICALS",
+      46
+     ],
+     [
+      "CRUDE, REFINED",
+      35
+     ],
+     [
+      "LVP PRODUCTS",
+      33
+     ],
+     [
+      "REFINED, ASPHALT, CHEMICALS",
+      32
+     ],
+     [
+      "HVP PRODUCTS",
+      25
+     ],
+     [
+      "GAS",
+      19
+     ],
+     [
+      "CRUDE, CHEMICALS",
+      16
+     ],
+     [
+      "OIL",
+      16
+     ],
+     [
+      "CONDENSATE",
+      13
+     ],
+     [
+      "CRUDE, REFINED, ASPHALT",
+      12
+     ],
+     [
+      "OIL/GAS",
+      10
+     ],
+     [
+      "BIOFUEL",
+      8
+     ],
+     [
+      "OIL (UNSPECIFIED)",
+      7
+     ],
+     [
+      "ASPHALT, CHEMICALS",
+      6
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS",
+      5
+     ],
+     [
+      "CRUDE, ASPHALT, CHEMICALS",
+      4
+     ],
+     [
+      "BUTANE",
+      3
+     ],
+     [
+      "CRUDE, ASPHALT",
+      3
+     ],
+     [
+      "HYDROCARBON DILUENTS",
+      3
+     ],
+     [
+      "LIQUEFIED BULK PETROLEUM",
+      3
+     ],
+     [
+      "LIQUID ETHANE",
+      3
+     ],
+     [
+      "OIL-WELL EFFLUENT",
+      3
+     ],
+     [
+      "REFINED, ASPHALT, BIOFUEL",
+      3
+     ],
+     [
+      "REFINED, ASPHALT, BIOFUEL, CHEMICALS",
+      3
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS, LIQUEFIED PETROLEUM GAS (LPG)",
+      2
+     ],
+     [
+      "CRUDE, REFINED, BIOFUEL",
+      2
+     ],
+     [
+      "CRUDE, REFINED, BIOFUEL, CHEMICALS",
+      2
+     ],
+     [
+      "MISC LIQUIDS",
+      2
+     ],
+     [
+      "PROPANE",
+      2
+     ],
+     [
+      "REFINED PETROLEUM PRODUCTS",
+      2
+     ],
+     [
+      "REFINED PRODUCTS",
+      2
+     ],
+     [
+      "SALT WATER",
+      2
+     ],
+     [
+      "ASPHALT, BIOFUEL",
+      1
+     ],
+     [
+      "ASPHALT, BUTANE, LUBRICANT OIL, LIQUEFIED PETROLEUM GAS (LPG), FUEL OIL, JET OIL, NAPHTHA",
+      1
+     ],
+     [
+      "ASPHALT, CRUDE",
+      1
+     ],
+     [
+      "CABINDA AND NEMBA CRUDE OIL, LIQUEFIED PETROLEUM GAS (LPG)",
+      1
+     ],
+     [
+      "CHEMICALS, REFINED",
+      1
+     ],
+     [
+      "CRUDE OIL, DIESEL, DUAL PURPOSE KEROSENE (DPK), PETROL, BASE OIL",
+      1
+     ],
+     [
+      "CRUDE OIL, GAS, FUEL OIL",
+      1
+     ],
+     [
+      "CRUDE OIL, LIQUEFIED NATURAL GAS (LNG)",
+      1
+     ],
+     [
+      "CRUDE OIL, LIQUEFIED PETROLEUM GAS (LPG)",
+      1
+     ],
+     [
+      "CRUDE OIL, LIQUEFIED PETROLEUM GAS (LPG), JET FUEL, JET GASOLINE, FUEL OIL, BASE OIL",
+      1
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS, GAS (UNSPECIFIED)",
+      1
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS, LIQUEFIED NATURAL GAS (LNG)",
+      1
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS, LIQUEFIED PETROLEUM GAS (LPG), NATURAL GAS PLANT LIQUIDS (NGPL)",
+      1
+     ],
+     [
+      "CRUDE OIL, REFINED OIL PRODUCTS, PETROCHEMICALS (METHANOL, AMMONIA), LIQUEFIED PETROLEUM GAS (LPG), LIQUEFIED NATURAL GAS (LNG)",
+      1
+     ],
+     [
+      "CRUDE OIL, REFINED PETROLEUM PRODUCTS, NATURAL GAS",
+      1
+     ],
+     [
+      "CRUDE, BIOFUEL, CHEMICALS",
+      1
+     ],
+     [
+      "CRUDE, REFINED, ASPHALT, BIOFUEL",
+      1
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "BULK TERMINAL",
+      866
+     ],
+     [
+      "MARINE TERMINAL",
+      566
+     ],
+     [
+      "N/A",
+      526
+     ],
+     [
+      "TANK FARM/OIL LOADING AND UNLOADING TERMINAL",
+      353
+     ],
+     [
+      "TANK FARM",
+      200
+     ],
+     [
+      "REFINERY TERMINAL",
+      146
+     ],
+     [
+      "AIRPORT TERMINAL",
+      122
+     ],
+     [
+      "BREAKOUT TANKS - CRUDE",
+      117
+     ],
+     [
+      "LPG TERMINAL",
+      115
+     ],
+     [
+      "ASPHALT TERMINAL",
+      100
+     ],
+     [
+      "BREAKOUT TANKS",
+      76
+     ],
+     [
+      "BREAKOUT TANKS - PRODUCTS",
+      64
+     ],
+     [
+      "OIL TERMINAL",
+      56
+     ],
+     [
+      "RAILCAR/OIL LOADING AND UNLOADING TERMINAL",
+      42
+     ],
+     [
+      "LIQUID FUEL DISPATCH TERMINAL",
+      33
+     ],
+     [
+      "MARINE TERMINAL - ASPHALT",
+      32
+     ],
+     [
+      "STORAGE TANK",
+      31
+     ],
+     [
+      "SHIPPING TERMINAL",
+      29
+     ],
+     [
+      "CRUDE TERMINAL",
+      26
+     ],
+     [
+      "THIRD PARTY TANK FARM/OIL LLOADING AND UNLOADING TERMINAL",
+      23
+     ],
+     [
+      "TANK TERMINAL",
+      21
+     ],
+     [
+      "ASPHALT PROCESSING",
+      12
+     ],
+     [
+      "ABOVE GROUND TANKS",
+      9
+     ],
+     [
+      "LPG STORAGE FACILITY",
+      9
+     ],
+     [
+      "TANKER TERMINAL",
+      9
+     ],
+     [
+      "MARINE TERMINAL - CRUDE",
+      8
+     ],
+     [
+      "BULK TERMINAL - RAILROAD",
+      7
+     ],
+     [
+      "EXPORT TERMINAL",
+      6
+     ],
+     [
+      "OILY BYPRODUCT STORAGE",
+      6
+     ],
+     [
+      "PETROLEUM BULK STATIONS AND TERMINALS",
+      5
+     ],
+     [
+      "PROCESSING PLANT",
+      5
+     ],
+     [
+      "AFB TERMINAL",
+      4
+     ],
+     [
+      "ASPHALT REFINERY",
+      4
+     ],
+     [
+      "ETHANOL TERMINAL",
+      4
+     ],
+     [
+      "NGL TERMINAL",
+      4
+     ],
+     [
+      "BREAKOUT TANKS - CRUDE AND PRODUCTS",
+      3
+     ],
+     [
+      "NATIONAL ENERGY BOARD (NEB) REGULATED TERMINAL",
+      3
+     ],
+     [
+      "ETHANOL BIOREFINERY",
+      2
+     ],
+     [
+      "LOADING BUOY",
+      2
+     ],
+     [
+      "LPG UNDERGROUND CAVERNS",
+      2
+     ],
+     [
+      "PETROCHEMICAL TERMINAL",
+      2
+     ],
+     [
+      "ASPHALT REFINERY - MARINE",
+      1
+     ],
+     [
+      "ASPHALT REFINERY AND TERMINAL",
+      1
+     ],
+     [
+      "BIODIESEL PLANT",
+      1
+     ],
+     [
+      "CRUDE UNDERGROUND CAVERNS",
+      1
+     ],
+     [
+      "EXCHANGE HUB",
+      1
+     ],
+     [
+      "EXTERNAL FLOAT R T",
+      1
+     ],
+     [
+      "LNG TERMINAL",
+      1
+     ],
+     [
+      "MARINE AIRPORT TERMINAL",
+      1
+     ],
+     [
+      "NGL PLANT",
+      1
+     ],
+     [
+      "PETROLEUM MERCHANT WHOLESALE",
+      1
+     ],
+     [
+      "TANK YARD",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      2851
+     ],
+     [
+      "N/A",
+      514
+     ],
+     [
+      "INACTIVE",
+      212
+     ],
+     [
+      "ABANDONED",
+      53
+     ],
+     [
+      "OTHER",
+      27
+     ],
+     [
+      "PERMITTING",
+      4
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T18:05:44.019Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Petroleum_Terminals",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      2851
+     ],
+     [
+      "N/A",
+      514
+     ],
+     [
+      "INACTIVE",
+      212
+     ],
+     [
+      "ABANDONED",
+      53
+     ],
+     [
+      "OTHER",
+      27
+     ],
+     [
+      "PERMITTING",
+      4
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 3661,
+     "quantiles": [
+      0.4444444444444444,
+      0.6944444444444445,
+      0.6944444444444445,
+      0.75,
+      0.9444444444444445,
+      0.9444444444444445
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 3658,
+     "positive": 2,
+     "quantiles": [
+      6.52547,
+      16.271225,
+      32.51415,
+      48.757075,
+      58.50283,
+      64.35028299999999
+     ],
+     "zero": 1
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 1488,
+     "positive": 2154,
+     "quantiles": [
+      40000.0,
+      107000.0,
+      242500.0,
+      601500.0,
+      1950000.0,
+      10140999.99999994
+     ],
+     "zero": 19
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "33588569821589835040789:3661",
+   "rows": 3661,
+   "source_ids_not_in_catalog": 0,
+   "sources": 17,
+   "sources_table": [
+    [
+     "93",
+     "2021-07-09",
+     "2021-07-09",
+     2302,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2021)"
+    ],
+    [
+     "3,4",
+     "2025-02-03",
+     "2025-02-03",
+     421,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "9",
+     "2025-02-02",
+     "2025-02-02",
+     246,
+     "ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     232,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "126, 267",
+     "2025-02-03",
+     "2025-02-03",
+     135,
+     "BRAZIL, NATIONAL AGENCY OF PETROLEUM, NATURAL GAS AND HYDROCARBONS (2025); EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "158",
+     "2021-08-13",
+     "2021-08-13",
+     78,
+     "U.S. GEOLOGICAL SURVEY (2021)"
+    ],
+    [
+     "227",
+     "2018-09-28",
+     "2018-09-28",
+     73,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2018)"
+    ],
+    [
+     "112",
+     "2024-07-16",
+     "2024-07-16",
+     33,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2024)"
+    ],
+    [
+     "165",
+     "2019-11-01",
+     "2019-11-01",
+     31,
+     "NIGERIAN OIL SPILL DETECTION AND RESPONSE AGENCY (2019)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     30,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "265",
+     "2024-01-24",
+     "2024-01-24",
+     18,
+     "NORTH SEA TRANSITION AUTHORITY (2024)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     15,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "40,41,42,43",
+     "2025-02-02",
+     "2025-02-02",
+     15,
+     "GOVERNMENT OF SASKATCHEWAN (2022); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025)"
+    ],
+    [
+     "84",
+     "2024-05-27",
+     "2024-05-27",
+     15,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2024)"
+    ],
+    [
+     "166",
+     "2017-06-24",
+     "2017-06-24",
+     10,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "52",
+     "2025-02-02",
+     "2025-02-02",
+     6,
+     "PETRINEX (MANITOBA) (2025)"
+    ],
+    [
+     "168",
+     "2024-11-01",
+     "2024-11-01",
+     1,
+     "GHAZANFAR GROUP (2024)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     232
+    ],
+    [
+     "2017",
+     40
+    ],
+    [
+     "2018",
+     73
+    ],
+    [
+     "2019",
+     31
+    ],
+    [
+     "2021",
+     2380
+    ],
+    [
+     "2024",
+     67
+    ],
+    [
+     "2025",
+     838
+    ]
+   ],
+   "step_counts": {
+    "liquids-capacity": {
+     "classes": [
+      153,
+      329,
+      1672
+     ],
+     "missing": 1507
+    },
+    "quality": {
+     "classes": [
+      380,
+      2250,
+      590,
+      441
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "LIQ_CAPACITY_BPD",
+    "COMMODITY"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     2302
+    ],
+    [
+     "CANADA",
+     703
+    ],
+    [
+     "BRAZIL",
+     135
+    ],
+    [
+     "MEXICO",
+     73
+    ],
+    [
+     "NIGERIA",
+     39
+    ],
+    [
+     "SAUDI ARABIA",
+     35
+    ],
+    [
+     "ARGENTINA",
+     33
+    ],
+    [
+     "KUWAIT",
+     33
+    ],
+    [
+     "VENEZUELA",
+     30
+    ],
+    [
+     "THAILAND",
+     28
+    ],
+    [
+     "NORWAY",
+     18
+    ],
+    [
+     "UNITED KINGDOM",
+     18
+    ],
+    [
+     "YEMEN",
+     18
+    ],
+    [
+     "LIBYA",
+     17
+    ],
+    [
+     "ITALY",
+     15
+    ]
+   ]
+  },
+  "pipelines": {
+   "bbox": [
+    -151.558919,
+    -53.968656,
+    177.528977,
+    82.512702
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "PIPE_DIAMETER_MM",
+     "DOUBLE"
+    ],
+    [
+     "PIPE_LENGTH_KM",
+     "DOUBLE"
+    ],
+    [
+     "PIPE_MATERIAL",
+     "VARCHAR"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 224,
+   "distributions": {
+    "FAC_TYPE": [
+     [
+      "NATURAL GAS DISTRIBUTION",
+      769919
+     ],
+     [
+      "N/A",
+      364724
+     ],
+     [
+      "GAS GATHERING",
+      350732
+     ],
+     [
+      "FLOWLINE",
+      92462
+     ],
+     [
+      "OIL GATHERING PIPELINE",
+      71405
+     ],
+     [
+      "GAS TRANSMISSION",
+      58421
+     ],
+     [
+      "CRUDE OIL GATHERING",
+      42962
+     ],
+     [
+      "GAS GATHERING PIPELINE",
+      27699
+     ],
+     [
+      "WATER GATHERING PIPELINE",
+      23219
+     ],
+     [
+      "HIGHLY VOLATILE LIQUID PRODUCT",
+      15673
+     ],
+     [
+      "CRUDE OIL TRANSMISSION",
+      11025
+     ],
+     [
+      "DISCHARGE LINE",
+      8092
+     ],
+     [
+      "PIPELINE",
+      4643
+     ],
+     [
+      "REFINED LIQUID PRODUCT",
+      3890
+     ],
+     [
+      "GATHERING",
+      2471
+     ],
+     [
+      "UNDERGROUND",
+      1378
+     ],
+     [
+      "TRANSMISSION",
+      1331
+     ],
+     [
+      "GAS PIPELINE",
+      1179
+     ],
+     [
+      "OIL AND GAS PIPELINE",
+      976
+     ],
+     [
+      "PNEUMATIC PUMPING LINE",
+      638
+     ],
+     [
+      "CARBON DIOXIDE",
+      577
+     ],
+     [
+      "POLYDUCT",
+      499
+     ],
+     [
+      "GAS OFFSHORE",
+      491
+     ],
+     [
+      "INTERMEDIATE",
+      453
+     ],
+     [
+      "OIL PIPELINE",
+      401
+     ],
+     [
+      "FUEL GAS",
+      377
+     ],
+     [
+      "FLOW",
+      326
+     ],
+     [
+      "OUTFLOW PIPELINE",
+      258
+     ],
+     [
+      "ABOVEGROUND",
+      254
+     ],
+     [
+      "TRANSPORT PIPELINE - TRUNKLINE",
+      207
+     ],
+     [
+      "OTHER GATHERING PIPELINE",
+      170
+     ],
+     [
+      "TRUNKLINE",
+      157
+     ],
+     [
+      "DISTRIBUTION",
+      91
+     ],
+     [
+      "INJECTION",
+      89
+     ],
+     [
+      "TRANSMISSION PIPELINE",
+      85
+     ],
+     [
+      "AQUADUCT",
+      82
+     ],
+     [
+      "CRUDE OIL OFFSHORE",
+      82
+     ],
+     [
+      "SALT WATER PIPELINE",
+      81
+     ],
+     [
+      "WATER INJECTION LINE",
+      75
+     ],
+     [
+      "MULTI PURPOSE PIPELINE",
+      65
+     ],
+     [
+      "ANHYDROUS AMMONIA",
+      63
+     ],
+     [
+      "GASOLINE PIPELINE",
+      51
+     ],
+     [
+      "GAS DOMESTIC",
+      40
+     ],
+     [
+      "TRANSPORT PIPELINE - LOOP",
+      39
+     ],
+     [
+      "NITROGEN PIPELINE",
+      36
+     ],
+     [
+      "EXPORT PIPELINE",
+      33
+     ],
+     [
+      "OIL DOMESTIC",
+      31
+     ],
+     [
+      "TRANSPORT PIPELINE - PARALLEL",
+      31
+     ],
+     [
+      "GAS EXPORT",
+      27
+     ],
+     [
+      "DISTRIBUTION PIPELINE",
+      19
+     ],
+     [
+      "PETROLEUM PIPELINE",
+      18
+     ],
+     [
+      "WATER PIPELINE",
+      9
+     ],
+     [
+      "LIQUID GATHERING",
+      8
+     ],
+     [
+      "TRANSPORT PIPELINE",
+      8
+     ],
+     [
+      "TRANSPORT PIPELINE - PROJECT",
+      7
+     ],
+     [
+      "FUEL OIL PIPELINE",
+      5
+     ],
+     [
+      "INSTRUMENTATION",
+      5
+     ],
+     [
+      "JET FUEL PIPELINE",
+      5
+     ],
+     [
+      "DILUENT PIPELINE",
+      4
+     ],
+     [
+      "OIL EXPORT",
+      4
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      1315851
+     ],
+     [
+      "ABANDONED",
+      305303
+     ],
+     [
+      "N/A",
+      168142
+     ],
+     [
+      "INACTIVE",
+      64427
+     ],
+     [
+      "PERMITTING",
+      2213
+     ],
+     [
+      "OTHER",
+      1785
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      388
+     ]
+    ],
+    "PIPE_MATERIAL": [
+     [
+      "N/A",
+      830931
+     ],
+     [
+      "POLYETHYLENE",
+      563291
+     ],
+     [
+      "STEEL",
+      345528
+     ],
+     [
+      "API 5L GR B",
+      32811
+     ],
+     [
+      "FIBREGLASS",
+      13029
+     ],
+     [
+      "COMPOSITE",
+      12220
+     ],
+     [
+      "CARBON STEEL",
+      12023
+     ],
+     [
+      "ASTM A53 GR B",
+      11727
+     ],
+     [
+      "ERFV",
+      9970
+     ],
+     [
+      "API 5L GR X52",
+      5892
+     ],
+     [
+      "POLYMERIZING VINYL CHLORIDE",
+      4694
+     ],
+     [
+      "J55",
+      4169
+     ],
+     [
+      "ALUMINUM",
+      2871
+     ],
+     [
+      "API 5L J55",
+      2318
+     ],
+     [
+      "SIN DATO",
+      1172
+     ],
+     [
+      "API 5L GR X42",
+      1135
+     ],
+     [
+      "PEAD",
+      612
+     ],
+     [
+      "PE",
+      464
+     ],
+     [
+      "POLYVINYL CHLORIDE",
+      363
+     ],
+     [
+      "HIGN DENSITY POLYETHYLENE/FLEXPIPE LINEPIPE",
+      356
+     ],
+     [
+      "PRFV",
+      238
+     ],
+     [
+      "ASTM A53 GR B STEEL",
+      228
+     ],
+     [
+      "ASBESTOS CEMENT",
+      194
+     ],
+     [
+      "API 5L SCH40",
+      167
+     ],
+     [
+      "FIBERGLASS",
+      158
+     ],
+     [
+      "API 5L GR X56",
+      121
+     ],
+     [
+      "STAINLESS STEEL",
+      102
+     ],
+     [
+      "HIGH DENSITY POLYETHYLENE",
+      92
+     ],
+     [
+      "API 5L SCH80",
+      78
+     ],
+     [
+      "X42",
+      77
+     ],
+     [
+      "API 5L X65",
+      72
+     ],
+     [
+      "POLYETHYLENE(NOT CERTIFIED)",
+      70
+     ],
+     [
+      "API 5L X56",
+      63
+     ],
+     [
+      "FLEXIBLE WITH FIBER REINFORCEMENT",
+      56
+     ],
+     [
+      "TUBING",
+      49
+     ],
+     [
+      "COATED STEEL",
+      47
+     ],
+     [
+      "POLY (NOT CERTIFIED)",
+      45
+     ],
+     [
+      "FLEXIPIPE",
+      44
+     ],
+     [
+      "PVC",
+      43
+     ],
+     [
+      "API 5L GR X60",
+      33
+     ],
+     [
+      "ALDIL",
+      30
+     ],
+     [
+      "X56",
+      27
+     ],
+     [
+      "API5LB STEEL",
+      23
+     ],
+     [
+      "API5L GR B",
+      20
+     ],
+     [
+      "GRB",
+      20
+     ],
+     [
+      "SC J-55 STEEL",
+      19
+     ],
+     [
+      "ASTM A53GR STEEL",
+      18
+     ],
+     [
+      "FLEXIBLE WITH METALLIC REINFORCEMENT",
+      17
+     ],
+     [
+      "ASTM A106 GR B",
+      16
+     ],
+     [
+      "RECOVERED STEEL",
+      15
+     ],
+     [
+      "API 5L X42",
+      14
+     ],
+     [
+      "API 5L X52",
+      13
+     ],
+     [
+      "CARBON STEEL 5L GRADE X 65",
+      13
+     ],
+     [
+      "GR B",
+      13
+     ],
+     [
+      "API 5L GR X-42",
+      12
+     ],
+     [
+      "CBA",
+      12
+     ],
+     [
+      "API 5LX X-52",
+      11
+     ],
+     [
+      "ASTM A53-70",
+      11
+     ],
+     [
+      "ERFV (CENTRON #2000)",
+      10
+     ],
+     [
+      "FIBERGLASS REINFORCED",
+      10
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiLineString",
+    "MultiLineString Z"
+   ],
+   "gpkg_last_change": "2026-09-17T18:01:18.611Z",
+   "layer": "Oil_and_Natural_Gas_Pipelines",
+   "length_km": 2595746.0,
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      1315851
+     ],
+     [
+      "ABANDONED",
+      305303
+     ],
+     [
+      "N/A",
+      168142
+     ],
+     [
+      "INACTIVE",
+      64427
+     ],
+     [
+      "PERMITTING",
+      2213
+     ],
+     [
+      "OTHER",
+      1785
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      388
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 1858109,
+     "quantiles": [
+      0.6666666666666666,
+      0.6666666666666666,
+      0.8333333333333334,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 1858109,
+     "positive": 0,
+     "quantiles": null,
+     "zero": 0
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 1858028,
+     "positive": 81,
+     "quantiles": [
+      63.0,
+      71.2,
+      95.9,
+      170.0,
+      233.0,
+      431.60000000000014
+     ],
+     "zero": 0
+    },
+    "PIPE_DIAMETER_MM": {
+     "missing": 924919,
+     "positive": 931930,
+     "quantiles": [
+      60.5,
+      88.9,
+      114.0,
+      168.0,
+      324.0,
+      762.0
+     ],
+     "zero": 1260
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "17145728669916471090075793:1858109",
+   "rows": 1858109,
+   "source_ids_not_in_catalog": 0,
+   "sources": 33,
+   "sources_table": [
+    [
+     "11",
+     "2023-12-15",
+     "2023-12-15",
+     769919,
+     "GOVERNMENT OF ALBERTA (2023)"
+    ],
+    [
+     "197",
+     "2025-01-29",
+     "2025-01-29",
+     483916,
+     "TEXAS RAILROAD COMMISSION (2025)"
+    ],
+    [
+     "222",
+     "2025-02-02",
+     "2025-02-02",
+     322323,
+     "ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "115",
+     "2025-02-01",
+     "2025-02-01",
+     123000,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "46",
+     "2025-02-03",
+     "2025-02-03",
+     97105,
+     "SASKATCHEWAN MINING AND PETROLEUM ATLAS (2025)"
+    ],
+    [
+     "96",
+     "2020-10-21",
+     "2020-10-21",
+     33225,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2020)"
+    ],
+    [
+     "228",
+     "2025-02-02",
+     "2025-02-02",
+     11343,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2025)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     6950,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "33",
+     "2025-01-31",
+     "2025-01-31",
+     5143,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "61",
+     "2019-07-24",
+     "2019-07-24",
+     1151,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "31",
+     "2019-07-24",
+     "2019-07-24",
+     655,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "158",
+     "2021-08-13",
+     "2021-08-13",
+     576,
+     "U.S. GEOLOGICAL SURVEY (2021)"
+    ],
+    [
+     "63",
+     "2019-07-24",
+     "2019-07-24",
+     374,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "267",
+     "2024-07-01",
+     "2024-07-01",
+     362,
+     "EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "116",
+     "2023-06-29",
+     "2023-06-29",
+     296,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "166",
+     "2017-06-24",
+     "2017-06-24",
+     224,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "62",
+     "2019-07-24",
+     "2019-07-24",
+     212,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "241",
+     "2024-12-15",
+     "2024-12-15",
+     204,
+     "GEOLOGICAL SURVEY OF QUEENSLAND, DEPARTMENT OF RESOURCES (2024)"
+    ],
+    [
+     "32",
+     "2019-07-24",
+     "2019-07-24",
+     196,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "53",
+     "2019-07-24",
+     "2019-07-24",
+     177,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "95",
+     "2020-10-21",
+     "2020-10-21",
+     136,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2020)"
+    ],
+    [
+     "261",
+     "2017-01-01",
+     "2017-01-01",
+     109,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "124",
+     "2016-11-01",
+     "2016-11-01",
+     102,
+     "GEOBOLIVIA (2016)"
+    ],
+    [
+     "229",
+     "2021-07-29",
+     "2021-07-29",
+     81,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2021)"
+    ],
+    [
+     "230",
+     "2021-07-29",
+     "2021-07-29",
+     69,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2021)"
+    ],
+    [
+     "77",
+     "2019-07-24",
+     "2019-07-24",
+     62,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "71",
+     "2019-07-24",
+     "2019-07-24",
+     52,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "54",
+     "2019-07-24",
+     "2019-07-24",
+     41,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "231",
+     "2021-07-29",
+     "2021-07-29",
+     31,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2021)"
+    ],
+    [
+     "69",
+     "2019-07-24",
+     "2019-07-24",
+     29,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "67",
+     "2019-07-24",
+     "2019-07-24",
+     21,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "73",
+     "2019-07-24",
+     "2019-07-24",
+     15,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "65",
+     "2019-07-24",
+     "2019-07-24",
+     10,
+     "NATURAL RESOURCES CANADA (2019)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     6950
+    ],
+    [
+     "2016",
+     102
+    ],
+    [
+     "2017",
+     333
+    ],
+    [
+     "2019",
+     2995
+    ],
+    [
+     "2020",
+     33361
+    ],
+    [
+     "2021",
+     757
+    ],
+    [
+     "2023",
+     770215
+    ],
+    [
+     "2024",
+     566
+    ],
+    [
+     "2025",
+     1042830
+    ]
+   ],
+   "step_counts": {
+    "diameter": {
+     "classes": [
+      327207,
+      504878,
+      70397,
+      29448
+     ],
+     "missing": 926179
+    },
+    "quality": {
+     "classes": [
+      44079,
+      770929,
+      509311,
+      533790
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "PIPE_DIAMETER_MM",
+    "COMMODITY",
+    "PIPE_LENGTH_KM"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z13",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     1197382
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     517327
+    ],
+    [
+     "ARGENTINA",
+     123284
+    ],
+    [
+     "MEXICO",
+     11516
+    ],
+    [
+     "SAUDI ARABIA",
+     2487
+    ],
+    [
+     "UNITED KINGDOM",
+     1594
+    ],
+    [
+     "UNITED ARAB EMIRATES",
+     860
+    ],
+    [
+     "BRAZIL",
+     361
+    ],
+    [
+     "AUSTRALIA",
+     216
+    ],
+    [
+     "LIBYA",
+     216
+    ],
+    [
+     "NETHERLANDS",
+     201
+    ],
+    [
+     "EGYPT",
+     179
+    ],
+    [
+     "YEMEN",
+     166
+    ],
+    [
+     "QATAR",
+     165
+    ],
+    [
+     "NORWAY",
+     151
+    ]
+   ]
+  },
+  "production": {
+   "bbox": [
+    -157.05336,
+    25.93901,
+    -74.83491,
+    71.26795
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "SPUD_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMP_DATE",
+     "VARCHAR"
+    ],
+    [
+     "DRILL_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "OIL_BBL",
+     "DOUBLE"
+    ],
+    [
+     "GAS_MCF",
+     "DOUBLE"
+    ],
+    [
+     "WATER_BBL",
+     "DOUBLE"
+    ],
+    [
+     "CONDENSATE_BBL",
+     "DOUBLE"
+    ],
+    [
+     "PROD_DAYS",
+     "BIGINT"
+    ],
+    [
+     "PROD_YEAR",
+     "BIGINT"
+    ],
+    [
+     "ENTITY_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 1,
+   "distributions": {
+    "ENTITY_TYPE": [
+     [
+      "WELL",
+      522152
+     ],
+     [
+      "LEASE",
+      345878
+     ],
+     [
+      "PRODUCTION REPORTING UNIT",
+      2891
+     ]
+    ],
+    "PROD_YEAR": [
+     [
+      2022,
+      870921
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "TEXAS",
+      233909
+     ],
+     [
+      "PENNSYLVANIA",
+      90738
+     ],
+     [
+      "CALIFORNIA",
+      80890
+     ],
+     [
+      "OHIO",
+      63463
+     ],
+     [
+      "WEST VIRGINIA",
+      62603
+     ],
+     [
+      "OKLAHOMA",
+      52841
+     ],
+     [
+      "NEW MEXICO",
+      52649
+     ],
+     [
+      "COLORADO",
+      49211
+     ],
+     [
+      "WYOMING",
+      42140
+     ],
+     [
+      "KANSAS",
+      34543
+     ],
+     [
+      "NORTH DAKOTA",
+      19942
+     ],
+     [
+      "UTAH",
+      13977
+     ],
+     [
+      "LOUISIANA",
+      13937
+     ],
+     [
+      "MONTANA",
+      13708
+     ],
+     [
+      "NEW YORK",
+      13317
+     ],
+     [
+      "ARKANSAS",
+      11420
+     ],
+     [
+      "KENTUCKY",
+      10648
+     ],
+     [
+      "MISSISSIPPI",
+      5101
+     ],
+     [
+      "ALASKA",
+      2993
+     ],
+     [
+      "MICHIGAN",
+      2891
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T18:02:14.323Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Oil_and_Natural_Gas_Production",
+   "match": {
+    "ENTITY_TYPE": [
+     [
+      "WELL",
+      522152
+     ],
+     [
+      "LEASE",
+      345878
+     ],
+     [
+      "PRODUCTION REPORTING UNIT",
+      2891
+     ]
+    ]
+   },
+   "numeric": {
+    "GAS_MCF": {
+     "missing": 0,
+     "positive": 578568,
+     "quantiles": [
+      179.0,
+      970.0,
+      5710.0,
+      29800.0,
+      116000.0,
+      1220000.0
+     ],
+     "zero": 292353
+    },
+    "OIL_BBL": {
+     "missing": 0,
+     "positive": 342373,
+     "quantiles": [
+      21.0,
+      107.0,
+      686.0,
+      3960.0,
+      17600.0,
+      163000.0
+     ],
+     "zero": 528548
+    }
+   },
+   "reader_duplicates": 537,
+   "row_hash": "8028322206436530677460163:870921",
+   "rows": 870921,
+   "source_ids_not_in_catalog": 0,
+   "sources": 20,
+   "sources_table": [
+    [
+     "252",
+     "2024-10-17",
+     "2024-10-17",
+     233909,
+     "TEXAS RAILROAD COMMISSION (2024)"
+    ],
+    [
+     "215",
+     "2023-12-01",
+     "2023-12-01",
+     90738,
+     "PENNSYLVANIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2023)"
+    ],
+    [
+     "188, 247",
+     "2024-09-30",
+     "2024-09-30",
+     80890,
+     "CALGEM GIS MAPPING (2025); CALGEM WELLSTAR (2024)"
+    ],
+    [
+     "213",
+     "2024-10-11",
+     "2024-10-11",
+     63463,
+     "OHIO DEPARTMENT OF NATURAL RESOURCES (2025)"
+    ],
+    [
+     "151, 152",
+     "2021-12-01",
+     "2021-12-01",
+     62603,
+     "WEST VIRGINIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2021); WEST VIRGINIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2021)"
+    ],
+    [
+     "254",
+     "2024-10-10",
+     "2024-10-10",
+     52841,
+     "OKLAHOMA TAX COMMISSION (2024)"
+    ],
+    [
+     "156, 210",
+     "2024-08-15",
+     "2024-08-15",
+     52649,
+     "NEW MEXICO OIL CONSERVATION DIVISION (2024); NEW MEXICO ENERGY, MINERALS AND NATURAL RESOURCES DEPARTMENT (2025)"
+    ],
+    [
+     "189, 248",
+     "2024-10-14",
+     "2024-10-14",
+     49211,
+     "COLORADO OIL AND GAS CONSERVATION COMMISSION (2025); COLORADO ENERGY & CARBON MANAGEMENT COMMISSION (2024)"
+    ],
+    [
+     "201",
+     "2024-09-01",
+     "2024-09-01",
+     42140,
+     "WYOMING OIL AND GAS CONSERVATION COMMISSION (2024)"
+    ],
+    [
+     "192, 249",
+     "2024-09-25",
+     "2024-09-25",
+     34543,
+     "KANSAS GEOLOGICAL SURVEY, UNIVERSITY OF KANSAS (2025); KANSAS GEOLOGICAL SURVEY, UNIVERSITY OF KANSAS (2024)"
+    ],
+    [
+     "200",
+     "2024-09-01",
+     "2024-09-01",
+     19942,
+     "NORTH DAKOTA MINERAL RESOURCES, OIL AND GAS DIVISION (2024)"
+    ],
+    [
+     "202, 218",
+     "2024-10-17",
+     "2024-10-17",
+     13977,
+     "UTAH DIVISION OF OIL, GAS AND MINING (2024); UTAH DIVISION OF OIL, GAS AND MINING (2025)"
+    ],
+    [
+     "250",
+     "2024-09-04",
+     "2024-09-04",
+     13937,
+     "LOUISIANA DEPARTMENT OF NATURAL RESOURCES (2024)"
+    ],
+    [
+     "209, 243",
+     "2024-10-15",
+     "2024-10-15",
+     13708,
+     "MONTANA BOARD OF OIL AND GAS CONSERVATION (2025); MONTANA BOARD OF OIL AND GAS CONSERVATION (2024)"
+    ],
+    [
+     "154, 211",
+     "2024-08-14",
+     "2024-08-14",
+     13317,
+     "NEW YORK DEPARTMENT OF ENVIRONMENTAL CONSERVATION (2024); NEW YORK DEPARTMENT OF ENVIRONMENTAL CONSERVATION (2025)"
+    ],
+    [
+     "187, 253",
+     "2024-10-11",
+     "2024-10-11",
+     11420,
+     "ARKANSAS GIS OFFICE - ARKANSAS OIL AND GAS COMMISSION (2024); ARKANSAS OIL AND GAS COMMISSION (2024)"
+    ],
+    [
+     "155",
+     "2023-04-15",
+     "2023-04-15",
+     10648,
+     "KENTUCKY ENERGY AND ENVIRONMENT CABINET (2023)"
+    ],
+    [
+     "199, 207",
+     "2024-10-16",
+     "2024-10-16",
+     5101,
+     "MISSISSIPPI STATE OIL & GAS BOARD (2024); MISSISSIPPI STATE OIL & GAS BOARD (2025)"
+    ],
+    [
+     "186, 246",
+     "2024-10-16",
+     "2024-10-16",
+     2993,
+     "ALASKA OIL AND GAS CONSERVATION COMMISSION (2025); ALASKA OIL AND GAS CONSERVATION COMMISSION (2024)"
+    ],
+    [
+     "195, 251",
+     "2024-02-29",
+     "2024-02-29",
+     2891,
+     "MICHIGAN DEPARTMENT OF ENVIRONMENT, GREAT LAKES, AND ENERGY (2025); MICHIGAN DEPARTMENT OF ENVIRONMENT, GREAT LAKES, AND ENERGY (2024)"
+    ]
+   ],
+   "src_date": [
+    "2021-12-01",
+    "2024-10-17",
+    0
+   ],
+   "src_years": [
+    [
+     "2021",
+     62603
+    ],
+    [
+     "2023",
+     101386
+    ],
+    [
+     "2024",
+     706932
+    ]
+   ],
+   "step_counts": {
+    "gas": {
+     "classes": [
+      146804,
+      190295,
+      176884,
+      64585
+     ],
+     "missing": 292353
+    },
+    "oil": {
+     "classes": [
+      83264,
+      107149,
+      102130,
+      49830
+     ],
+     "missing": 528548
+    }
+   },
+   "styled": {
+    "ENTITY_TYPE": [
+     "LEASE",
+     "PRODUCTION REPORTING UNIT",
+     "WELL"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "SRC_DATE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "ENTITY_TYPE",
+    "OIL_BBL",
+    "GAS_MCF",
+    "PROD_YEAR"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z13",
+    "-r1",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     870921
+    ]
+   ]
+  },
+  "refineries": {
+   "bbox": [
+    -158.0914,
+    -53.13453,
+    174.49355,
+    70.32483
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 104,
+   "distributions": {
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      548
+     ],
+     [
+      "OPERATIONAL",
+      141
+     ],
+     [
+      "OTHER",
+      2
+     ],
+     [
+      "INACTIVE",
+      1
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T17:51:00.356Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Crude_Oil_Refineries",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "N/A",
+      548
+     ],
+     [
+      "OPERATIONAL",
+      141
+     ],
+     [
+      "OTHER",
+      2
+     ],
+     [
+      "INACTIVE",
+      1
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 692,
+     "quantiles": [
+      0.27777777777777773,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5555555555555555,
+      0.8055555555555555,
+      0.8055555555555555
+     ],
+     "zero": 0
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 83,
+     "positive": 600,
+     "quantiles": [
+      14000.0,
+      45000.0,
+      103000.0,
+      195250.0,
+      316100.0,
+      650099.9999999999
+     ],
+     "zero": 9
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "6561752732056873827788:692",
+   "rows": 692,
+   "source_ids_not_in_catalog": 0,
+   "sources": 27,
+   "sources_table": [
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     465,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "269",
+     "2024-01-01",
+     "2024-01-01",
+     132,
+     "U.S. ENERGY INFORMATION ADMINISTRATION (2024)"
+    ],
+    [
+     "267",
+     "2024-07-01",
+     "2024-07-01",
+     17,
+     "EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "113",
+     "2025-02-01",
+     "2025-02-01",
+     15,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     12,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "166",
+     "2017-06-24",
+     "2017-06-24",
+     8,
+     "ARCGIS ONLINE (2017)"
+    ],
+    [
+     "224",
+     "2021-07-29",
+     "2021-07-29",
+     6,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2021)"
+    ],
+    [
+     "130",
+     "2006-01-01",
+     "2006-01-01",
+     5,
+     "PRINCETON UNIVERSITY LIBRARY (2006)"
+    ],
+    [
+     "3,4",
+     "2025-02-03",
+     "2025-02-03",
+     5,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "45",
+     "2019-07-24",
+     "2019-07-24",
+     4,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "62",
+     "2019-07-24",
+     "2019-07-24",
+     4,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "126",
+     "2025-02-03",
+     "2025-02-03",
+     2,
+     "BRAZIL, NATIONAL AGENCY OF PETROLEUM, NATURAL GAS AND HYDROCARBONS (2025)"
+    ],
+    [
+     "32",
+     "2019-07-24",
+     "2019-07-24",
+     2,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "63",
+     "2019-07-24",
+     "2019-07-24",
+     2,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "168",
+     "2024-11-01",
+     "2024-11-01",
+     1,
+     "GHAZANFAR GROUP (2024)"
+    ],
+    [
+     "176",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "PERSIAN GULF STAR OIL COMPANY (2022)"
+    ],
+    [
+     "179",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "PARS OIL COMPANY (2022)"
+    ],
+    [
+     "22,170",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); IMAM KHOMEINI OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,171",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); TEHRAN OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,172",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); ESFAHAN OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,173",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); TABRIZ OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,174",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); SHIRAZ OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,175",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); LAVAN OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "22,177",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); BANDAR ABBAS REFINING COMPANY (2022)"
+    ],
+    [
+     "22,178",
+     "2022-07-01",
+     "2022-07-01",
+     1,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014); KERMANSHAH OIL REFINING COMPANY (2022)"
+    ],
+    [
+     "65",
+     "2019-07-24",
+     "2019-07-24",
+     1,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "67",
+     "2019-07-24",
+     "2019-07-24",
+     1,
+     "NATURAL RESOURCES CANADA (2019)"
+    ]
+   ],
+   "src_date": [
+    "2006-01-01",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2006",
+     5
+    ],
+    [
+     "2014",
+     465
+    ],
+    [
+     "2017",
+     20
+    ],
+    [
+     "2019",
+     14
+    ],
+    [
+     "2021",
+     6
+    ],
+    [
+     "2022",
+     10
+    ],
+    [
+     "2024",
+     150
+    ],
+    [
+     "2025",
+     22
+    ]
+   ],
+   "step_counts": {
+    "capacity": {
+     "classes": [
+      270,
+      233,
+      97
+     ],
+     "missing": 92
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "LIQ_CAPACITY_BPD"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     132
+    ],
+    [
+     "CHINA",
+     51
+    ],
+    [
+     "RUSSIAN FEDERATION",
+     41
+    ],
+    [
+     "BRAZIL",
+     32
+    ],
+    [
+     "JAPAN",
+     31
+    ],
+    [
+     "INDIA",
+     22
+    ],
+    [
+     "CANADA",
+     19
+    ],
+    [
+     "ITALY",
+     17
+    ],
+    [
+     "ARGENTINA",
+     15
+    ],
+    [
+     "GERMANY",
+     15
+    ],
+    [
+     "FRANCE",
+     13
+    ],
+    [
+     "UNITED KINGDOM",
+     12
+    ],
+    [
+     "VENEZUELA",
+     12
+    ],
+    [
+     "IRAN",
+     11
+    ],
+    [
+     "ROMANIA",
+     10
+    ]
+   ]
+  },
+  "stations-other": {
+   "bbox": [
+    -158.112,
+    -53.96927,
+    10.68482,
+    70.34476
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 8,
+   "distributions": {
+    "COMMODITY": [
+     [
+      "NATURAL GAS",
+      3778
+     ],
+     [
+      "N/A",
+      2256
+     ],
+     [
+      "CRUDE",
+      586
+     ],
+     [
+      "REFINED PRODUCT",
+      520
+     ],
+     [
+      "CRUDE OIL",
+      455
+     ],
+     [
+      "NGL",
+      284
+     ],
+     [
+      "HVP PRODUCTS",
+      135
+     ],
+     [
+      "LVP PRODUCTS",
+      101
+     ],
+     [
+      "FRESH WATER",
+      61
+     ],
+     [
+      "CONDENSATE",
+      56
+     ],
+     [
+      "SALT WATER",
+      44
+     ],
+     [
+      "LIQUID ETHANE",
+      38
+     ],
+     [
+      "FUEL GAS",
+      32
+     ],
+     [
+      "PROPANE",
+      23
+     ],
+     [
+      "BUTANE",
+      20
+     ],
+     [
+      "OIL-WELL EFFLUENT",
+      20
+     ],
+     [
+      "CRUDE, NGL",
+      13
+     ],
+     [
+      "GAS",
+      12
+     ],
+     [
+      "SOUR NATURAL GAS",
+      9
+     ],
+     [
+      "LPG",
+      8
+     ],
+     [
+      "MG OTHER",
+      6
+     ],
+     [
+      "ETHYLENE",
+      3
+     ],
+     [
+      "OIL",
+      3
+     ],
+     [
+      "HYDROCARBON DILUENTS",
+      2
+     ],
+     [
+      "DIESEL FUEL",
+      1
+     ],
+     [
+      "LIQUID CO2",
+      1
+     ],
+     [
+      "NITROGEN",
+      1
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "REGULATOR STATION",
+      2223
+     ],
+     [
+      "PETROLEUM, OIL, AND LUBRICANTS PUMPING STATION",
+      1623
+     ],
+     [
+      "METER STATION",
+      1483
+     ],
+     [
+      "PUMP STATION",
+      924
+     ],
+     [
+      "GAS FISCAL MEASUREMENT POINT (PIST)",
+      570
+     ],
+     [
+      "CRUDE FISCAL MEASUREMENT POINT (LACT)",
+      487
+     ],
+     [
+      "METER REGULATOR STN.",
+      198
+     ],
+     [
+      "GAS FISCAL MEASUREMENT POINT",
+      197
+     ],
+     [
+      "FLOW STATION",
+      184
+     ],
+     [
+      "NATURAL GAS DELIVERY POINT - INDUSTRIAL, COMMERCIAL, AND OTHER USE",
+      135
+     ],
+     [
+      "LEASE AUTOMATIC CUSTODY TRANSFER UNIT",
+      95
+     ],
+     [
+      "GAS SALES METER",
+      89
+     ],
+     [
+      "MANIFOLD",
+      55
+     ],
+     [
+      "REGULATORY PLANT",
+      55
+     ],
+     [
+      "GASOLINE AND CONDENSATE MEASUREMENT POINT",
+      45
+     ],
+     [
+      "OIL SALES METER",
+      29
+     ],
+     [
+      "NATURAL GAS DELIVERY POINT - THERMOELECTRIC",
+      22
+     ],
+     [
+      "METERING STATION",
+      14
+     ],
+     [
+      "NATURAL GAS DELIVERY POINT - DOWNSTREAM",
+      12
+     ],
+     [
+      "VALVE STATIONS",
+      12
+     ],
+     [
+      "SATELLITE STATION",
+      5
+     ],
+     [
+      "HEATING STATION",
+      4
+     ],
+     [
+      "REPUMP STATION (FUTURE PROJECT)",
+      3
+     ],
+     [
+      "LPG MEASUREMENT POINT",
+      2
+     ],
+     [
+      "NATURAL GAS DELIVERY POINT - INDUSTRIAL (FERTILIZERS)",
+      2
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      4767
+     ],
+     [
+      "N/A",
+      3535
+     ],
+     [
+      "ABANDONED",
+      86
+     ],
+     [
+      "INACTIVE",
+      58
+     ],
+     [
+      "PERMITTING",
+      20
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      2
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T18:06:48.828Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Stations_Other",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      4767
+     ],
+     [
+      "N/A",
+      3535
+     ],
+     [
+      "ABANDONED",
+      86
+     ],
+     [
+      "INACTIVE",
+      58
+     ],
+     [
+      "PERMITTING",
+      20
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      2
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 8468,
+     "quantiles": [
+      0.6388888888888888,
+      0.6666666666666666,
+      0.8888888888888888,
+      0.8888888888888888,
+      0.8888888888888888,
+      0.9444444444444445
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "78124475110040335586111:8468",
+   "rows": 8468,
+   "source_ids_not_in_catalog": 0,
+   "sources": 10,
+   "sources_table": [
+    [
+     "9",
+     "2025-02-02",
+     "2025-02-02",
+     4785,
+     "ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "94",
+     "2021-04-23",
+     "2021-04-23",
+     1623,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2021)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     1159,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "109",
+     "2023-05-02",
+     "2023-05-02",
+     292,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "165",
+     "2019-11-01",
+     "2019-11-01",
+     239,
+     "NIGERIAN OIL SPILL DETECTION AND RESPONSE AGENCY (2019)"
+    ],
+    [
+     "267",
+     "2024-07-01",
+     "2024-07-01",
+     171,
+     "EMPRESA DE PESQUISA ENERG\u00c9TICA (2024)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     139,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     23,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ],
+    [
+     "123",
+     "2013-03-01",
+     "2013-03-01",
+     22,
+     "GEOBOLIVIA (2013)"
+    ],
+    [
+     "132",
+     "2017-01-01",
+     "2017-01-01",
+     15,
+     "ARCGIS ONLINE (2017)"
+    ]
+   ],
+   "src_date": [
+    "2013-03-01",
+    "2025-02-02",
+    0
+   ],
+   "src_years": [
+    [
+     "2013",
+     22
+    ],
+    [
+     "2017",
+     15
+    ],
+    [
+     "2019",
+     239
+    ],
+    [
+     "2021",
+     1623
+    ],
+    [
+     "2022",
+     23
+    ],
+    [
+     "2023",
+     292
+    ],
+    [
+     "2024",
+     171
+    ],
+    [
+     "2025",
+     6083
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      276,
+      2109,
+      5944,
+      139
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     4924
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     1623
+    ],
+    [
+     "ARGENTINA",
+     1451
+    ],
+    [
+     "NIGERIA",
+     239
+    ],
+    [
+     "BRAZIL",
+     171
+    ],
+    [
+     "MEXICO",
+     23
+    ],
+    [
+     "BOLIVIA",
+     22
+    ],
+    [
+     "VENEZUELA",
+     15
+    ]
+   ]
+  },
+  "tank-batteries": {
+   "bbox": [
+    -158.08767,
+    -54.00346,
+    122.58173,
+    64.80843
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "INSTALL_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMMODITY",
+     "VARCHAR"
+    ],
+    [
+     "LIQ_CAPACITY_BPD",
+     "DOUBLE"
+    ],
+    [
+     "LIQ_THROUGHPUT_BPD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_CAPACITY_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "GAS_THROUGHPUT_MMCFD",
+     "DOUBLE"
+    ],
+    [
+     "NUM_STORAGE_TANKS",
+     "BIGINT"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 5,
+   "distributions": {
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      78955
+     ],
+     [
+      "OPERATIONAL",
+      27041
+     ],
+     [
+      "N/A",
+      20797
+     ],
+     [
+      "ABANDONED",
+      3719
+     ],
+     [
+      "OTHER",
+      1456
+     ],
+     [
+      "PERMITTING",
+      234
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      17
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T18:07:05.900Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Tank_Battery",
+   "match": {
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      78955
+     ],
+     [
+      "OPERATIONAL",
+      27041
+     ],
+     [
+      "N/A",
+      20797
+     ],
+     [
+      "ABANDONED",
+      3719
+     ],
+     [
+      "OTHER",
+      1456
+     ],
+     [
+      "PERMITTING",
+      234
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      17
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 132219,
+     "quantiles": [
+      0.47222222222222215,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445,
+      0.9444444444444445
+     ],
+     "zero": 0
+    },
+    "GAS_THROUGHPUT_MMCFD": {
+     "missing": 131844,
+     "positive": 203,
+     "quantiles": [
+      0.00706,
+      0.03285,
+      0.318,
+      1.24,
+      3.420000000000006,
+      8.83
+     ],
+     "zero": 172
+    },
+    "LIQ_CAPACITY_BPD": {
+     "missing": 130872,
+     "positive": 1324,
+     "quantiles": [
+      50.57000000000001,
+      135.0,
+      314.0,
+      1452.5,
+      7535.000000000003,
+      580000.0
+     ],
+     "zero": 23
+    }
+   },
+   "reader_duplicates": 1,
+   "row_hash": "1219305327136665864771482:132219",
+   "rows": 132219,
+   "source_ids_not_in_catalog": 0,
+   "sources": 12,
+   "sources_table": [
+    [
+     "3,4",
+     "2025-02-03",
+     "2025-02-03",
+     99360,
+     "PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025); ALBERTA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "242",
+     "2024-01-15",
+     "2024-01-15",
+     14426,
+     "CHEN ET AL, 2024 (2024)"
+    ],
+    [
+     "110",
+     "2025-01-01",
+     "2025-01-01",
+     5327,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2025)"
+    ],
+    [
+     "40,41,42,43",
+     "2025-02-02",
+     "2025-02-02",
+     3044,
+     "GOVERNMENT OF SASKATCHEWAN (2022); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025); GOVERNMENT OF SASKATCHEWAN (2025)"
+    ],
+    [
+     "196",
+     "2025-02-01",
+     "2025-02-01",
+     2560,
+     "COLORADO OIL AND GAS INFRASTRUCTURE SYSTEM (2025)"
+    ],
+    [
+     "195",
+     "2025-02-02",
+     "2025-02-02",
+     2280,
+     "MICHIGAN DEPARTMENT OF ENVIRONMENT, GREAT LAKES, AND ENERGY (2025)"
+    ],
+    [
+     "26",
+     "2025-01-28",
+     "2025-01-28",
+     1580,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "191",
+     "2023-05-18",
+     "2023-05-18",
+     1247,
+     "INDIANA DEPARTMENT OF NATURAL RESOURCES DIVISION OF OIL AND GAS (2023)"
+    ],
+    [
+     "52",
+     "2025-02-02",
+     "2025-02-02",
+     1023,
+     "PETRINEX (MANITOBA) (2025)"
+    ],
+    [
+     "109",
+     "2023-05-02",
+     "2023-05-02",
+     919,
+     "ARGENTINA SECRETAR\u00cdA DE ENERG\u00cdA (2023)"
+    ],
+    [
+     "244",
+     "2022-10-06",
+     "2022-10-06",
+     266,
+     "HOMELAND INFRASTRUCTURE FOUNDATION-LEVEL DATA (2022)"
+    ],
+    [
+     "225",
+     "2022-07-18",
+     "2022-07-18",
+     187,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2022)"
+    ]
+   ],
+   "src_date": [
+    "2022-07-18",
+    "2025-02-03",
+    0
+   ],
+   "src_years": [
+    [
+     "2022",
+     453
+    ],
+    [
+     "2023",
+     2166
+    ],
+    [
+     "2024",
+     14426
+    ],
+    [
+     "2025",
+     115174
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      14540,
+      2505,
+      12206,
+      102968
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "INACTIVE",
+     "N/A",
+     "OPERATIONAL",
+     "OTHER",
+     "PERMITTING",
+     "UNDER CONSTRUCTION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z13",
+    "-r1",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping"
+   ],
+   "top_countries": [
+    [
+     "CANADA",
+     105007
+    ],
+    [
+     "CHINA",
+     14426
+    ],
+    [
+     "UNITED STATES OF AMERICA",
+     6353
+    ],
+    [
+     "ARGENTINA",
+     6246
+    ],
+    [
+     "MEXICO",
+     187
+    ]
+   ]
+  },
+  "wells": {
+   "bbox": [
+    -178.29242,
+    -54.02424,
+    178.46188,
+    80.47475
+   ],
+   "columns": [
+    [
+     "OGIM_ID",
+     "BIGINT"
+    ],
+    [
+     "CATEGORY",
+     "VARCHAR"
+    ],
+    [
+     "REGION",
+     "VARCHAR"
+    ],
+    [
+     "COUNTRY",
+     "VARCHAR"
+    ],
+    [
+     "STATE_PROV",
+     "VARCHAR"
+    ],
+    [
+     "SRC_REF_ID",
+     "VARCHAR"
+    ],
+    [
+     "SRC_DATE",
+     "VARCHAR"
+    ],
+    [
+     "ON_OFFSHORE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_NAME",
+     "VARCHAR"
+    ],
+    [
+     "FAC_ID",
+     "VARCHAR"
+    ],
+    [
+     "FAC_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "DRILL_TYPE",
+     "VARCHAR"
+    ],
+    [
+     "SPUD_DATE",
+     "VARCHAR"
+    ],
+    [
+     "COMP_DATE",
+     "VARCHAR"
+    ],
+    [
+     "FAC_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OGIM_STATUS",
+     "VARCHAR"
+    ],
+    [
+     "OPERATOR",
+     "VARCHAR"
+    ],
+    [
+     "LATITUDE",
+     "DOUBLE"
+    ],
+    [
+     "LONGITUDE",
+     "DOUBLE"
+    ],
+    [
+     "ATTRIBUTE_SCORE",
+     "BIGINT"
+    ],
+    [
+     "DATA_SOURCE_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "UPDATE_FREQUENCY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "AGGREGATE_QUALITY_SCORE",
+     "DOUBLE"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "countries": 27,
+   "distributions": {
+    "DRILL_TYPE": [
+     [
+      "VERTICAL",
+      2022154
+     ],
+     [
+      "N/A",
+      2000756
+     ],
+     [
+      "HORIZONTAL",
+      332840
+     ],
+     [
+      "DIRECTIONAL",
+      98198
+     ],
+     [
+      "CONVENTIONAL",
+      57743
+     ],
+     [
+      "SLANT",
+      11660
+     ],
+     [
+      "DEVIATED",
+      9729
+     ],
+     [
+      "NON-CONVENTIONAL",
+      4263
+     ],
+     [
+      "NATURAL DRIFT",
+      15
+     ],
+     [
+      "MULTILATERAL",
+      10
+     ],
+     [
+      "IN PERFORATION",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "ABANDONED",
+      2213676
+     ],
+     [
+      "PRODUCING",
+      1063441
+     ],
+     [
+      "N/A",
+      586271
+     ],
+     [
+      "INACTIVE",
+      239178
+     ],
+     [
+      "OTHER",
+      182098
+     ],
+     [
+      "PROPOSED",
+      85479
+     ],
+     [
+      "INJECTING",
+      80306
+     ],
+     [
+      "DRILLING",
+      37941
+     ],
+     [
+      "STORAGE, MAINTENANCE, OR OBSERVATION",
+      26261
+     ],
+     [
+      "COMPLETED",
+      22718
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "Point"
+   ],
+   "gpkg_last_change": "2026-09-17T18:04:54.018Z",
+   "latlon_offset_max_deg": 0.0,
+   "layer": "Oil_and_Natural_Gas_Wells",
+   "match": {
+    "DRILL_TYPE": [
+     [
+      "VERTICAL",
+      2022154
+     ],
+     [
+      "N/A",
+      2000756
+     ],
+     [
+      "HORIZONTAL",
+      332840
+     ],
+     [
+      "DIRECTIONAL",
+      98198
+     ],
+     [
+      "CONVENTIONAL",
+      57743
+     ],
+     [
+      "SLANT",
+      11660
+     ],
+     [
+      "DEVIATED",
+      9729
+     ],
+     [
+      "NON-CONVENTIONAL",
+      4263
+     ],
+     [
+      "NATURAL DRIFT",
+      15
+     ],
+     [
+      "MULTILATERAL",
+      10
+     ],
+     [
+      "IN PERFORATION",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "ABANDONED",
+      2213676
+     ],
+     [
+      "PRODUCING",
+      1063441
+     ],
+     [
+      "N/A",
+      586271
+     ],
+     [
+      "INACTIVE",
+      239178
+     ],
+     [
+      "OTHER",
+      182098
+     ],
+     [
+      "PROPOSED",
+      85479
+     ],
+     [
+      "INJECTING",
+      80306
+     ],
+     [
+      "DRILLING",
+      37941
+     ],
+     [
+      "STORAGE, MAINTENANCE, OR OBSERVATION",
+      26261
+     ],
+     [
+      "COMPLETED",
+      22718
+     ]
+    ]
+   },
+   "numeric": {
+    "AGGREGATE_QUALITY_SCORE": {
+     "missing": 0,
+     "positive": 4537369,
+     "quantiles": [
+      0.8333333333333334,
+      0.8888888888888888,
+      0.9444444444444445,
+      0.9444444444444445,
+      1.0,
+      1.0
+     ],
+     "zero": 0
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "41853950877932184685731950:4537369",
+   "rows": 4537369,
+   "source_ids_not_in_catalog": 0,
+   "sources": 64,
+   "sources_table": [
+    [
+     "217",
+     "2025-01-29",
+     "2025-01-29",
+     970144,
+     "TEXAS RAILROAD COMMISSION (2025)"
+    ],
+    [
+     "1,2,3",
+     "2025-02-03",
+     "2025-02-03",
+     478663,
+     "ALBERTA ENERGY REGULATOR (2025); ALBERTA ENERGY REGULATOR (2025); PETRINEX (AB FACILITY INFRASTRUCTURE DATASET) (2025)"
+    ],
+    [
+     "259",
+     "2025-02-01",
+     "2025-02-01",
+     403968,
+     "OKLAHOMA CORPORATION COMMISSION (2025)"
+    ],
+    [
+     "192",
+     "2025-02-03",
+     "2025-02-03",
+     403635,
+     "KANSAS GEOLOGICAL SURVEY, UNIVERSITY OF KANSAS (2025)"
+    ],
+    [
+     "213",
+     "2025-01-23",
+     "2025-01-23",
+     236057,
+     "OHIO DEPARTMENT OF NATURAL RESOURCES (2025)"
+    ],
+    [
+     "188",
+     "2025-02-02",
+     "2025-02-02",
+     230673,
+     "CALGEM GIS MAPPING (2025)"
+    ],
+    [
+     "194",
+     "2025-02-03",
+     "2025-02-03",
+     205890,
+     "LOUSIANA DEPARTMENT OF NATURAL RESOURCES (2025)"
+    ],
+    [
+     "220",
+     "2025-01-03",
+     "2025-01-03",
+     197753,
+     "WYOMING OIL AND GAS CONSERVATION COMISSIONS (2025)"
+    ],
+    [
+     "39",
+     "2025-01-30",
+     "2025-01-30",
+     136395,
+     "SASKATCHEWAN MINING AND PETROLEUM ATLAS (2025)"
+    ],
+    [
+     "210",
+     "2025-02-02",
+     "2025-02-02",
+     120507,
+     "NEW MEXICO ENERGY, MINERALS AND NATURAL RESOURCES DEPARTMENT (2025)"
+    ],
+    [
+     "193",
+     "2024-12-23",
+     "2024-12-23",
+     120395,
+     "KENTUCKY GEOLOGICAL SURVEY, UNIVERSITY OF KENTUCKY (2024)"
+    ],
+    [
+     "215",
+     "2023-12-01",
+     "2023-12-01",
+     106409,
+     "PENNSYLVANIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2023)"
+    ],
+    [
+     "189",
+     "2025-02-01",
+     "2025-02-01",
+     99940,
+     "COLORADO OIL AND GAS CONSERVATION COMMISSION (2025)"
+    ],
+    [
+     "219",
+     "2025-02-03",
+     "2025-02-03",
+     99589,
+     "WEST VIRGINIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2025)"
+    ],
+    [
+     "105",
+     "2025-02-04",
+     "2025-02-04",
+     84480,
+     "ARGENTINA SECRETARY OF ENERGY (2025)"
+    ],
+    [
+     "195",
+     "2025-02-02",
+     "2025-02-02",
+     60352,
+     "MICHIGAN DEPARTMENT OF ENVIRONMENT, GREAT LAKES, AND ENERGY (2025)"
+    ],
+    [
+     "211",
+     "2025-02-01",
+     "2025-02-01",
+     44421,
+     "NEW YORK DEPARTMENT OF ENVIRONMENTAL CONSERVATION (2025)"
+    ],
+    [
+     "212",
+     "2025-02-02",
+     "2025-02-02",
+     41999,
+     "NORTH DAKOTA MINERAL RESOURCES (2025)"
+    ],
+    [
+     "209",
+     "2025-01-15",
+     "2025-01-15",
+     41593,
+     "MONTANA BOARD OF OIL AND GAS CONSERVATION (2025)"
+    ],
+    [
+     "218",
+     "2025-01-31",
+     "2025-01-31",
+     38992,
+     "UTAH DIVISION OF OIL, GAS AND MINING (2025)"
+    ],
+    [
+     "223",
+     "2025-02-02",
+     "2025-02-02",
+     34274,
+     "COMISI\u00d3N NACIONAL DE HIDROCARBUROS (2025)"
+    ],
+    [
+     "187",
+     "2024-07-29",
+     "2024-07-29",
+     33737,
+     "ARKANSAS GIS OFFICE - ARKANSAS OIL AND GAS COMMISSION (2024)"
+    ],
+    [
+     "25",
+     "2025-01-29",
+     "2025-01-29",
+     31861,
+     "BRITISH COLUMBIA ENERGY REGULATOR (2025)"
+    ],
+    [
+     "126",
+     "2025-02-03",
+     "2025-02-03",
+     30880,
+     "BRAZIL, NATIONAL AGENCY OF PETROLEUM, NATURAL GAS AND HYDROCARBONS (2025)"
+    ],
+    [
+     "58",
+     "2025-02-02",
+     "2025-02-02",
+     25580,
+     "GOVERNMENT OF ONTARIO (2025)"
+    ],
+    [
+     "207",
+     "2025-02-03",
+     "2025-02-03",
+     25158,
+     "MISSISSIPPI STATE OIL & GAS BOARD (2025)"
+    ],
+    [
+     "270",
+     "2022-10-20",
+     "2022-10-20",
+     25013,
+     "COLOMBIAN GEOLOGICAL SERVICE (SGC) (2022)"
+    ],
+    [
+     "272",
+     "2025-02-10",
+     "2025-02-10",
+     21962,
+     "NEBRASKA OIL AND GAS CONSERVATION COMMISSION (2025)"
+    ],
+    [
+     "131",
+     "2021-05-01",
+     "2021-05-01",
+     20697,
+     "ARCGIS ONLINE (2021)"
+    ],
+    [
+     "268",
+     "2024-12-30",
+     "2024-12-30",
+     20251,
+     "LANDESAMT F\u00dcR BERGBAU, ENERGIE UND GEOLOGIE (2024)"
+    ],
+    [
+     "240",
+     "2025-02-03",
+     "2025-02-03",
+     19567,
+     "GEOLOGICAL SURVEY OF QUEENSLAND, DEPARTMENT OF RESOURCES (2025)"
+    ],
+    [
+     "133",
+     "2022-01-01",
+     "2022-01-01",
+     16917,
+     "PERUPETRO (2022)"
+    ],
+    [
+     "216",
+     "2025-02-01",
+     "2025-02-01",
+     16488,
+     "TENNESSEE DEPARTMENT OF ENVIRONMENT AND CONSERVATION (2025)"
+    ],
+    [
+     "185",
+     "2025-02-01",
+     "2025-02-01",
+     15259,
+     "STATE OF ALABAMA OIL AND GAS BOARD (2025)"
+    ],
+    [
+     "12",
+     "2025-02-02",
+     "2025-02-02",
+     12643,
+     "NORTH SEA TRANSITION AUTHORITY (2025)"
+    ],
+    [
+     "50",
+     "2025-01-28",
+     "2025-01-28",
+     11859,
+     "GOVERNMENT OF MANITOBA (2025)"
+    ],
+    [
+     "14",
+     "2025-02-03",
+     "2025-02-03",
+     9175,
+     "NORWEGIAN OFFSHORE DIRECTORATE (2025)"
+    ],
+    [
+     "245",
+     "2024-08-30",
+     "2024-08-30",
+     7502,
+     "MISSOURI DEPARTMENT OF NATURAL RESOURCES (2024)"
+    ],
+    [
+     "15",
+     "2025-02-01",
+     "2025-02-01",
+     6660,
+     "NETHERLANDS OIL AND GAS PORTAL (2025)"
+    ],
+    [
+     "186",
+     "2025-01-31",
+     "2025-01-31",
+     6320,
+     "ALASKA OIL AND GAS CONSERVATION COMMISSION (2025)"
+    ],
+    [
+     "104",
+     "2025-02-01",
+     "2025-02-01",
+     3812,
+     "GOVERNMENT OF SOUTH AUSTRALIA, DEPARTMENT FOR ENERGY AND MINING (2025)"
+    ],
+    [
+     "107",
+     "2025-02-04",
+     "2025-02-04",
+     3373,
+     "GOVERNMENT OF WESTERN AUSTRALIA, DEPT. OF MINES, INDUSTRY, REGULATION, AND SAFETY (2025)"
+    ],
+    [
+     "22",
+     "2014-01-01",
+     "2014-01-01",
+     3308,
+     "OIL AND GAS INFRASTRUCTURE WEBSITE (2014)"
+    ],
+    [
+     "13",
+     "2025-02-02",
+     "2025-02-02",
+     2129,
+     "NORTH SEA TRANSITION AUTHORITY (2025)"
+    ],
+    [
+     "121",
+     "2024-07-11",
+     "2024-07-11",
+     1994,
+     "GEOBOLIVIA (2024)"
+    ],
+    [
+     "108",
+     "2025-01-01",
+     "2025-01-01",
+     1916,
+     "NATIONAL OFFSHORE PETROLEUM TITLES ADMINISTRATOR (2025)"
+    ],
+    [
+     "271",
+     "2025-01-03",
+     "2025-01-03",
+     1785,
+     "SOUTH DAKOTA GEOLOGICAL SURVEY AND SOUTH DAKOTA DEPARTMENT OF AGRICULTURE AND NATURAL RESOURCES (2025)"
+    ],
+    [
+     "17",
+     "2024-11-11",
+     "2024-11-11",
+     1548,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2024)"
+    ],
+    [
+     "148",
+     "2024-11-27",
+     "2024-11-27",
+     1292,
+     "NEW ZEALAND PETROLEUM & MINERALS (2024)"
+    ],
+    [
+     "20",
+     "2024-03-01",
+     "2024-03-01",
+     819,
+     "DANISH ENERGY AGENCY (2024)"
+    ],
+    [
+     "16",
+     "2024-05-27",
+     "2024-05-27",
+     491,
+     "MINISTERO DELLA TRANSIZIONE ECOLOGIC (2024)"
+    ],
+    [
+     "21",
+     "2019-11-01",
+     "2019-11-01",
+     371,
+     "DANISH ENERGY AGENCY (2019)"
+    ],
+    [
+     "136",
+     "2025-01-08",
+     "2025-01-08",
+     288,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2025)"
+    ],
+    [
+     "157",
+     "2024-07-22",
+     "2024-07-22",
+     205,
+     "INTEGRATED PETROLEUM AFFAIRS SYSTEM (2024)"
+    ],
+    [
+     "137",
+     "2024-10-10",
+     "2024-10-10",
+     183,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2024)"
+    ],
+    [
+     "139",
+     "2024-11-01",
+     "2024-11-01",
+     61,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2024)"
+    ],
+    [
+     "71",
+     "2019-07-24",
+     "2019-07-24",
+     56,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "134",
+     "2016-07-05",
+     "2016-07-05",
+     51,
+     "GEOLOGIA DEL PARAGUAY (2016)"
+    ],
+    [
+     "73",
+     "2019-07-24",
+     "2019-07-24",
+     15,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "65",
+     "2019-07-24",
+     "2019-07-24",
+     4,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "77",
+     "2019-07-24",
+     "2019-07-24",
+     4,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "138",
+     "2022-11-02",
+     "2022-11-02",
+     3,
+     "NEWFLOUNDLAND AND LABRADOR OFFSHORE PETROLEUM BOARD (2022)"
+    ],
+    [
+     "63",
+     "2019-07-24",
+     "2019-07-24",
+     2,
+     "NATURAL RESOURCES CANADA (2019)"
+    ],
+    [
+     "75",
+     "2019-07-24",
+     "2019-07-24",
+     1,
+     "NATURAL RESOURCES CANADA (2019)"
+    ]
+   ],
+   "src_date": [
+    "2014-01-01",
+    "2025-02-10",
+    0
+   ],
+   "src_years": [
+    [
+     "2014",
+     3308
+    ],
+    [
+     "2016",
+     51
+    ],
+    [
+     "2019",
+     453
+    ],
+    [
+     "2021",
+     20697
+    ],
+    [
+     "2022",
+     41933
+    ],
+    [
+     "2023",
+     106409
+    ],
+    [
+     "2024",
+     188478
+    ],
+    [
+     "2025",
+     4176040
+    ]
+   ],
+   "step_counts": {
+    "quality": {
+     "classes": [
+      24173,
+      112871,
+      1592182,
+      2808143
+     ],
+     "missing": 0
+    }
+   },
+   "styled": {
+    "DRILL_TYPE": [
+     "CONVENTIONAL",
+     "DEVIATED",
+     "DIRECTIONAL",
+     "HORIZONTAL",
+     "IN PERFORATION",
+     "MULTILATERAL",
+     "N/A",
+     "NATURAL DRIFT",
+     "NON-CONVENTIONAL",
+     "SLANT",
+     "VERTICAL"
+    ],
+    "OGIM_STATUS": [
+     "ABANDONED",
+     "COMPLETED",
+     "DRILLING",
+     "INACTIVE",
+     "INJECTING",
+     "N/A",
+     "OTHER",
+     "PRODUCING",
+     "PROPOSED",
+     "STORAGE, MAINTENANCE, OR OBSERVATION"
+    ]
+   },
+   "tile_columns": [
+    "OGIM_ID",
+    "COUNTRY",
+    "OPERATOR",
+    "OGIM_STATUS",
+    "SRC_DATE",
+    "AGGREGATE_QUALITY_SCORE",
+    "FAC_NAME",
+    "FAC_TYPE",
+    "DRILL_TYPE",
+    "SPUD_DATE"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z13",
+    "-r1",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping"
+   ],
+   "top_countries": [
+    [
+     "UNITED STATES OF AMERICA",
+     3550528
+    ],
+    [
+     "CANADA",
+     684975
+    ],
+    [
+     "ARGENTINA",
+     84480
+    ],
+    [
+     "MEXICO",
+     34274
+    ],
+    [
+     "BRAZIL",
+     30880
+    ],
+    [
+     "AUSTRALIA",
+     28620
+    ],
+    [
+     "COLOMBIA",
+     25013
+    ],
+    [
+     "VENEZUELA",
+     20697
+    ],
+    [
+     "GERMANY",
+     20251
+    ],
+    [
+     "PERU",
+     16917
+    ],
+    [
+     "UNITED KINGDOM",
+     14772
+    ],
+    [
+     "NORWAY",
+     9175
+    ],
+    [
+     "NETHERLANDS",
+     6660
+    ],
+    [
+     "ITALY",
+     2039
+    ],
+    [
+     "SAUDI ARABIA",
+     2033
+    ]
+   ]
+  }
+ },
+ "record_id": 24505991,
+ "source": {
+  "key": "OGIM_v3.1.gpkg",
+  "md5": "478d2f29a562cff35c3a477ff36d679b",
+  "sha256": "c782abe323389ad98e7eb168deea1e618a32f7d944ba0d977af90df0240538d6",
+  "size": 3794464768
+ },
+ "version": "Version 3.1"
+}

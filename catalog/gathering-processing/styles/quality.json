@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Gathering and processing facilities by data quality score",
+  "metadata": {
+    "portolan:collection": "gathering-processing",
+    "description": "OGIM's aggregate data quality score (`AGGREGATE_QUALITY_SCORE`, 0 to 1) in four classes: under 0.5, 0.5 to 0.75, 0.75 to 0.9, and 0.9 or more; red is lowest."
+  },
+  "sources": {
+    "gathering-processing": {
+      "type": "vector",
+      "url": "pmtiles://../gathering-processing.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gathering-processing",
+      "type": "circle",
+      "source": "gathering-processing",
+      "source-layer": "gathering-processing",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            "#d7191c",
+            0.5,
+            "#fdae61",
+            0.75,
+            "#a6d96a",
+            0.9,
+            "#1a9641"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

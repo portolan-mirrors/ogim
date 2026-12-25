@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas basins onshore or offshore",
+  "metadata": {
+    "portolan:collection": "basins",
+    "description": "Onshore, offshore, or both (`ON_OFFSHORE`): tan onshore, blue offshore, green both."
+  },
+  "sources": {
+    "basins": {
+      "type": "vector",
+      "url": "pmtiles://../basins.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basins",
+      "type": "fill",
+      "source": "basins",
+      "source-layer": "basins",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "ON_OFFSHORE"
+            ],
+            "N/A"
+          ],
+          "ONSHORE, OFFSHORE",
+          "#6a9a5b",
+          "ONSHORE",
+          "#c2a878",
+          "OFFSHORE",
+          "#3a7bbf",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "basins-outline",
+      "type": "line",
+      "source": "basins",
+      "source-layer": "basins",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "ON_OFFSHORE"
+            ],
+            "N/A"
+          ],
+          "ONSHORE, OFFSHORE",
+          "#6a9a5b",
+          "ONSHORE",
+          "#c2a878",
+          "OFFSHORE",
+          "#3a7bbf",
+          "#bdbdbd"
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          8,
+          0.8,
+          12,
+          0.5
+        ]
+      }
+    }
+  ]
+}

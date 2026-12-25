@@ -1,0 +1,134 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas license blocks by source date",
+  "metadata": {
+    "portolan:collection": "license-blocks",
+    "description": "How old the record's source is: the year of `SRC_DATE`, the publication date of the original data source, in four classes (before 2015, 2015 to 2019, 2020 to 2023, 2024 or later); brown is oldest."
+  },
+  "sources": {
+    "license-blocks": {
+      "type": "vector",
+      "url": "pmtiles://../license-blocks.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "license-blocks",
+      "type": "fill",
+      "source": "license-blocks",
+      "source-layer": "license-blocks",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "SRC_DATE"
+              ],
+              "1900-01-01"
+            ],
+            "1900-01-01"
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "slice",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "SRC_DATE"
+                  ],
+                  "1900"
+                ],
+                0,
+                4
+              ]
+            ],
+            "#7f3b08",
+            2015,
+            "#e08214",
+            2020,
+            "#80cdc1",
+            2024,
+            "#01665e"
+          ]
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "license-blocks-outline",
+      "type": "line",
+      "source": "license-blocks",
+      "source-layer": "license-blocks",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "SRC_DATE"
+              ],
+              "1900-01-01"
+            ],
+            "1900-01-01"
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "slice",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "SRC_DATE"
+                  ],
+                  "1900"
+                ],
+                0,
+                4
+              ]
+            ],
+            "#7f3b08",
+            2015,
+            "#e08214",
+            2020,
+            "#80cdc1",
+            2024,
+            "#01665e"
+          ]
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          8,
+          0.8,
+          12,
+          0.5
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas pipelines by status",
+  "metadata": {
+    "portolan:collection": "pipelines",
+    "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`."
+  },
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../pipelines.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "pipelines",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "OGIM_STATUS"
+            ],
+            "N/A"
+          ],
+          "OPERATIONAL",
+          "#1a9850",
+          "ABANDONED",
+          "#a50026",
+          "N/A",
+          "#bdbdbd",
+          "INACTIVE",
+          "#f46d43",
+          "PERMITTING",
+          "#fee08b",
+          "OTHER",
+          "#8073ac",
+          "UNDER CONSTRUCTION",
+          "#fdae61",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          6,
+          0.9,
+          10,
+          1.6,
+          14,
+          2.6
+        ],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    }
+  ]
+}

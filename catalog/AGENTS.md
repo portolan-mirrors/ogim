@@ -27,8 +27,11 @@ for the map layers, one PMTiles file. The ids:
 | Where a record came from | [data-catalog](data-catalog/AGENTS.md) |
 
 Every spatial collection shares the core columns `OGIM_ID`, `CATEGORY`, `REGION`, `COUNTRY`,
-`STATE_PROV`, `SRC_REF_ID` and `geometry`. `OGIM_ID` is unique within a collection, not across
-collections, so a cross-layer key is (`CATEGORY`, `OGIM_ID`).
+`STATE_PROV`, `SRC_REF_ID` and `geometry`. The v2.7 README on `OGIM_ID`: "Values do not repeat
+across infrastructure categories", and in v3.1 no id repeats across the collections. EDF does
+not say whether an id is kept from one version to the next, so do not join two versions on it.
+
+<!-- claim-check: /* pinned: zenodo.24505991 */ SELECT OGIM_ID FROM read_parquet(['https://data.source.coop/portolan-mirrors/ogim/wells/wells.parquet', 'https://data.source.coop/portolan-mirrors/ogim/production/production.parquet', 'https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet', 'https://data.source.coop/portolan-mirrors/ogim/tank-batteries/tank-batteries.parquet', 'https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet'], union_by_name = true) GROUP BY 1 HAVING count(*) > 1 LIMIT 1 -->
 
 ## Wells per country
 

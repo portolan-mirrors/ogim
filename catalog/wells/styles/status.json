@@ -1,0 +1,89 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas wells by status",
+  "metadata": {
+    "portolan:collection": "wells",
+    "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`."
+  },
+  "sources": {
+    "wells": {
+      "type": "vector",
+      "url": "pmtiles://../wells.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "wells",
+      "type": "circle",
+      "source": "wells",
+      "source-layer": "wells",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "OGIM_STATUS"
+            ],
+            "N/A"
+          ],
+          "ABANDONED",
+          "#a50026",
+          "PRODUCING",
+          "#1a9850",
+          "N/A",
+          "#bdbdbd",
+          "INACTIVE",
+          "#f46d43",
+          "OTHER",
+          "#8073ac",
+          "PROPOSED",
+          "#fee08b",
+          "INJECTING",
+          "#66bd63",
+          "DRILLING",
+          "#fdae61",
+          "STORAGE, MAINTENANCE, OR OBSERVATION",
+          "#80cdc1",
+          "COMPLETED",
+          "#a6d96a",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          6,
+          2.6,
+          10,
+          4,
+          14,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

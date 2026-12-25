@@ -1,0 +1,89 @@
+{
+  "version": 8,
+  "name": "Gathering and processing facilities by gas throughput",
+  "metadata": {
+    "portolan:collection": "gathering-processing",
+    "description": "Gas throughput (`GAS_THROUGHPUT_MMCFD`, million cubic feet per day) in three classes: under 1, 1 to 10, and 10 or more. Grey where it is missing (-999) or zero."
+  },
+  "sources": {
+    "gathering-processing": {
+      "type": "vector",
+      "url": "pmtiles://../gathering-processing.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gathering-processing",
+      "type": "circle",
+      "source": "gathering-processing",
+      "source-layer": "gathering-processing",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "GAS_THROUGHPUT_MMCFD"
+              ],
+              -999
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "GAS_THROUGHPUT_MMCFD"
+              ],
+              -999
+            ],
+            "#c7e9c0",
+            1,
+            "#41ab5d",
+            10,
+            "#00441b"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

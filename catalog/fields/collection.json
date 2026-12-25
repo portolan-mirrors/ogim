@@ -1,0 +1,328 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "fields",
+  "title": "OGIM: oil and natural gas fields",
+  "description": "EDF's description of the layer: \"a surface area above a particular pool of oil/gas reserves, where exploration or extraction occurs.\" The layer `Oil_and_Natural_Gas_Fields` of the [OGIM database](https://zenodo.org/records/24505991) v3.1, by EDF and MethaneSAT, as GeoParquet with PMTiles. Every attribute is kept as published, including OGIM's missing-value codes (`N/A`, -999, 1900-01-01). CC BY 4.0. Read the [agent guide](AGENTS.md) before you query.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil and gas",
+    "infrastructure",
+    "methane",
+    "OGIM",
+    "EDF",
+    "MethaneSAT",
+    "energy",
+    "global",
+    "oil and natural gas fields"
+  ],
+  "providers": [
+    {
+      "name": "Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+      "description": "Develop the OGIM database \"via acquisition, analysis, curation, integration, and quality-assurance (performed at EDF) of publicly available geospatial data sources\" (Zenodo record), and publish each version on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.edf.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts each layer of the OGIM GeoPackage to GeoParquet and PMTiles, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ogim",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+  "sci:doi": "10.5194/essd-15-3761-2023",
+  "sci:citation": "Omara, M., Gautam, R., O'Brien, M., Himmelberger, A., Franco, A., Meisenhelder, K., Hauser, G., Lyon, D., Chulakadabba, A., Miller, C., Franklin, J., Wofsy, S., and Hamburg, S.: Developing a spatially explicit global oil and gas infrastructure database for characterizing methane emission sources at high resolution, Earth Syst. Sci. Data, 15, 3761–3790, https://doi.org/10.5194/essd-15-3761-2023, 2023.",
+  "sci:publications": [
+    {
+      "citation": "O’Brien, M.A., Omara, M., Himmelberger, A., Weatherby, K., Ramachandran, N., Irvin, J.A., Gautam, R. A global update to the oil and gas infrastructure mapping database for methane emissions assessment - OGIM v3 [In review], 2026"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -157.093378,
+          -40.364975,
+          176.874664,
+          74.992706
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2005-05-20T00:00:00Z",
+          "2025-02-04T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T09:15:17Z",
+  "ogim:version": "Version 3.1",
+  "ogim:zenodo_record": 24505991,
+  "ogim:zenodo_doi": "10.5281/zenodo.24505991",
+  "ogim:published": "2026-11-24",
+  "ogim:layer": "Oil_and_Natural_Gas_Fields",
+  "assets": {
+    "data": {
+      "href": "./fields.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OGIM: oil and natural gas fields, GeoParquet (every source column)",
+      "description": "Every record and attribute of the GeoPackage layer, rows in Hilbert order, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 40103077,
+      "file:checksum": "122004273fb55958a6980711c7d115213b7c709340945b84447abd1536fc0293494d",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 17742
+    },
+    "pmtiles": {
+      "href": "./fields.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: oil and natural gas fields, PMTiles (layer: fields)",
+      "description": "Vector tiles, zoom 0 to 11, for the styles below. Every feature is in every zoom. Carries `OGIM_ID`, `COUNTRY`, `OPERATOR`, `SRC_DATE`, `NAME`, `RESERVOIR_TYPE`, `ON_OFFSHORE`, `AREA_KM2`.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 27159649,
+      "file:checksum": "1220bb1cbbdaff9336d472fe4cfd76e99193f587b1126fb2d112220e23cbcca1c3a5",
+      "pmtiles:layers": [
+        "fields"
+      ]
+    },
+    "style-source-age": {
+      "href": "./styles/source-age.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Oil and natural gas fields by source date",
+      "description": "How old the record's source is: the year of `SRC_DATE`, the publication date of the original data source, in four classes (before 2015, 2015 to 2019, 2020 to 2023, 2024 or later); brown is oldest.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2832,
+      "file:checksum": "122048741fa1cf1e288035f5625eb27217b7e6b688a911b9dfc66d84c45a11940077"
+    },
+    "style-on-offshore": {
+      "href": "./styles/on-offshore.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Oil and natural gas fields onshore or offshore",
+      "description": "Onshore, offshore, or both (`ON_OFFSHORE`): tan onshore, blue offshore, green both.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1762,
+      "file:checksum": "1220fdf7be1c01aa402cd62587636f7b88745428b387dafc53bfd111cece9cf8ae31"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OGIM: oil and natural gas fields: default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed to the collection's extent, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 237506,
+      "file:checksum": "12201748976b2e78cf8067a438a7cd4e48aa2f806c79d169063dacf148c4b32684aa"
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+      "type": "application/geopackage+sqlite3",
+      "title": "OGIM_v3.1.gpkg, OGIM v3.1 on Zenodo",
+      "description": "The GeoPackage this collection was converted from (every layer in one file). Zenodo lists its MD5 as `478d2f29a562cff35c3a477ff36d679b`.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3794464768,
+      "file:checksum": "1220c782abe323389ad98e7eb168deea1e618a32f7d944ba0d977af90df0240538d6"
+    },
+    "documentation": {
+      "href": "https://zenodo.org/records/15103476/files/README_OGIM_v2.7_20250328.pdf",
+      "type": "application/pdf",
+      "title": "OGIM v2.7 README and database schema (EDF, 2025-03-28)",
+      "description": "EDF's README for OGIM v2.7, with the layer descriptions and the column schema (Supplements 1 and 2): the newest version with a README. v3.0 and v3.1 on Zenodo ship only the GeoPackage.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 508966,
+      "file:checksum": "12202b1ea77a9b6a717eeba608a717cfce0f05f7b620ca4a062efe6030aad527dc72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/ogim/fields/collection.json",
+      "type": "application/json",
+      "title": "OGIM: oil and natural gas fields"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24505991",
+      "type": "text/html",
+      "title": "OGIM v3.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5194/essd-15-3761-2023",
+      "type": "text/html",
+      "title": "Omara et al. (2023), Developing a spatially explicit global oil and gas infrastructure database, Earth System Science Data"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.5281/zenodo.7466757",
+      "type": "text/html",
+      "title": "Every OGIM version on Zenodo (concept DOI)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ogim/fields/collection.json",
+      "type": "text/html",
+      "title": "OGIM: oil and natural gas fields in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ogim/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fields.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: oil and natural gas fields, PMTiles (layer: fields)",
+      "pmtiles:layers": [
+        "fields"
+      ]
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "OGIM_ID",
+      "type": "int64",
+      "description": "README: \"Unique identifier for each record in the geopackage. Values do not repeat across infrastructure categories.\" EDF does not say whether an id is kept from one OGIM version to the next."
+    },
+    {
+      "name": "CATEGORY",
+      "type": "string",
+      "description": "README: \"Category of O&G infrastructure to which the record belongs.\" One value per collection."
+    },
+    {
+      "name": "REGION",
+      "type": "string",
+      "description": "README: \"World region in which the record lies. When possible, region aligns with the IEA's Energy Region classifications.\""
+    },
+    {
+      "name": "COUNTRY",
+      "type": "string",
+      "description": "README: \"Country in which the record resides. Where possible, country name matches the UN Member State list.\" Lines and polygons in two or more countries list them comma-separated, in alphabetical order (README)."
+    },
+    {
+      "name": "STATE_PROV",
+      "type": "string",
+      "description": "README: \"State or province in which the record resides.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "SRC_REF_ID",
+      "type": "string",
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+    },
+    {
+      "name": "SRC_DATE",
+      "type": "string",
+      "description": "README: \"Publication date of the record's original data source\". When attributes came from two or more sources, \"the most recent source date is listed\". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a generic date of “1900-01-01” to date/datetime attributes\"); an incomplete source date is filled with 01 (README: \"if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”\")."
+    },
+    {
+      "name": "ON_OFFSHORE",
+      "type": "string",
+      "description": "README: \"Indicates whether the record lies onshore, offshore, or both.\" `ONSHORE`, `OFFSHORE` or `ONSHORE, OFFSHORE` (lines and polygons only)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "README: \"The name of the basin, field, or license block.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "RESERVOIR_TYPE",
+      "type": "string",
+      "description": "README: \"Hydrocarbon(s) produced by the reservoir, OR the phase of production the reservoir is in.\" Free text, not standardized (`OIL FIELD` and `OIL FIELDS` both occur). Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "OPERATOR",
+      "type": "string",
+      "description": "README: \"Name of the asset's operator, according to the orginal [sic] source at time of publication.\" Not standardized: \"No modifications have been made to standardize operator names or associate subsidiaries with parent companies.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "AREA_KM2",
+      "type": "float64",
+      "description": "README: \"Area of polygon in sq. kilometers.\" \"Area is calculated for each feature in GIS by the OGIM authors, even if the original data source reports an area.\" An integer in the basins layer, a real number elsewhere."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "The MultiPolygon, MultiPolygon Z geometry, WKB, in OGC:CRS84 (longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), unchanged. Some geometries carry a Z coordinate, copied as published; EDF's README does not describe it."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), for fast spatial filters."
+    }
+  ],
+  "table:row_count": 17742
+}

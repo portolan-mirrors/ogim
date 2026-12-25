@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Injection and disposal facilities by status",
+  "metadata": {
+    "portolan:collection": "injection-disposal",
+    "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`."
+  },
+  "sources": {
+    "injection-disposal": {
+      "type": "vector",
+      "url": "pmtiles://../injection-disposal.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "injection-disposal",
+      "type": "circle",
+      "source": "injection-disposal",
+      "source-layer": "injection-disposal",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "OGIM_STATUS"
+            ],
+            "N/A"
+          ],
+          "OPERATIONAL",
+          "#1a9850",
+          "N/A",
+          "#bdbdbd",
+          "INACTIVE",
+          "#f46d43",
+          "ABANDONED",
+          "#a50026",
+          "PERMITTING",
+          "#fee08b",
+          "OTHER",
+          "#8073ac",
+          "UNDER CONSTRUCTION",
+          "#fdae61",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

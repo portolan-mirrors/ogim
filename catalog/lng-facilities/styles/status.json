@@ -1,0 +1,77 @@
+{
+  "version": 8,
+  "name": "LNG facilities by status",
+  "metadata": {
+    "portolan:collection": "lng-facilities",
+    "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`."
+  },
+  "sources": {
+    "lng-facilities": {
+      "type": "vector",
+      "url": "pmtiles://../lng-facilities.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "lng-facilities",
+      "type": "circle",
+      "source": "lng-facilities",
+      "source-layer": "lng-facilities",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "OGIM_STATUS"
+            ],
+            "N/A"
+          ],
+          "OPERATIONAL",
+          "#1a9850",
+          "UNDER CONSTRUCTION",
+          "#fdae61",
+          "INACTIVE",
+          "#f46d43",
+          "ABANDONED",
+          "#a50026",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

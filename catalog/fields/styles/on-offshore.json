@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas fields onshore or offshore",
+  "metadata": {
+    "portolan:collection": "fields",
+    "description": "Onshore, offshore, or both (`ON_OFFSHORE`): tan onshore, blue offshore, green both."
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://../fields.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fields",
+      "type": "fill",
+      "source": "fields",
+      "source-layer": "fields",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "ON_OFFSHORE"
+            ],
+            "N/A"
+          ],
+          "ONSHORE",
+          "#c2a878",
+          "OFFSHORE",
+          "#3a7bbf",
+          "ONSHORE, OFFSHORE",
+          "#6a9a5b",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "fields-outline",
+      "type": "line",
+      "source": "fields",
+      "source-layer": "fields",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "ON_OFFSHORE"
+            ],
+            "N/A"
+          ],
+          "ONSHORE",
+          "#c2a878",
+          "OFFSHORE",
+          "#3a7bbf",
+          "ONSHORE, OFFSHORE",
+          "#6a9a5b",
+          "#bdbdbd"
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          8,
+          0.8,
+          12,
+          0.5
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas wells by drilling direction",
+  "metadata": {
+    "portolan:collection": "wells",
+    "description": "Drilling direction (`DRILL_TYPE`) as the source reports it: vertical and conventional in blues, horizontal red, directional, slant and deviated in oranges, grey for `N/A` and rarer values."
+  },
+  "sources": {
+    "wells": {
+      "type": "vector",
+      "url": "pmtiles://../wells.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "wells",
+      "type": "circle",
+      "source": "wells",
+      "source-layer": "wells",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "DRILL_TYPE"
+            ],
+            "N/A"
+          ],
+          "VERTICAL",
+          "#4575b4",
+          "HORIZONTAL",
+          "#d73027",
+          "DIRECTIONAL",
+          "#fdae61",
+          "CONVENTIONAL",
+          "#74add1",
+          "SLANT",
+          "#fee090",
+          "DEVIATED",
+          "#f46d43",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          6,
+          2.6,
+          10,
+          4,
+          14,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

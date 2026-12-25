@@ -320,7 +320,7 @@ SCORE_NOTE = (" Added in OGIM v3; EDF has not yet published a definition (the v3
               "guide.")
 COLUMNS: dict[str, str] = {
     "OGIM_ID": ("README: \"Unique identifier for each record in the geopackage. Values do not "
-                "repeat across infrastructure categories.\" Not stable across OGIM versions."),
+                "repeat across infrastructure categories.\" EDF does not say whether an id is kept from one OGIM version to the next."),
     "CATEGORY": ("README: \"Category of O&G infrastructure to which the record belongs.\" One "
                  "value per collection."),
     "REGION": ("README: \"World region in which the record lies. When possible, region aligns "
@@ -689,10 +689,10 @@ AGENT_NOTES: dict[str, list[str]] = {
         "measure a clipped piece yourself, use `ST_Length_Spheroid` after "
         "`SET geometry_always_xy = true` (DuckDB 2.0 refuses the call without that setting, "
         "and assumes latitude first if it is false).",
-        "`PIPE_DIAMETER_MM` is -999 (missing) for most segments in v3.1; any statistic on "
-        "diameter covers only the segments that have one. <!-- claim-check: " + PIN +
+        "`PIPE_DIAMETER_MM` is -999 (missing) for about half the segments in v3.1; any "
+        "statistic on diameter covers only the segments that have one. <!-- claim-check: " + PIN +
         " SELECT 1 FROM (SELECT count(*) FILTER (WHERE PIPE_DIAMETER_MM = -999) AS m, count(*) "
-        "AS n FROM read_parquet('{url}')) WHERE 2 * m <= n -->",
+        "AS n FROM read_parquet('{url}')) WHERE m < 0.4 * n OR m > 0.6 * n -->",
         "Segments are as the sources drew them: one pipeline can be many rows, and two sources "
         "can draw the same pipe.",
     ],
@@ -716,8 +716,11 @@ AGENT_NOTES: dict[str, list[str]] = {
         "table) before using an outline as current.",
     ],
     "data-catalog": [
-        "`SRC_ID` is unique. Some `SRC_REF_ID` values in the other collections are not in "
-        "this table; the collection READMEs say how many per layer.",
+        "`SRC_ID` is unique, but not a run of numbers: ids are missing from the sequence, "
+        "so never read a gap as a missing table row. The build checks every id the other "
+        "collections name in `SRC_REF_ID` against this table; in v3.1 all of them are here. "
+        "<!-- claim-check: " + PIN + " SELECT 1 FROM (SELECT count(*) AS n, max(SRC_ID) AS m "
+        "FROM read_parquet('{url}')) WHERE m = n -->",
         "`SRC_YEAR` and `SRC_MNTH` are the publication year and month of the source; "
         "`LASTVISIT` is when EDF last downloaded it.",
     ],

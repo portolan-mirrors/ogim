@@ -1,0 +1,403 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "injection-disposal",
+  "title": "OGIM: injection and disposal facilities",
+  "description": "EDF's description of the layer: \"facilities used to safely dispose O&G waste, for example, via injection into deep, confined rock formations.\" The layer `Injection_and_Disposal` of the [OGIM database](https://zenodo.org/records/24505991) v3.1, by EDF and MethaneSAT, as GeoParquet with PMTiles. Every attribute is kept as published, including OGIM's missing-value codes (`N/A`, -999, 1900-01-01). CC BY 4.0. Read the [agent guide](AGENTS.md) before you query.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil and gas",
+    "infrastructure",
+    "methane",
+    "OGIM",
+    "EDF",
+    "MethaneSAT",
+    "energy",
+    "global",
+    "injection and disposal facilities"
+  ],
+  "providers": [
+    {
+      "name": "Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+      "description": "Develop the OGIM database \"via acquisition, analysis, curation, integration, and quality-assurance (performed at EDF) of publicly available geospatial data sources\" (Zenodo record), and publish each version on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.edf.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts each layer of the OGIM GeoPackage to GeoParquet and PMTiles, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ogim",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+  "sci:doi": "10.5194/essd-15-3761-2023",
+  "sci:citation": "Omara, M., Gautam, R., O'Brien, M., Himmelberger, A., Franco, A., Meisenhelder, K., Hauser, G., Lyon, D., Chulakadabba, A., Miller, C., Franklin, J., Wofsy, S., and Hamburg, S.: Developing a spatially explicit global oil and gas infrastructure database for characterizing methane emission sources at high resolution, Earth Syst. Sci. Data, 15, 3761–3790, https://doi.org/10.5194/essd-15-3761-2023, 2023.",
+  "sci:publications": [
+    {
+      "citation": "O’Brien, M.A., Omara, M., Himmelberger, A., Weatherby, K., Ramachandran, N., Irvin, J.A., Gautam, R. A global update to the oil and gas infrastructure mapping database for methane emissions assessment - OGIM v3 [In review], 2026"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -151.2737,
+          -53.43589,
+          50.09916,
+          61.263
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2014-01-01T00:00:00Z",
+          "2025-02-03T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T09:15:17Z",
+  "ogim:version": "Version 3.1",
+  "ogim:zenodo_record": 24505991,
+  "ogim:zenodo_doi": "10.5281/zenodo.24505991",
+  "ogim:published": "2026-11-24",
+  "ogim:layer": "Injection_and_Disposal",
+  "assets": {
+    "data": {
+      "href": "./injection-disposal.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OGIM: injection and disposal facilities, GeoParquet (every source column)",
+      "description": "Every record and attribute of the GeoPackage layer, rows in Hilbert order, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 853347,
+      "file:checksum": "1220688c13e9b55e007450253906b7d8369626f25b072946e255975ae50cbbb541c0",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 14207
+    },
+    "pmtiles": {
+      "href": "./injection-disposal.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: injection and disposal facilities, PMTiles (layer: injection-disposal)",
+      "description": "Vector tiles, zoom 0 to 12, for the styles below. Every feature is in every zoom. Carries `OGIM_ID`, `COUNTRY`, `OPERATOR`, `OGIM_STATUS`, `SRC_DATE`, `AGGREGATE_QUALITY_SCORE`, `FAC_NAME`, `FAC_TYPE`.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7000049,
+      "file:checksum": "12204adcb44e2af1430f58b324688082877b22f2c2be8ee76f88008cb9c514c0a5c2",
+      "pmtiles:layers": [
+        "injection-disposal"
+      ]
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Injection and disposal facilities by status",
+      "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1883,
+      "file:checksum": "122062d8ad44f6939dfc1ad126ddaf445c7390f4b21c03ab4810b37809e09560916b"
+    },
+    "style-quality": {
+      "href": "./styles/quality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Injection and disposal facilities by data quality score",
+      "description": "OGIM's aggregate data quality score (`AGGREGATE_QUALITY_SCORE`, 0 to 1) in four classes: under 0.5, 0.5 to 0.75, 0.75 to 0.9, and 0.9 or more; red is lowest.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1975,
+      "file:checksum": "122015390c0647d5923665f44352e42aa6235b4f6ef0ebf04c958f5756bf63adea07"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OGIM: injection and disposal facilities: default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed to the collection's extent, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 209996,
+      "file:checksum": "12206073b2cade9a195a9a3a95e2b54e6638d745bcff7fde985d8e515863b9529355"
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+      "type": "application/geopackage+sqlite3",
+      "title": "OGIM_v3.1.gpkg, OGIM v3.1 on Zenodo",
+      "description": "The GeoPackage this collection was converted from (every layer in one file). Zenodo lists its MD5 as `478d2f29a562cff35c3a477ff36d679b`.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3794464768,
+      "file:checksum": "1220c782abe323389ad98e7eb168deea1e618a32f7d944ba0d977af90df0240538d6"
+    },
+    "documentation": {
+      "href": "https://zenodo.org/records/15103476/files/README_OGIM_v2.7_20250328.pdf",
+      "type": "application/pdf",
+      "title": "OGIM v2.7 README and database schema (EDF, 2025-03-28)",
+      "description": "EDF's README for OGIM v2.7, with the layer descriptions and the column schema (Supplements 1 and 2): the newest version with a README. v3.0 and v3.1 on Zenodo ship only the GeoPackage.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 508966,
+      "file:checksum": "12202b1ea77a9b6a717eeba608a717cfce0f05f7b620ca4a062efe6030aad527dc72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/ogim/injection-disposal/collection.json",
+      "type": "application/json",
+      "title": "OGIM: injection and disposal facilities"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24505991",
+      "type": "text/html",
+      "title": "OGIM v3.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5194/essd-15-3761-2023",
+      "type": "text/html",
+      "title": "Omara et al. (2023), Developing a spatially explicit global oil and gas infrastructure database, Earth System Science Data"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.5281/zenodo.7466757",
+      "type": "text/html",
+      "title": "Every OGIM version on Zenodo (concept DOI)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ogim/injection-disposal/collection.json",
+      "type": "text/html",
+      "title": "OGIM: injection and disposal facilities in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ogim/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./injection-disposal.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: injection and disposal facilities, PMTiles (layer: injection-disposal)",
+      "pmtiles:layers": [
+        "injection-disposal"
+      ]
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "OGIM_ID",
+      "type": "int64",
+      "description": "README: \"Unique identifier for each record in the geopackage. Values do not repeat across infrastructure categories.\" EDF does not say whether an id is kept from one OGIM version to the next."
+    },
+    {
+      "name": "CATEGORY",
+      "type": "string",
+      "description": "README: \"Category of O&G infrastructure to which the record belongs.\" One value per collection."
+    },
+    {
+      "name": "REGION",
+      "type": "string",
+      "description": "README: \"World region in which the record lies. When possible, region aligns with the IEA's Energy Region classifications.\""
+    },
+    {
+      "name": "COUNTRY",
+      "type": "string",
+      "description": "README: \"Country in which the record resides. Where possible, country name matches the UN Member State list.\" Lines and polygons in two or more countries list them comma-separated, in alphabetical order (README)."
+    },
+    {
+      "name": "STATE_PROV",
+      "type": "string",
+      "description": "README: \"State or province in which the record resides.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "SRC_REF_ID",
+      "type": "string",
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+    },
+    {
+      "name": "SRC_DATE",
+      "type": "string",
+      "description": "README: \"Publication date of the record's original data source\". When attributes came from two or more sources, \"the most recent source date is listed\". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a generic date of “1900-01-01” to date/datetime attributes\"); an incomplete source date is filled with 01 (README: \"if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”\")."
+    },
+    {
+      "name": "ON_OFFSHORE",
+      "type": "string",
+      "description": "README: \"Indicates whether the record lies onshore, offshore, or both.\" `ONSHORE`, `OFFSHORE` or `ONSHORE, OFFSHORE` (lines and polygons only)."
+    },
+    {
+      "name": "FAC_NAME",
+      "type": "string",
+      "description": "README: \"Name of the infrastructure asset.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "FAC_ID",
+      "type": "string",
+      "description": "README: \"Unique ID used by the original source agency to identify the infrastructure asset.\" Not unique in OGIM. Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "FAC_TYPE",
+      "type": "string",
+      "description": "README: \"Detailed information on type of facility.\" Free text. Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "FAC_STATUS",
+      "type": "string",
+      "description": "README: \"Operational status of the infrastructure asset, according to the original source.\" The README: \"FAC_STATUS of “N/A” cannot be assumed to mean active or inactive.\""
+    },
+    {
+      "name": "OGIM_STATUS",
+      "type": "string",
+      "description": "README: \"Standardized version of FAC_STATUS, created by the OGIM authors to “bin” statuses reported by the original source into categories.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "OPERATOR",
+      "type": "string",
+      "description": "README: \"Name of the asset's operator, according to the orginal [sic] source at time of publication.\" Not standardized: \"No modifications have been made to standardize operator names or associate subsidiaries with parent companies.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "INSTALL_DATE",
+      "type": "string",
+      "description": "README (as `INSTL_DATE`): \"Date the facility or asset was installed\". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a generic date of “1900-01-01” to date/datetime attributes\"); an incomplete source date is filled with 01 (README: \"if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”\")."
+    },
+    {
+      "name": "COMMODITY",
+      "type": "string",
+      "description": "README: \"Hydrocarbon(s) contained in the infrastructure.\" Free text. Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "LIQ_CAPACITY_BPD",
+      "type": "float64",
+      "description": "README: \"Facility capacity for O&G liquids, in barrels per day.\" Missing values are -999 (README: \"-999 to numerical attributes\")."
+    },
+    {
+      "name": "LIQ_THROUGHPUT_BPD",
+      "type": "float64",
+      "description": "README: \"Facility throughput for O&G liquids, in barrels per day.\" Missing values are -999 (README: \"-999 to numerical attributes\")."
+    },
+    {
+      "name": "GAS_CAPACITY_MMCFD",
+      "type": "float64",
+      "description": "README: \"Facility capacity for natural gas, in million cubic ft. per day.\" Missing values are -999 (README: \"-999 to numerical attributes\")."
+    },
+    {
+      "name": "GAS_THROUGHPUT_MMCFD",
+      "type": "float64",
+      "description": "README: \"Facility througput [sic] for natural gas, in million cubic ft. per day.\" Missing values are -999 (README: \"-999 to numerical attributes\")."
+    },
+    {
+      "name": "NUM_STORAGE_TANKS",
+      "type": "int64",
+      "description": "README: \"Number of storage tanks at the facility.\" Missing values are -999 (README: \"-999 to numerical attributes\")."
+    },
+    {
+      "name": "LATITUDE",
+      "type": "float64",
+      "description": "README: \"Latitude of Point features in decimal degrees.\" Copied as published; the collection README gives how far it sits from the geometry."
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "float64",
+      "description": "README: \"Longitude of Point features in decimal degrees.\" Copied as published; the collection README gives how far it sits from the geometry."
+    },
+    {
+      "name": "ATTRIBUTE_SCORE",
+      "type": "int64",
+      "description": "Attribute richness score, an integer from 0 to 6. Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+    },
+    {
+      "name": "DATA_SOURCE_SCORE",
+      "type": "float64",
+      "description": "Source reliability score, 1 to 5 (5 most reliable in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+    },
+    {
+      "name": "UPDATE_FREQUENCY_SCORE",
+      "type": "float64",
+      "description": "Update frequency score, 1 to 5 (5 for sources updated daily to monthly in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+    },
+    {
+      "name": "AGGREGATE_QUALITY_SCORE",
+      "type": "float64",
+      "description": "Normalized aggregate data quality score, 0 to 1 (higher is better). In this release it equals the mean of ATTRIBUTE_SCORE/6, (DATA_SOURCE_SCORE-1)/4 and (UPDATE_FREQUENCY_SCORE-1)/4, derived here from the values (a claim check in the agent guide tests it). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "The Point geometry, WKB, in OGC:CRS84 (longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), unchanged."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), for fast spatial filters."
+    }
+  ],
+  "table:row_count": 14207
+}

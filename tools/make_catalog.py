@@ -175,10 +175,14 @@ def kind_of(spec: dict) -> str:
     return spec["kind"].split("-")[0]
 
 
-def paint(kind: str, colour, size=None) -> tuple[str, dict, dict]:
-    """Layer type, paint and layout for a point, line or polygon layer."""
+def paint(kind: str, colour, size=None, small: bool = False) -> tuple[str, dict, dict]:
+    """Layer type, paint and layout for a point, line or polygon layer. A
+    small point layer (a few thousand sites over the world) draws larger
+    points at low zoom, or a world view shows nothing."""
     if kind == "point":
-        radius = size or ["interpolate", ["linear"], ["zoom"], 0, 1.6, 6, 2.6, 10, 4, 14, 6]
+        radius = size or (["interpolate", ["linear"], ["zoom"], 0, 2.6, 6, 3.6, 10, 5, 14, 7]
+                          if small else
+                          ["interpolate", ["linear"], ["zoom"], 0, 1.6, 6, 2.6, 10, 4, 14, 6])
         return "circle", {"circle-color": colour, "circle-radius": radius,
                           "circle-opacity": 0.85, "circle-stroke-color": "#ffffff",
                           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"],
@@ -187,8 +191,7 @@ def paint(kind: str, colour, size=None) -> tuple[str, dict, dict]:
         width = size or ["interpolate", ["linear"], ["zoom"], 0, 0.5, 6, 0.9, 10, 1.6, 14, 2.6]
         return ("line", {"line-color": colour, "line-width": width, "line-opacity": 0.85},
                 {"line-cap": "round", "line-join": "round"})
-    return "fill", {"fill-color": colour, "fill-opacity": 0.6,
-                    "fill-outline-color": "#4d4d4d"}, {}
+    return "fill", {"fill-color": colour, "fill-opacity": 0.6}, {}
 
 
 def missing_expr(st: dict) -> list:
@@ -243,7 +246,7 @@ def style_doc(cid: str, sid: str, spec: dict, rep: dict) -> tuple[str, str, dict
         colour.append(pal.get("_other") or ogim.GREY)
         size = None
         text, title = m["text"], f"{spec['title']} {m['title']}"
-    ltype, p, lay = paint(kind, colour, size)
+    ltype, p, lay = paint(kind, colour, size, small=spec["kind"] == "point-small")
     layout.update(lay)
     if kind == "point" and sid in MAGNITUDE:
         # Larger classes draw last, so small sites do not hide big ones.
@@ -251,11 +254,21 @@ def style_doc(cid: str, sid: str, spec: dict, rep: dict) -> tuple[str, str, dict
     layer = {"id": cid, "type": ltype, "source": cid, "source-layer": cid, "paint": p}
     if layout:
         layer["layout"] = layout
+    layers = [layer]
+    if kind == "polygon":
+        # An outline in the same colours keeps polygons smaller than a pixel
+        # (well pads, small fields) visible at low zoom. The fill stays the
+        # first layer: the data browser builds its legend from it.
+        layers.append({"id": f"{cid}-outline", "type": "line", "source": cid,
+                       "source-layer": cid,
+                       "paint": {"line-color": colour, "line-opacity": 0.9,
+                                 "line-width": ["interpolate", ["linear"], ["zoom"],
+                                                0, 1.2, 8, 0.8, 12, 0.5]}})
     style = {"version": 8, "name": title,
              "metadata": {"portolan:collection": cid, "description": text},
              "sources": {cid: {"type": "vector", "url": f"pmtiles://../{cid}.pmtiles",
                                "attribution": f"{ogim.ATTRIBUTION}, CC BY 4.0"}},
-             "layers": [layer]}
+             "layers": layers}
     return title, text, style
 
 
@@ -364,7 +377,9 @@ def collection(cid: str, spec: dict | None, rep: dict, up: dict, data_dir: Path 
         links = common_links(cid, title, up)
         keywords = COMMON_KEYWORDS + ["data sources", "provenance"]
     else:
-        title = f"OGIM: {spec['title'][0].lower() + spec['title'][1:]}"
+        t = spec["title"]
+        # Lower-case the first letter unless it starts an acronym ("LNG").
+        title = f"OGIM: {t[0].lower() + t[1:] if t[1:2].islower() else t}"
         what = f"EDF's description of the layer: \"{spec['what']}\" " if spec["what"] else ""
         desc = (f"{what}The layer `{r['layer']}` of the [OGIM database]({record_url(up)}) "
                 f"{ver}, by EDF and MethaneSAT, as GeoParquet with PMTiles. Every attribute is "
@@ -415,7 +430,8 @@ def collection(cid: str, spec: dict | None, rep: dict, up: dict, data_dir: Path 
     coll = {
         "type": "Collection",
         "stac_version": "1.1.0",
-        "stac_extensions": [SCHEMA, FILE_EXT, TABLE_EXT, WEBMAP_EXT, SCI_EXT],
+        "stac_extensions": ([SCHEMA, FILE_EXT, TABLE_EXT, SCI_EXT] if spec is None
+                            else [SCHEMA, FILE_EXT, TABLE_EXT, WEBMAP_EXT, SCI_EXT]),
         "id": cid,
         "title": title,
         "description": desc,
@@ -469,7 +485,9 @@ def sources_section(r: dict) -> str:
     more = ""
     if len(rows) > 12:
         rest = sum(x[3] for x in rows[12:])
-        more = (f"\n\n{len(rows) - 12} more source combinations hold the other {rest:,} records; "
+        extra = len(rows) - 12
+        more = (f"\n\n{extra} more source combination{'s hold' if extra > 1 else ' holds'} "
+                f"the other {rest:,} record{'s' if rest != 1 else ''}; "
                 "the agent guide's source recipe counts records per source.")
     gone = r.get("source_ids_not_in_catalog", 0)
     if gone:
@@ -518,8 +536,14 @@ def coverage(cid: str, r: dict) -> str:
     else:
         dates = " This layer has no `SRC_DATE` column."
     off = r.get("latlon_offset_max_deg")
-    offset = (f" `LATITUDE` and `LONGITUDE` sit at most {off:.6f} degrees from the geometry."
-              if off is not None else "")
+    if off is None:
+        offset = ""
+    elif off == 0:
+        offset = (" Every `LATITUDE`/`LONGITUDE` pair lies on the geometry (measured: distance "
+                  "0).")
+    else:
+        offset = (f" `LATITUDE` and `LONGITUDE` sit at most {off:.6f} degrees from the "
+                  "geometry.")
     return (f"This version has **{r['rows']:,} records** (`table:row_count`) {where}.{dates}"
             f"{offset}\n")
 
@@ -759,12 +783,13 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
         d = r.get("src_date")
         dates = f"{d[0]} to {d[1]}" if d else "none"
         link = browser(f"{PUBLIC}/{c['id']}/collection.json")
-        rows.append(f"| [{c['title'].removeprefix('OGIM: ')}]({link}) | `{r['layer']}` | "
+        name = c["title"].removeprefix("OGIM: ")
+        rows.append(f"| [{name[0].upper() + name[1:]}]({link}) | `{r['layer']}` | "
                     f"{c['table:row_count']:,} | {dates} | "
                     f"[README]({c['id']}/README.md) · [agent guide]({c['id']}/AGENTS.md) |")
     pipes = rep["collections"]["pipelines"]["length_km"]
     comp = rep["collections"]["compressor-stations"]
-    comp_countries = ", ".join(c.title() for c, _n in comp["top_countries"])
+    comp_countries = ", ".join(f"`{c}`" for c, _n in comp["top_countries"])
     readme = f"""# {ROOT_TITLE}
 
 {nav_line(url)}

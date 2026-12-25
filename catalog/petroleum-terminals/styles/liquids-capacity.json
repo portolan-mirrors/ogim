@@ -1,0 +1,129 @@
+{
+  "version": 8,
+  "name": "Petroleum terminals by liquids capacity",
+  "metadata": {
+    "portolan:collection": "petroleum-terminals",
+    "description": "Liquids capacity (`LIQ_CAPACITY_BPD`, barrels per day) in three classes: under 10,000, 10,000 to 100,000, and 100,000 or more. Grey where it is missing (-999) or zero."
+  },
+  "sources": {
+    "petroleum-terminals": {
+      "type": "vector",
+      "url": "pmtiles://../petroleum-terminals.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "petroleum-terminals",
+      "type": "circle",
+      "source": "petroleum-terminals",
+      "source-layer": "petroleum-terminals",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "LIQ_CAPACITY_BPD"
+              ],
+              -999
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "LIQ_CAPACITY_BPD"
+              ],
+              -999
+            ],
+            "#fcbba1",
+            10000,
+            "#ef3b2c",
+            100000,
+            "#67000d"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "LIQ_CAPACITY_BPD"
+              ],
+              -999
+            ],
+            1.5,
+            10000,
+            2.5,
+            100000,
+            4.0
+          ],
+          10,
+          [
+            "*",
+            2,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "LIQ_CAPACITY_BPD"
+                ],
+                -999
+              ],
+              1.5,
+              10000,
+              2.5,
+              100000,
+              4.0
+            ]
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "LIQ_CAPACITY_BPD"
+          ],
+          -999
+        ]
+      }
+    }
+  ]
+}

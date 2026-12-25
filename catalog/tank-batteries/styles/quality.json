@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Tank batteries by data quality score",
+  "metadata": {
+    "portolan:collection": "tank-batteries",
+    "description": "OGIM's aggregate data quality score (`AGGREGATE_QUALITY_SCORE`, 0 to 1) in four classes: under 0.5, 0.5 to 0.75, 0.75 to 0.9, and 0.9 or more; red is lowest."
+  },
+  "sources": {
+    "tank-batteries": {
+      "type": "vector",
+      "url": "pmtiles://../tank-batteries.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "tank-batteries",
+      "type": "circle",
+      "source": "tank-batteries",
+      "source-layer": "tank-batteries",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            "#d7191c",
+            0.5,
+            "#fdae61",
+            0.75,
+            "#a6d96a",
+            0.9,
+            "#1a9641"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          6,
+          2.6,
+          10,
+          4,
+          14,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Equipment and components by status",
+  "metadata": {
+    "portolan:collection": "equipment-components",
+    "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`."
+  },
+  "sources": {
+    "equipment-components": {
+      "type": "vector",
+      "url": "pmtiles://../equipment-components.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "equipment-components",
+      "type": "circle",
+      "source": "equipment-components",
+      "source-layer": "equipment-components",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "OGIM_STATUS"
+            ],
+            "N/A"
+          ],
+          "N/A",
+          "#bdbdbd",
+          "OPERATIONAL",
+          "#1a9850",
+          "ABANDONED",
+          "#a50026",
+          "INACTIVE",
+          "#f46d43",
+          "PERMITTING",
+          "#fee08b",
+          "OTHER",
+          "#8073ac",
+          "UNDER CONSTRUCTION",
+          "#fdae61",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

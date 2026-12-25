@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Offshore platforms by source date",
+  "metadata": {
+    "portolan:collection": "offshore-platforms",
+    "description": "How old the record's source is: the year of `SRC_DATE`, the publication date of the original data source, in four classes (before 2015, 2015 to 2019, 2020 to 2023, 2024 or later); brown is oldest."
+  },
+  "sources": {
+    "offshore-platforms": {
+      "type": "vector",
+      "url": "pmtiles://../offshore-platforms.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "offshore-platforms",
+      "type": "circle",
+      "source": "offshore-platforms",
+      "source-layer": "offshore-platforms",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "SRC_DATE"
+              ],
+              "1900-01-01"
+            ],
+            "1900-01-01"
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "slice",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "SRC_DATE"
+                  ],
+                  "1900"
+                ],
+                0,
+                4
+              ]
+            ],
+            "#7f3b08",
+            2015,
+            "#e08214",
+            2020,
+            "#80cdc1",
+            2024,
+            "#01665e"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

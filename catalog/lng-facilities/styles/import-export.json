@@ -1,0 +1,73 @@
+{
+  "version": 8,
+  "name": "LNG facilities import or export",
+  "metadata": {
+    "portolan:collection": "lng-facilities",
+    "description": "Import terminals in blue, export terminals in orange (`FAC_TYPE`)."
+  },
+  "sources": {
+    "lng-facilities": {
+      "type": "vector",
+      "url": "pmtiles://../lng-facilities.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "lng-facilities",
+      "type": "circle",
+      "source": "lng-facilities",
+      "source-layer": "lng-facilities",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "FAC_TYPE"
+            ],
+            "N/A"
+          ],
+          "IMPORT",
+          "#2c7fb8",
+          "EXPORT",
+          "#d95f0e",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.6,
+          6,
+          3.6,
+          10,
+          5,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

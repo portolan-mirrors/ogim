@@ -1,0 +1,360 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "data-catalog",
+  "title": "OGIM: data sources (Data_Catalog)",
+  "description": "The source table of the [OGIM database](https://zenodo.org/records/24505991) v3.1: one row per publication or web portal EDF drew records from, with its URL, publisher, publication date, update frequency and the layers it feeds. Every record in the other collections names its source(s) in `SRC_REF_ID`; join it to `SRC_ID` here (the [agent guide](AGENTS.md) has the query). Plain Parquet: the GeoPackage table has no geometry. CC BY 4.0.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil and gas",
+    "infrastructure",
+    "methane",
+    "OGIM",
+    "EDF",
+    "MethaneSAT",
+    "energy",
+    "global",
+    "data sources",
+    "provenance"
+  ],
+  "providers": [
+    {
+      "name": "Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+      "description": "Develop the OGIM database \"via acquisition, analysis, curation, integration, and quality-assurance (performed at EDF) of publicly available geospatial data sources\" (Zenodo record), and publish each version on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.edf.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts each layer of the OGIM GeoPackage to GeoParquet and PMTiles, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ogim",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+  "sci:doi": "10.5194/essd-15-3761-2023",
+  "sci:citation": "Omara, M., Gautam, R., O'Brien, M., Himmelberger, A., Franco, A., Meisenhelder, K., Hauser, G., Lyon, D., Chulakadabba, A., Miller, C., Franklin, J., Wofsy, S., and Hamburg, S.: Developing a spatially explicit global oil and gas infrastructure database for characterizing methane emission sources at high resolution, Earth Syst. Sci. Data, 15, 3761–3790, https://doi.org/10.5194/essd-15-3761-2023, 2023.",
+  "sci:publications": [
+    {
+      "citation": "O’Brien, M.A., Omara, M., Himmelberger, A., Weatherby, K., Ramachandran, N., Irvin, J.A., Gautam, R. A global update to the oil and gas infrastructure mapping database for methane emissions assessment - OGIM v3 [In review], 2026"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1994-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T09:15:17Z",
+  "ogim:version": "Version 3.1",
+  "ogim:zenodo_record": 24505991,
+  "ogim:zenodo_doi": "10.5281/zenodo.24505991",
+  "ogim:published": "2026-11-24",
+  "ogim:layer": "Data_Catalog",
+  "assets": {
+    "data": {
+      "href": "./data-catalog.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OGIM: data sources (Data_Catalog), Parquet",
+      "roles": [
+        "data"
+      ],
+      "description": "Every row and column of the GeoPackage's Data_Catalog table.",
+      "file:size": 19767,
+      "file:checksum": "122028ec7f809d6dc60a1430fbb1451785d4b6bf229ef597def3b05918d8c11f6ce9",
+      "table:row_count": 208
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+      "type": "application/geopackage+sqlite3",
+      "title": "OGIM_v3.1.gpkg, OGIM v3.1 on Zenodo",
+      "description": "The GeoPackage this collection was converted from (every layer in one file). Zenodo lists its MD5 as `478d2f29a562cff35c3a477ff36d679b`.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3794464768,
+      "file:checksum": "1220c782abe323389ad98e7eb168deea1e618a32f7d944ba0d977af90df0240538d6"
+    },
+    "documentation": {
+      "href": "https://zenodo.org/records/15103476/files/README_OGIM_v2.7_20250328.pdf",
+      "type": "application/pdf",
+      "title": "OGIM v2.7 README and database schema (EDF, 2025-03-28)",
+      "description": "EDF's README for OGIM v2.7, with the layer descriptions and the column schema (Supplements 1 and 2): the newest version with a README. v3.0 and v3.1 on Zenodo ship only the GeoPackage.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 508966,
+      "file:checksum": "12202b1ea77a9b6a717eeba608a717cfce0f05f7b620ca4a062efe6030aad527dc72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/ogim/data-catalog/collection.json",
+      "type": "application/json",
+      "title": "OGIM: data sources (Data_Catalog)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24505991",
+      "type": "text/html",
+      "title": "OGIM v3.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5194/essd-15-3761-2023",
+      "type": "text/html",
+      "title": "Omara et al. (2023), Developing a spatially explicit global oil and gas infrastructure database, Earth System Science Data"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.5281/zenodo.7466757",
+      "type": "text/html",
+      "title": "Every OGIM version on Zenodo (concept DOI)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ogim/data-catalog/collection.json",
+      "type": "text/html",
+      "title": "OGIM: data sources (Data_Catalog) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ogim/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "SRC_ID",
+      "type": "int64",
+      "description": "README: \"Identification number unique to the particular data source.\""
+    },
+    {
+      "name": "SRC_URL",
+      "type": "string",
+      "description": "README: \"URL to the webpage that describes the data and offers it for download.\" Null for the OGIM team's own edits (SRC_ID 300). Some links are dead (see NOTES)."
+    },
+    {
+      "name": "SRC_NAME",
+      "type": "string",
+      "description": "README: \"Source agency or name (written out fully).\""
+    },
+    {
+      "name": "SRC_ALIAS",
+      "type": "string",
+      "description": "README: \"Optional short-name for source; may be an abbreviation of the source agency, or the name/username of the original data author.\" The text `None` occurs where there is no alias."
+    },
+    {
+      "name": "SRC_TYPE",
+      "type": "string",
+      "description": "README: \"General categorization of the source type, as determined by OGIM team.\""
+    },
+    {
+      "name": "SRC_YEAR",
+      "type": "int64",
+      "description": "README: \"Year that source was published.\""
+    },
+    {
+      "name": "SRC_MNTH",
+      "type": "int64",
+      "description": "README: \"Month that source was published.\""
+    },
+    {
+      "name": "PUB_PRIV",
+      "type": "string",
+      "description": "README: \"Public availability of data.\" `PUBLIC` in every row of this release."
+    },
+    {
+      "name": "PROD_DATA",
+      "type": "int64",
+      "description": "README: \"Does the original data source report O&G production values?\" 0 or 1."
+    },
+    {
+      "name": "UPDATE_FREQ",
+      "type": "string",
+      "description": "README: \"Frequency with which the source is usually updated.\""
+    },
+    {
+      "name": "LASTVISIT",
+      "type": "string",
+      "description": "README: \"Date on which an EDF analyst last visited the source URL; YYYY-MM-DD format.\" Text."
+    },
+    {
+      "name": "REGION",
+      "type": "string",
+      "description": "README (Data Catalog): \"Region in which data lies.\" Its own vocabulary (`NORTH AMERICA`, `GLOBAL`, ...), not the infrastructure layers' IEA regions."
+    },
+    {
+      "name": "COUNTRY",
+      "type": "string",
+      "description": "README (Data Catalog): \"If applicable, country in which data lies.\" Its own spelling (`UNITED STATES`, not `UNITED STATES OF AMERICA`)."
+    },
+    {
+      "name": "STATE_PROV",
+      "type": "string",
+      "description": "README (Data Catalog): \"If applicable, state or province in which data lies.\" `NATIONAL`, `SUB-NATIONAL` and `VARIOUS` also occur."
+    },
+    {
+      "name": "NOTES",
+      "type": "string",
+      "description": "README: \"Internal notes about the source or its contents.\" The text `None` occurs where there is no note."
+    },
+    {
+      "name": "HAS_WELLS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas Wells layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_PLATFORMS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Offshore Platforms layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_COMPRESSORS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Natural Gas Compressor Stations layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_PROCESSING",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Gathering and Processing layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_REFINERIES",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Crude Oil Refineries layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_TERMINALS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Petroleum Terminals layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_LNG",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the LNG Facilities layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_INJ_DISP",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Injection and Disposal layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_TANKS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Tank Battery layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_EQUIP_COMP",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Equipment and Components layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_OTHER",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Stations - Other layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_PIPELINES",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas Pipelines layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_BASINS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas Basins layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_FIELDS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas Fields layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_BLOCKS",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas License Blocks layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_PRODUCTION",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Oil and Natural Gas Production layer?\" 0 or 1."
+    },
+    {
+      "name": "HAS_FLARES",
+      "type": "int64",
+      "description": "README: \"Does this data source contain any records that are included in the Natural Gas Flaring Detections layer?\" 0 or 1."
+    }
+  ],
+  "table:row_count": 208
+}

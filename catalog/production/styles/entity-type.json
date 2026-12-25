@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas production (United States, 2022) by reporting unit",
+  "metadata": {
+    "portolan:collection": "production",
+    "description": "What each production record's point stands for (`ENTITY_TYPE`): a well, a lease, or a production reporting unit."
+  },
+  "sources": {
+    "production": {
+      "type": "vector",
+      "url": "pmtiles://../production.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "production",
+      "type": "circle",
+      "source": "production",
+      "source-layer": "production",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "ENTITY_TYPE"
+            ],
+            "N/A"
+          ],
+          "WELL",
+          "#2166ac",
+          "LEASE",
+          "#b2182b",
+          "PRODUCTION REPORTING UNIT",
+          "#5aae61",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          6,
+          2.6,
+          10,
+          4,
+          14,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

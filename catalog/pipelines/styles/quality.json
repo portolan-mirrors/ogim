@@ -1,0 +1,81 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas pipelines by data quality score",
+  "metadata": {
+    "portolan:collection": "pipelines",
+    "description": "OGIM's aggregate data quality score (`AGGREGATE_QUALITY_SCORE`, 0 to 1) in four classes: under 0.5, 0.5 to 0.75, 0.75 to 0.9, and 0.9 or more; red is lowest."
+  },
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../pipelines.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "pipelines",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "<",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "AGGREGATE_QUALITY_SCORE"
+              ],
+              -1
+            ],
+            "#d7191c",
+            0.5,
+            "#fdae61",
+            0.75,
+            "#a6d96a",
+            0.9,
+            "#1a9641"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          6,
+          0.9,
+          10,
+          1.6,
+          14,
+          2.6
+        ],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    }
+  ]
+}

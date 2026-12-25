@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas production (United States, 2022) by oil produced",
+  "metadata": {
+    "portolan:collection": "production",
+    "description": "Oil produced in the production year (`OIL_BBL`, barrels) in four classes: under 100, 100 to 1,000, 1,000 to 10,000, and 10,000 or more. Grey where none is reported (0 or -999)."
+  },
+  "sources": {
+    "production": {
+      "type": "vector",
+      "url": "pmtiles://../production.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "production",
+      "type": "circle",
+      "source": "production",
+      "source-layer": "production",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "OIL_BBL"
+              ],
+              0
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "OIL_BBL"
+              ],
+              0
+            ],
+            "#fee6ce",
+            100,
+            "#fdae6b",
+            1000,
+            "#e6550d",
+            10000,
+            "#7f2704"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          6,
+          2.6,
+          10,
+          4,
+          14,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Oil and natural gas pipelines by diameter",
+  "metadata": {
+    "portolan:collection": "pipelines",
+    "description": "Pipe diameter (`PIPE_DIAMETER_MM`) in four classes: under 100 mm, 100 to 300 mm, 300 to 600 mm and 600 mm or more, drawn darker and wider as they grow. Grey where the diameter is missing (-999)."
+  },
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../pipelines.pmtiles",
+      "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "pipelines",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "<=",
+            [
+              "coalesce",
+              [
+                "get",
+                "PIPE_DIAMETER_MM"
+              ],
+              -999
+            ],
+            0
+          ],
+          "#bdbdbd",
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "PIPE_DIAMETER_MM"
+              ],
+              -999
+            ],
+            "#fdd49e",
+            100,
+            "#fc8d59",
+            300,
+            "#d7301f",
+            600,
+            "#7f0000"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "PIPE_DIAMETER_MM"
+              ],
+              -999
+            ],
+            0.5,
+            100,
+            0.9,
+            300,
+            1.5,
+            600,
+            2.1
+          ],
+          10,
+          [
+            "*",
+            2,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "PIPE_DIAMETER_MM"
+                ],
+                -999
+              ],
+              0.5,
+              100,
+              0.9,
+              300,
+              1.5,
+              600,
+              2.1
+            ]
+          ]
+        ],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "ml-well-pads",
+  "title": "OGIM: machine-learning-derived well pads (North Africa)",
+  "description": "The layer `ML_Oil_and_Natural_Gas_Well_Pads` of the [OGIM database](https://zenodo.org/records/24505991) v3.1, by EDF and MethaneSAT, as GeoParquet with PMTiles. Every attribute is kept as published, including OGIM's missing-value codes (`N/A`, -999, 1900-01-01). CC BY 4.0. Read the [agent guide](AGENTS.md) before you query.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil and gas",
+    "infrastructure",
+    "methane",
+    "OGIM",
+    "EDF",
+    "MethaneSAT",
+    "energy",
+    "global",
+    "machine-learning-derived well pads"
+  ],
+  "providers": [
+    {
+      "name": "Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+      "description": "Develop the OGIM database \"via acquisition, analysis, curation, integration, and quality-assurance (performed at EDF) of publicly available geospatial data sources\" (Zenodo record), and publish each version on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.edf.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts each layer of the OGIM GeoPackage to GeoParquet and PMTiles, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ogim",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC",
+  "sci:doi": "10.5194/essd-15-3761-2023",
+  "sci:citation": "Omara, M., Gautam, R., O'Brien, M., Himmelberger, A., Franco, A., Meisenhelder, K., Hauser, G., Lyon, D., Chulakadabba, A., Miller, C., Franklin, J., Wofsy, S., and Hamburg, S.: Developing a spatially explicit global oil and gas infrastructure database for characterizing methane emission sources at high resolution, Earth Syst. Sci. Data, 15, 3761–3790, https://doi.org/10.5194/essd-15-3761-2023, 2023.",
+  "sci:publications": [
+    {
+      "citation": "O’Brien, M.A., Omara, M., Himmelberger, A., Weatherby, K., Ramachandran, N., Irvin, J.A., Gautam, R. A global update to the oil and gas infrastructure mapping database for methane emissions assessment - OGIM v3 [In review], 2026"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -1.221173,
+          25.572036,
+          14.771437,
+          34.743809
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-24T00:00:00Z",
+          "2026-11-24T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T09:15:17Z",
+  "ogim:version": "Version 3.1",
+  "ogim:zenodo_record": 24505991,
+  "ogim:zenodo_doi": "10.5281/zenodo.24505991",
+  "ogim:published": "2026-11-24",
+  "ogim:layer": "ML_Oil_and_Natural_Gas_Well_Pads",
+  "assets": {
+    "data": {
+      "href": "./ml-well-pads.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OGIM: machine-learning-derived well pads (North Africa), GeoParquet (every source column)",
+      "description": "Every record and attribute of the GeoPackage layer, rows in Hilbert order, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1258841,
+      "file:checksum": "122027d955c88af057a42eb07406f053e01f433a35c9faabdd8e480408b586bdf4d8",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 8992
+    },
+    "pmtiles": {
+      "href": "./ml-well-pads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: machine-learning-derived well pads (North Africa), PMTiles (layer: ml-well-pads)",
+      "description": "Vector tiles, zoom 0 to 11, for the styles below. Every feature is in every zoom. Carries `OGIM_ID`, `COUNTRY`, `BBOX_SCORE_GOOGLE`, `VERIFIED_ML_GOOGLE`.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1298970,
+      "file:checksum": "1220f533676cf3a14cfd3c1132d18a232954a154ab9300749dd87545beede3c33162",
+      "pmtiles:layers": [
+        "ml-well-pads"
+      ]
+    },
+    "style-detection-score": {
+      "href": "./styles/detection-score.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Machine-learning-derived well pads (North Africa) by detection score",
+      "description": "The score on each pad (`BBOX_SCORE_GOOGLE`, 0 to 1, undocumented by EDF) in four classes: under 0.5, 0.5 to 0.8, 0.8 to 0.9, and 0.9 or more.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2472,
+      "file:checksum": "1220dd9a6bd804368af58d909d5bd7f044fb508e3c8c30f311fe37572d2a22736447"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OGIM: machine-learning-derived well pads (North Africa): default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed to the collection's extent, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 63094,
+      "file:checksum": "1220f5c14a95a9d3c827dd8a6ac92211e53097075c49739b15adb54f39ab44e3519e"
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+      "type": "application/geopackage+sqlite3",
+      "title": "OGIM_v3.1.gpkg, OGIM v3.1 on Zenodo",
+      "description": "The GeoPackage this collection was converted from (every layer in one file). Zenodo lists its MD5 as `478d2f29a562cff35c3a477ff36d679b`.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3794464768,
+      "file:checksum": "1220c782abe323389ad98e7eb168deea1e618a32f7d944ba0d977af90df0240538d6"
+    },
+    "documentation": {
+      "href": "https://zenodo.org/records/15103476/files/README_OGIM_v2.7_20250328.pdf",
+      "type": "application/pdf",
+      "title": "OGIM v2.7 README and database schema (EDF, 2025-03-28)",
+      "description": "EDF's README for OGIM v2.7, with the layer descriptions and the column schema (Supplements 1 and 2): the newest version with a README. v3.0 and v3.1 on Zenodo ship only the GeoPackage.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 508966,
+      "file:checksum": "12202b1ea77a9b6a717eeba608a717cfce0f05f7b620ca4a062efe6030aad527dc72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OGIM: Oil and Gas Infrastructure Mapping database (EDF and MethaneSAT)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/ogim/ml-well-pads/collection.json",
+      "type": "application/json",
+      "title": "OGIM: machine-learning-derived well pads (North Africa)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24505991",
+      "type": "text/html",
+      "title": "OGIM v3.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5194/essd-15-3761-2023",
+      "type": "text/html",
+      "title": "Omara et al. (2023), Developing a spatially explicit global oil and gas infrastructure database, Earth System Science Data"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.5281/zenodo.7466757",
+      "type": "text/html",
+      "title": "Every OGIM version on Zenodo (concept DOI)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ogim/ml-well-pads/collection.json",
+      "type": "text/html",
+      "title": "OGIM: machine-learning-derived well pads (North Africa) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ogim/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ogim",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ml-well-pads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OGIM: machine-learning-derived well pads (North Africa), PMTiles (layer: ml-well-pads)",
+      "pmtiles:layers": [
+        "ml-well-pads"
+      ]
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "OGIM_ID",
+      "type": "int64",
+      "description": "README: \"Unique identifier for each record in the geopackage. Values do not repeat across infrastructure categories.\" EDF does not say whether an id is kept from one OGIM version to the next."
+    },
+    {
+      "name": "CATEGORY",
+      "type": "string",
+      "description": "README: \"Category of O&G infrastructure to which the record belongs.\" One value per collection."
+    },
+    {
+      "name": "REGION",
+      "type": "string",
+      "description": "README: \"World region in which the record lies. When possible, region aligns with the IEA's Energy Region classifications.\""
+    },
+    {
+      "name": "COUNTRY",
+      "type": "string",
+      "description": "README: \"Country in which the record resides. Where possible, country name matches the UN Member State list.\" Lines and polygons in two or more countries list them comma-separated, in alphabetical order (README)."
+    },
+    {
+      "name": "STATE_PROV",
+      "type": "string",
+      "description": "README: \"State or province in which the record resides.\" Missing values are \"N/A\" (README: \"assigning “N/A” to string attributes\")."
+    },
+    {
+      "name": "SRC_REF_ID",
+      "type": "int64",
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+    },
+    {
+      "name": "BBOX_SCORE_GOOGLE",
+      "type": "float64",
+      "description": "A score from 0 to 1 on each machine-learning well pad. Added in OGIM v3; EDF has not documented what it measures, so read it as a ranking within this layer, not as a probability."
+    },
+    {
+      "name": "VERIFIED_ML_GOOGLE",
+      "type": "boolean",
+      "description": "A true/false flag on each machine-learning well pad. Added in OGIM v3; EDF has not documented it. True in every row of this release."
+    },
+    {
+      "name": "LATITUDE",
+      "type": "float64",
+      "description": "README: \"Latitude of Point features in decimal degrees.\" Copied as published; the collection README gives how far it sits from the geometry."
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "float64",
+      "description": "README: \"Longitude of Point features in decimal degrees.\" Copied as published; the collection README gives how far it sits from the geometry."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "The Polygon geometry, WKB, in OGC:CRS84 (longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), unchanged."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), for fast spatial filters."
+    }
+  ],
+  "table:row_count": 8992
+}
