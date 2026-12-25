@@ -1,0 +1,26 @@
+{
+ "concept_id": "7466757",
+ "record_id": 24505991,
+ "doi": "10.5281/zenodo.24505991",
+ "version": "Version 3.1",
+ "title": "Oil and Gas Infrastructure Mapping (OGIM) database v3.1",
+ "published": "2026-11-24",
+ "license": "cc-by-4.0",
+ "files": [
+  {
+   "key": "OGIM_v3.1.gpkg",
+   "size": 3794464768,
+   "md5": "478d2f29a562cff35c3a477ff36d679b",
+   "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content"
+  }
+ ],
+ "file": {
+  "key": "OGIM_v3.1.gpkg",
+  "size": 3794464768,
+  "md5": "478d2f29a562cff35c3a477ff36d679b",
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content"
+ },
+ "checked": "2026-12-25T08:35:00Z",
+ "synced": "2026-12-25T08:35:00Z",
+ "data_synced": "2026-12-25T08:35:00Z"
+}
