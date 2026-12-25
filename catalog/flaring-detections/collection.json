@@ -326,72 +326,72 @@
     {
       "name": "MMCF_2012",
       "type": "float64",
-      "description": "Gas flared at this location in 2012, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2012, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2013",
       "type": "float64",
-      "description": "Gas flared at this location in 2013, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2013, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2014",
       "type": "float64",
-      "description": "Gas flared at this location in 2014, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2014, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2015",
       "type": "float64",
-      "description": "Gas flared at this location in 2015, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2015, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2016",
       "type": "float64",
-      "description": "Gas flared at this location in 2016, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2016, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2017",
       "type": "float64",
-      "description": "Gas flared at this location in 2017, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2017, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2018",
       "type": "float64",
-      "description": "Gas flared at this location in 2018, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2018, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2019",
       "type": "float64",
-      "description": "Gas flared at this location in 2019, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2019, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2020",
       "type": "float64",
-      "description": "Gas flared at this location in 2020, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2020, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2021",
       "type": "float64",
-      "description": "Gas flared at this location in 2021, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2021, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2022",
       "type": "float64",
-      "description": "Gas flared at this location in 2022, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2022, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2023",
       "type": "float64",
-      "description": "Gas flared at this location in 2023, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2023, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2024",
       "type": "float64",
-      "description": "Gas flared at this location in 2024, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2024, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "MMCF_2025",
       "type": "float64",
-      "description": "Gas flared at this location in 2025, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. 0 means no volume is recorded for the site that year."
+      "description": "Gas flared at this location in 2025, in million cubic feet (MMcf, as the column name says). Added in OGIM v3 and not yet documented by EDF. The layer's source, Data_Catalog source 301 (GLOBAL GAS FLARING DATA, World Bank), notes that it derives from VIIRS satellite observations by the Earth Observation Group, Colorado School of Mines, for 2012 to 2025. A 0 is the published value; EDF does not say whether it means no flaring or no estimate."
     },
     {
       "name": "LATITUDE",

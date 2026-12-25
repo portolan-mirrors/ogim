@@ -449,8 +449,9 @@ for _y in range(2012, 2026):
                              "documented by EDF. The layer's source, Data_Catalog source 301 "
                              "(GLOBAL GAS FLARING DATA, World Bank), notes that it derives from "
                              "VIIRS satellite observations by the Earth Observation Group, "
-                             "Colorado School of Mines, for 2012 to 2025. 0 means no volume is "
-                             "recorded for the site that year.")
+                             "Colorado School of Mines, for 2012 to 2025. A 0 is the published "
+                             "value; EDF does not say whether it means no flaring or no "
+                             "estimate.")
 _HAS = {"WELLS": "Oil and Natural Gas Wells", "PLATFORMS": "Offshore Platforms",
         "COMPRESSORS": "Natural Gas Compressor Stations", "PROCESSING": "Gathering and Processing",
         "REFINERIES": "Crude Oil Refineries", "TERMINALS": "Petroleum Terminals",
@@ -686,8 +687,8 @@ AGENT_NOTES: dict[str, list[str]] = {
     ],
     "flaring-detections": [
         "One column per year, `MMCF_2012` to `MMCF_2025`: gas flared in million "
-        "cubic feet. A 0 means no volume is recorded for the site that year ("
-        "EDF does not say whether that means no flaring or no estimate). Sum a year's "
+        "cubic feet. A 0 is the published value; EDF does not say whether it means no "
+        "flaring or no estimate. Sum a year's "
         "column; never add the years' columns of one site to get a rate.",
         "`OGIM_STATUS` is `N/A` in every row: a detection says flaring happened, not what "
         "state the facility is in. <!-- claim-check: SELECT OGIM_STATUS FROM "

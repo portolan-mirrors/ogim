@@ -51,7 +51,7 @@ Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at
 
 ## Traps
 
-- One column per year, `MMCF_2012` to `MMCF_2025`: gas flared in million cubic feet. A 0 means no volume is recorded for the site that year (EDF does not say whether that means no flaring or no estimate). Sum a year's column; never add the years' columns of one site to get a rate.
+- One column per year, `MMCF_2012` to `MMCF_2025`: gas flared in million cubic feet. A 0 is the published value; EDF does not say whether it means no flaring or no estimate. Sum a year's column; never add the years' columns of one site to get a rate.
 - `OGIM_STATUS` is `N/A` in every row: a detection says flaring happened, not what state the facility is in. <!-- claim-check: SELECT OGIM_STATUS FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet') WHERE OGIM_STATUS <> 'N/A' LIMIT 1 -->
 - `SRC_REF_ID` is an integer here (one source per record): join it to `SRC_ID` without splitting.
 
