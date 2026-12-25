@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 62 | NATURAL RESOURCES CANADA (2019) | 2019-07-24 | 4 |
 | 126 | BRAZIL, NATIONAL AGENCY OF PETROLEUM, NATURAL GAS AND HYDROCARBONS (2025) | 2025-02-03 | 2 |
 
-15 more source combinations hold the other 17 records; the agent guide's source recipe counts records per source.
+15 more source combinations hold the other 17 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

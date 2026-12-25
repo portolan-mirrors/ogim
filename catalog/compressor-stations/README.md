@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 267 | EMPRESA DE PESQUISA ENERGÉTICA (2024) | 2024-07-01 | 32 |
 | 132 | ARCGIS ONLINE (2017) | 2017-01-01 | 17 |
 
-1 more source combination holds the other 11 records; the agent guide's source recipe counts records per source.
+1 more source combination holds the other 11 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

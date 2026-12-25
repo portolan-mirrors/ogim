@@ -13,13 +13,13 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parque
 
 ## Recipe
 
-`PIPE_LENGTH_KM` by country, counting only rows that have a value (-999 is missing):
+`PIPE_LENGTH_KM` by `COUNTRY`, counting only rows that have a value (-999 is missing):
 
 ```sql
 SELECT COUNTRY,
        count(*) AS records,
-       count(*) FILTER (WHERE PIPE_LENGTH_KM > 0) AS with_value,
-       round(sum(PIPE_LENGTH_KM) FILTER (WHERE PIPE_LENGTH_KM > 0)) AS total_km
+       count(*) FILTER (WHERE PIPE_LENGTH_KM >= 0) AS with_value,
+       round(sum(PIPE_LENGTH_KM) FILTER (WHERE PIPE_LENGTH_KM >= 0)) AS total_km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet')
 GROUP BY COUNTRY
 ORDER BY total_km DESC NULLS LAST

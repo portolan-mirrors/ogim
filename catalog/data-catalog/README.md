@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ogim/data-catalog/collection.json) · [Source repository](https://github.com/portolan-mirrors/ogim) · [Report a problem](https://github.com/portolan-mirrors/ogim/issues) · [Hosting repository](https://source.coop/portolan-mirrors/ogim)
 
-The source table of the [OGIM database](https://zenodo.org/records/24505991) v3.1: one row per publication or web portal EDF drew records from, with its URL, publisher, publication date, update frequency and the layers it feeds. Every record in the other collections names its source(s) in `SRC_REF_ID`; join it to `SRC_ID` here (the [agent guide](AGENTS.md) has the query). Plain Parquet: the GeoPackage table has no geometry. CC BY 4.0.
+The source table of the [OGIM database](https://zenodo.org/records/24505991) v3.1: one row per publication or web portal EDF drew records from, with its URL, publisher, publication date, update frequency and the layers it feeds. Every record in the other collections names its source(s) in `SRC_REF_ID`; join it to `SRC_ID` here (the [catalog guide](../AGENTS.md#joining-records-to-their-sources) has the query). Plain Parquet: the GeoPackage table has no geometry. CC BY 4.0.
 
 ## What the data shows
 

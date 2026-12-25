@@ -11,15 +11,15 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/production/production.parq
 
 ## Recipe
 
-`GAS_MCF` by country, counting only rows that have a value (-999 is missing):
+`GAS_MCF` by `STATE_PROV`, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY,
+SELECT STATE_PROV,
        count(*) AS records,
-       count(*) FILTER (WHERE GAS_MCF > 0) AS with_value,
-       round(sum(GAS_MCF) FILTER (WHERE GAS_MCF > 0)) AS total_gas_mcf
+       count(*) FILTER (WHERE GAS_MCF >= 0) AS with_value,
+       round(sum(GAS_MCF) FILTER (WHERE GAS_MCF >= 0)) AS total_gas_mcf
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/production/production.parquet')
-GROUP BY COUNTRY
+GROUP BY STATE_PROV
 ORDER BY total_gas_mcf DESC NULLS LAST
 LIMIT 10;
 ```

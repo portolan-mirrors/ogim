@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 265 | NORTH SEA TRANSITION AUTHORITY (2024) | 2024-01-24 | 18 |
 | 26 | BRITISH COLUMBIA ENERGY REGULATOR (2025) | 2025-01-28 | 15 |
 
-5 more source combinations hold the other 47 records; the agent guide's source recipe counts records per source.
+5 more source combinations hold the other 47 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

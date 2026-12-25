@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 200 | NORTH DAKOTA MINERAL RESOURCES, OIL AND GAS DIVISION (2024) | 2024-09-01 | 19,942 |
 | 202, 218 | UTAH DIVISION OF OIL, GAS AND MINING (2024); UTAH DIVISION OF OIL, GAS AND MINING (2025) | 2024-10-17 | 13,977 |
 
-8 more source combinations hold the other 74,015 records; the agent guide's source recipe counts records per source.
+8 more source combinations hold the other 74,015 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

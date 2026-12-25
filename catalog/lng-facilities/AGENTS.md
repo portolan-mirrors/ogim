@@ -11,13 +11,13 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilit
 
 ## Recipe
 
-`GAS_CAPACITY_MMCFD` by country, counting only rows that have a value (-999 is missing):
+`GAS_CAPACITY_MMCFD` by `COUNTRY`, counting only rows that have a value (-999 is missing):
 
 ```sql
 SELECT COUNTRY,
        count(*) AS records,
-       count(*) FILTER (WHERE GAS_CAPACITY_MMCFD > 0) AS with_value,
-       round(sum(GAS_CAPACITY_MMCFD) FILTER (WHERE GAS_CAPACITY_MMCFD > 0)) AS total_gas_capacity_mmcfd
+       count(*) FILTER (WHERE GAS_CAPACITY_MMCFD >= 0) AS with_value,
+       round(sum(GAS_CAPACITY_MMCFD) FILTER (WHERE GAS_CAPACITY_MMCFD >= 0)) AS total_gas_capacity_mmcfd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet')
 GROUP BY COUNTRY
 ORDER BY total_gas_capacity_mmcfd DESC NULLS LAST

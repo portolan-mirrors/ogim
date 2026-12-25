@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 55 | GOVERNMENT OF MANITOBA (2024) | 2024-10-21 | 203 |
 | 36 | MINISTERO DELLA TRANSIZIONE ECOLOGIC (2025) | 2025-01-31 | 173 |
 
-4 more source combinations hold the other 225 records; the agent guide's source recipe counts records per source.
+4 more source combinations hold the other 225 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

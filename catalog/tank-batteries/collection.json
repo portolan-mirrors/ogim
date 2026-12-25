@@ -281,7 +281,7 @@
     {
       "name": "SRC_REF_ID",
       "type": "string",
-      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (the catalog guide has the recipe)."
     },
     {
       "name": "SRC_DATE",
@@ -371,22 +371,22 @@
     {
       "name": "ATTRIBUTE_SCORE",
       "type": "int64",
-      "description": "Attribute richness score, an integer from 0 to 6. Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+      "description": "Attribute richness score, an integer from 0 to 6. Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the catalog guide."
     },
     {
       "name": "DATA_SOURCE_SCORE",
       "type": "float64",
-      "description": "Source reliability score, 1 to 5 (5 most reliable in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+      "description": "Source reliability score, 1 to 5 (5 most reliable in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the catalog guide."
     },
     {
       "name": "UPDATE_FREQUENCY_SCORE",
       "type": "float64",
-      "description": "Update frequency score, 1 to 5 (5 for sources updated daily to monthly in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+      "description": "Update frequency score, 1 to 5 (5 for sources updated daily to monthly in the 2023 article's scheme). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the catalog guide."
     },
     {
       "name": "AGGREGATE_QUALITY_SCORE",
       "type": "float64",
-      "description": "Normalized aggregate data quality score, 0 to 1 (higher is better). In this release it equals the mean of ATTRIBUTE_SCORE/6, (DATA_SOURCE_SCORE-1)/4 and (UPDATE_FREQUENCY_SCORE-1)/4, derived here from the values (a claim check in the agent guide tests it). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the agent guide."
+      "description": "Normalized aggregate data quality score, 0 to 1 (higher is better). In v3.1 it equals the mean of ATTRIBUTE_SCORE/6, (DATA_SOURCE_SCORE-1)/4 and (UPDATE_FREQUENCY_SCORE-1)/4, derived here from the values (a claim check in the catalog guide tests it). Added in OGIM v3; EDF has not yet published a definition (the v3 article is in review). The 2023 article (section 2.3) describes the v2 scores; see the catalog guide."
     },
     {
       "name": "geometry",

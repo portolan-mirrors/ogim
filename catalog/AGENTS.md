@@ -87,11 +87,11 @@ returns degrees. Two sources can draw the same pipe, so a total can count one pi
 ## Records in a bounding box
 
 Every GeoParquet has a `bbox` struct column. Filter on it and DuckDB reads only the row groups
-that overlap (rows are in Hilbert order). Swap in any collection id:
+that overlap (rows are in Hilbert order). Swap in any map collection id:
 
 <!-- query: no-rows -->
 ```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
+SELECT OGIM_ID, COUNTRY, STATE_PROV
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet')
 WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
   AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
@@ -126,7 +126,7 @@ v3 article is in review). The 2023 article's section 2.3 describes the v2 scheme
 reliability score and an update frequency score from 1 to 5, an attribute richness score, and
 a normalized aggregate. In v3.1 the aggregate equals the mean of `ATTRIBUTE_SCORE / 6`,
 `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4` in every layer that has it.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet(['https://data.source.coop/portolan-mirrors/ogim/wells/wells.parquet', 'https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet', 'https://data.source.coop/portolan-mirrors/ogim/tank-batteries/tank-batteries.parquet', 'https://data.source.coop/portolan-mirrors/ogim/injection-disposal/injection-disposal.parquet', 'https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet', 'https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet', 'https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet', 'https://data.source.coop/portolan-mirrors/ogim/gathering-processing/gathering-processing.parquet', 'https://data.source.coop/portolan-mirrors/ogim/stations-other/stations-other.parquet', 'https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet', 'https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet', 'https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet'], union_by_name = true) WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
+<!-- claim-check: /* pinned: zenodo.24505991 */ SELECT OGIM_ID FROM read_parquet(['https://data.source.coop/portolan-mirrors/ogim/wells/wells.parquet', 'https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet', 'https://data.source.coop/portolan-mirrors/ogim/tank-batteries/tank-batteries.parquet', 'https://data.source.coop/portolan-mirrors/ogim/injection-disposal/injection-disposal.parquet', 'https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet', 'https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet', 'https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet', 'https://data.source.coop/portolan-mirrors/ogim/gathering-processing/gathering-processing.parquet', 'https://data.source.coop/portolan-mirrors/ogim/stations-other/stations-other.parquet', 'https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet', 'https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet', 'https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet'], union_by_name = true) WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
 Treat the scores as EDF's ranking of its sources, not
 as a measured accuracy.
 

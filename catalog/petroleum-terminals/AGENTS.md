@@ -12,13 +12,13 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petrol
 
 ## Recipe
 
-`LIQ_CAPACITY_BPD` by country, counting only rows that have a value (-999 is missing):
+`LIQ_CAPACITY_BPD` by `COUNTRY`, counting only rows that have a value (-999 is missing):
 
 ```sql
 SELECT COUNTRY,
        count(*) AS records,
-       count(*) FILTER (WHERE LIQ_CAPACITY_BPD > 0) AS with_value,
-       round(sum(LIQ_CAPACITY_BPD) FILTER (WHERE LIQ_CAPACITY_BPD > 0)) AS total_liq_capacity_bpd
+       count(*) FILTER (WHERE LIQ_CAPACITY_BPD >= 0) AS with_value,
+       round(sum(LIQ_CAPACITY_BPD) FILTER (WHERE LIQ_CAPACITY_BPD >= 0)) AS total_liq_capacity_bpd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet')
 GROUP BY COUNTRY
 ORDER BY total_liq_capacity_bpd DESC NULLS LAST

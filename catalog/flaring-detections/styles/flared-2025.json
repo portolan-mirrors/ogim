@@ -3,7 +3,7 @@
   "name": "Natural gas flaring detections (VIIRS) by gas flared in 2025",
   "metadata": {
     "portolan:collection": "flaring-detections",
-    "description": "Estimated gas flared in 2025 (`MMCF_2025`, million cubic feet) in four classes: under 10, 10 to 100, 100 to 1,000, and 1,000 or more, drawn larger as they grow. Grey where nothing was detected in 2025."
+    "description": "Gas flared in 2025 (`MMCF_2025`, million cubic feet) in four classes: under 10, 10 to 100, 100 to 1,000, and 1,000 or more, drawn larger as they grow. Grey where the 2025 volume is 0."
   },
   "sources": {
     "flaring-detections": {

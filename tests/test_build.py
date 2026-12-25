@@ -87,6 +87,17 @@ for rep, want in [
     got = make_catalog.data_period(rep, up_stub)
     expect(got == want, f"data_period gave {got}, expected {want}")
 
+# fill_table: an incomplete core column (REGION in basins) is listed, a
+# complete one is not, and a complete layer-specific column is listed.
+_r = {"rows": 10, "columns": [["REGION", "VARCHAR"], ["COUNTRY", "VARCHAR"],
+                              ["AREA_KM2", "DOUBLE"], ["ATTRIBUTE_SCORE", "BIGINT"]],
+      "filled": {"REGION": 9, "COUNTRY": 10, "AREA_KM2": 10, "ATTRIBUTE_SCORE": 10}}
+_t = make_catalog.fill_table("basins", _r, ["REGION", "COUNTRY"])
+expect("`REGION` | 9 | 90%" in _t, f"fill_table hid an incomplete core column:\n{_t}")
+expect("`COUNTRY`" not in _t and "`ATTRIBUTE_SCORE`" not in _t,
+       f"fill_table listed a complete shared column:\n{_t}")
+expect("`AREA_KM2` | 10 | 100%" in _t, f"fill_table dropped a layer column:\n{_t}")
+
 import build_data  # noqa: E402
 
 with tempfile.TemporaryDirectory() as tmp:

@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 62 | NATURAL RESOURCES CANADA (2019) | 2019-07-24 | 49 |
 | 63 | NATURAL RESOURCES CANADA (2019) | 2019-07-24 | 45 |
 
-11 more source combinations hold the other 105 records; the agent guide's source recipe counts records per source.
+11 more source combinations hold the other 105 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

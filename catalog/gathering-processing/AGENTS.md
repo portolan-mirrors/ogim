@@ -12,13 +12,13 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/gathering-processing/gathe
 
 ## Recipe
 
-`GAS_THROUGHPUT_MMCFD` by country, counting only rows that have a value (-999 is missing):
+`GAS_THROUGHPUT_MMCFD` by `COUNTRY`, counting only rows that have a value (-999 is missing):
 
 ```sql
 SELECT COUNTRY,
        count(*) AS records,
-       count(*) FILTER (WHERE GAS_THROUGHPUT_MMCFD > 0) AS with_value,
-       round(sum(GAS_THROUGHPUT_MMCFD) FILTER (WHERE GAS_THROUGHPUT_MMCFD > 0)) AS total_gas_throughput_mmcfd
+       count(*) FILTER (WHERE GAS_THROUGHPUT_MMCFD >= 0) AS with_value,
+       round(sum(GAS_THROUGHPUT_MMCFD) FILTER (WHERE GAS_THROUGHPUT_MMCFD >= 0)) AS total_gas_throughput_mmcfd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/gathering-processing/gathering-processing.parquet')
 GROUP BY COUNTRY
 ORDER BY total_gas_throughput_mmcfd DESC NULLS LAST

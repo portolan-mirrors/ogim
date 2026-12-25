@@ -386,7 +386,8 @@ def collection(cid: str, spec: dict | None, rep: dict, up: dict, data_dir: Path 
                 "publication or web portal EDF drew records from, with its URL, publisher, "
                 "publication date, update frequency and the layers it feeds. Every record in the "
                 "other collections names its source(s) in `SRC_REF_ID`; join it to `SRC_ID` here "
-                "(the [agent guide](AGENTS.md) has the query). Plain Parquet: the GeoPackage "
+                "(the [catalog guide](../AGENTS.md#joining-records-to-their-sources) has the "
+                "query). Plain Parquet: the GeoPackage "
                 "table has no geometry. CC BY 4.0.")
         assets = {
             "data": {"href": f"./{cid}.parquet", "type": "application/vnd.apache.parquet",
@@ -510,7 +511,8 @@ def sources_section(r: dict) -> str:
         extra = len(rows) - 12
         more = (f"\n\n{extra} more source combination{'s hold' if extra > 1 else ' holds'} "
                 f"the other {rest:,} record{'s' if rest != 1 else ''}; "
-                "the agent guide's source recipe counts records per source.")
+                "the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts "
+                "records per source.")
     gone = r.get("source_ids_not_in_catalog", 0)
     if gone:
         more += (f"\n\n{gone} of the `SRC_REF_ID` values in this layer are not in the "
@@ -540,10 +542,15 @@ def columns_table(coll: dict, core: list[str] | None = None) -> str:
     line that links to the root README's description of them, and only this
     layer's own columns get a row."""
     core = core or []
-    shared = [c["name"] for c in coll["table:columns"] if c["name"] in core]
+
+    def is_shared(c: dict) -> bool:
+        # Shared only when this layer's description is the shared one: an
+        # integer SRC_REF_ID, say, keeps its own row.
+        return c["name"] in core and c["description"] == ogim.COLUMNS.get(c["name"])
+    shared = [c["name"] for c in coll["table:columns"] if is_shared(c)]
     rows = ["| Column | Type | Description |", "|---|---|---|"]
     for c in coll["table:columns"]:
-        if c["name"] not in core:
+        if not is_shared(c):
             rows.append(f"| `{c['name']}` | {c['type']} | {c['description']} |")
     head = ""
     if shared:
@@ -668,11 +675,11 @@ def fill_table(cid: str, r: dict, core: list[str]) -> str:
     filled, n = r.get("filled") or {}, r["rows"]
     rows = []
     for c, _t in r["columns"]:
-        if c not in filled or c in ("OGIM_ID", "CATEGORY", "REGION", "COUNTRY") or c in SCORE_COLUMNS:
+        if c not in filled:
             continue
         k = filled[c]
-        if c in core and k == n:
-            continue
+        if k == n and (c in core or c in SCORE_COLUMNS):
+            continue  # complete shared columns are not listed
         share = 100 * k / n
         pct = ">99%" if 99 < share < 100 else ("<1%" if 0 < share < 1 else f"{share:.0f}%")
         rows.append(f"| `{c}` | {k:,} | {pct} |")
@@ -689,15 +696,16 @@ def own_recipe(cid: str, r: dict, data: str) -> str:
     if m:
         unit = {"PIPE_LENGTH_KM": "km", "AREA_KM2": "km2"}.get(m, "")
         total = f"total_{unit}" if unit else f"total_{m.lower()}"
-        return f"""`{m}` by country, counting only rows that have a value (-999 is missing):
+        g = ogim.MEASURE_GROUP.get(cid, "COUNTRY")
+        return f"""`{m}` by `{g}`, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY,
+SELECT {g},
        count(*) AS records,
-       count(*) FILTER (WHERE {m} > 0) AS with_value,
-       round(sum({m}) FILTER (WHERE {m} > 0)) AS {total}
+       count(*) FILTER (WHERE {m} >= 0) AS with_value,
+       round(sum({m}) FILTER (WHERE {m} >= 0)) AS {total}
 FROM read_parquet('{data}')
-GROUP BY COUNTRY
+GROUP BY {g}
 ORDER BY {total} DESC NULLS LAST
 LIMIT 10;
 ```
@@ -854,7 +862,8 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
                     f"[README]({c['id']}/README.md) · [agent guide]({c['id']}/AGENTS.md) |")
     maps = {c: v for c, v in rep["collections"].items() if c != ogim.CATALOG_ID}
     core_rows = "\n".join(
-        f"| `{c}` | {sum(1 for v in maps.values() if c in dict(v['columns']))} of {len(maps)} | "
+        f"| `{c}` | {col_type(dict(maps['wells']['columns']).get(c) or 'VARCHAR')} | "
+        f"{sum(1 for v in maps.values() if c in dict(v['columns']))} of {len(maps)} | "
         f"{ogim.COLUMNS[c]} |" for c in core_columns(rep))
     pipes = rep["collections"]["pipelines"]["length_km"]
     comp = rep["collections"]["compressor-stations"]
@@ -907,8 +916,8 @@ build time).
 Most layers share these columns (each collection's README lists the ones it has, then its own).
 The descriptions quote EDF's v2.7 README unless they say otherwise.
 
-| Column | In layers | Description |
-|---|---|---|
+| Column | Type | In layers | Description |
+|---|---|---|---|
 {core_rows}
 
 ## The source

@@ -48,10 +48,11 @@ The data browser draws a legend only for polygon layers; the point and line styl
 
 ## Schema
 
-Shared with the other layers, described in the root README's [core columns](../README.md#core-columns): `OGIM_ID`, `CATEGORY`, `REGION`, `COUNTRY`, `STATE_PROV`, `SRC_REF_ID`, `LATITUDE`, `LONGITUDE`. This layer's own columns:
+Shared with the other layers, described in the root README's [core columns](../README.md#core-columns): `OGIM_ID`, `CATEGORY`, `REGION`, `COUNTRY`, `STATE_PROV`, `LATITUDE`, `LONGITUDE`. This layer's own columns:
 
 | Column | Type | Description |
 |---|---|---|
+| `SRC_REF_ID` | int64 | README: "ID number(s) linking the record to its corresponding source in the “Data_Catalog” table." An integer in this layer: one source per record; join it to `SRC_ID` in the data-catalog collection. |
 | `BBOX_SCORE_GOOGLE` | float64 | A score from 0 to 1 on each machine-learning well pad. Added in OGIM v3; EDF has not documented what it measures, so read it as a ranking within this layer, not as a probability. |
 | `VERIFIED_ML_GOOGLE` | boolean | A true/false flag on each machine-learning well pad. Added in OGIM v3; EDF has not documented it. True in every row of this release. |
 | `geometry` | binary | The Polygon geometry, WKB, in OGC:CRS84 (longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), unchanged. |

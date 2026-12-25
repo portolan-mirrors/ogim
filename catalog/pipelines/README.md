@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 31 | NATURAL RESOURCES CANADA (2019) | 2019-07-24 | 655 |
 | 158 | U.S. GEOLOGICAL SURVEY (2021) | 2021-08-13 | 576 |
 
-21 more source combinations hold the other 2,803 records; the agent guide's source recipe counts records per source.
+21 more source combinations hold the other 2,803 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

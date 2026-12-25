@@ -12,13 +12,13 @@ Data: `https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compre
 
 ## Recipe
 
-`SITE_HP` by country, counting only rows that have a value (-999 is missing):
+`SITE_HP` by `COUNTRY`, counting only rows that have a value (-999 is missing):
 
 ```sql
 SELECT COUNTRY,
        count(*) AS records,
-       count(*) FILTER (WHERE SITE_HP > 0) AS with_value,
-       round(sum(SITE_HP) FILTER (WHERE SITE_HP > 0)) AS total_site_hp
+       count(*) FILTER (WHERE SITE_HP >= 0) AS with_value,
+       round(sum(SITE_HP) FILTER (WHERE SITE_HP >= 0)) AS total_site_hp
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet')
 GROUP BY COUNTRY
 ORDER BY total_site_hp DESC NULLS LAST

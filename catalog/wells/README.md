@@ -27,7 +27,7 @@ Where the records come from, measured at build time: `SRC_REF_ID` joined to the 
 | 193 | KENTUCKY GEOLOGICAL SURVEY, UNIVERSITY OF KENTUCKY (2024) | 2024-12-23 | 120,395 |
 | 215 | PENNSYLVANIA DEPARTMENT OF ENVIRONMENTAL PROTECTION (2023) | 2023-12-01 | 106,409 |
 
-52 more source combinations hold the other 926,880 records; the agent guide's source recipe counts records per source.
+52 more source combinations hold the other 926,880 records; the [catalog guide](../AGENTS.md#joining-records-to-their-sources) counts records per source.
 
 ## Quickstart
 

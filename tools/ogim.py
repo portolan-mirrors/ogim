@@ -316,7 +316,7 @@ MISSING_DATE = (" Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a ge
                 "filled with 01 (README: \"if a source indicates a facility was installed in the "
                 "year 2017, we record this date as \u201c2017-01-01.\u201d\").")
 SCORE_NOTE = (" Added in OGIM v3; EDF has not yet published a definition (the v3 article is in "
-              "review). The 2023 article (section 2.3) describes the v2 scores; see the agent "
+              "review). The 2023 article (section 2.3) describes the v2 scores; see the catalog "
               "guide.")
 COLUMNS: dict[str, str] = {
     "OGIM_ID": ("README: \"Unique identifier for each record in the geopackage. Values do not "
@@ -332,7 +332,7 @@ COLUMNS: dict[str, str] = {
     "SRC_REF_ID": ("README: \"ID number(s) linking the record to its corresponding source in the "
                    "\u201cData_Catalog\u201d table.\" Text; several ids are comma-separated (with or "
                    "without a space) when attributes came from different sources. Join to "
-                   "`SRC_ID` in the data-catalog collection (see the agent guide)."),
+                   "`SRC_ID` in the data-catalog collection (the catalog guide has the recipe)."),
     "SRC_DATE": ("README: \"Publication date of the record's original data source\". When "
                  "attributes came from two or more sources, \"the most recent source date is "
                  "listed\"." + MISSING_DATE),
@@ -396,10 +396,10 @@ COLUMNS: dict[str, str] = {
     "UPDATE_FREQUENCY_SCORE": ("Update frequency score, 1 to 5 (5 for sources updated daily to "
                                "monthly in the 2023 article's scheme)." + SCORE_NOTE),
     "AGGREGATE_QUALITY_SCORE": ("Normalized aggregate data quality score, 0 to 1 (higher is "
-                                "better). In this release it equals the mean of "
+                                "better). In v3.1 it equals the mean of "
                                 "ATTRIBUTE_SCORE/6, (DATA_SOURCE_SCORE-1)/4 and "
                                 "(UPDATE_FREQUENCY_SCORE-1)/4, derived here from the values (a "
-                                "claim check in the agent guide tests it)." + SCORE_NOTE),
+                                "claim check in the catalog guide tests it)." + SCORE_NOTE),
     "OIL_BBL": ("Oil produced in PROD_YEAR, barrels (the 2023 article converts production volumes "
                 "to bbl). Added in OGIM v3 and not yet documented by EDF." + MISSING_NUM),
     "GAS_MCF": ("Natural gas produced in PROD_YEAR, thousand cubic feet (Mcf; the 2023 article "
@@ -444,11 +444,13 @@ COLUMNS: dict[str, str] = {
               "occurs where there is no note."),
 }
 for _y in range(2012, 2026):
-    COLUMNS[f"MMCF_{_y}"] = (f"Estimated gas flared at this location in {_y}, million cubic feet "
-                             "(MMcf), from VIIRS detections (Data_Catalog source 301: \"global "
-                             "gas flaring data derived from VIIRS satellite observations (Earth "
-                             "Observation Group, Colorado School of Mines) for the years 2012 to "
-                             "2025\"). Added in OGIM v3; 0 where nothing was detected that year.")
+    COLUMNS[f"MMCF_{_y}"] = (f"Gas flared at this location in {_y}, in million cubic feet "
+                             "(MMcf, as the column name says). Added in OGIM v3 and not yet "
+                             "documented by EDF. The layer's source, Data_Catalog source 301 "
+                             "(GLOBAL GAS FLARING DATA, World Bank), notes that it derives from "
+                             "VIIRS satellite observations by the Earth Observation Group, "
+                             "Colorado School of Mines, for 2012 to 2025. 0 means no volume is "
+                             "recorded for the site that year.")
 _HAS = {"WELLS": "Oil and Natural Gas Wells", "PLATFORMS": "Offshore Platforms",
         "COMPRESSORS": "Natural Gas Compressor Stations", "PROCESSING": "Gathering and Processing",
         "REFINERIES": "Crude Oil Refineries", "TERMINALS": "Petroleum Terminals",
@@ -567,9 +569,9 @@ STEPS: dict[str, dict] = {
         "colours": ["#fee391", "#fe9929", "#cc4c02", "#662506"],
         "labels": ["under 10 MMcf", "10 to 100 MMcf", "100 to 1,000 MMcf", "1,000 MMcf or more"],
         "title": "by gas flared in 2025",
-        "text": ("Estimated gas flared in 2025 (`MMCF_2025`, million cubic feet) in four classes: "
+        "text": ("Gas flared in 2025 (`MMCF_2025`, million cubic feet) in four classes: "
                  "under 10, 10 to 100, 100 to 1,000, and 1,000 or more, drawn larger as they grow. "
-                 "Grey where nothing was detected in 2025."),
+                 "Grey where the 2025 volume is 0."),
     },
     "gas": {
         "column": "GAS_MCF", "sql": "GAS_MCF", "expr": ["coalesce", ["get", "GAS_MCF"], 0],
@@ -683,8 +685,9 @@ AGENT_NOTES: dict[str, list[str]] = {
         "undocumented; read the score as a ranking within this layer.",
     ],
     "flaring-detections": [
-        "One column per year, `MMCF_2012` to `MMCF_2025`: estimated gas flared in million "
-        "cubic feet. A 0 means no flaring was detected at that site that year. Sum a year's "
+        "One column per year, `MMCF_2012` to `MMCF_2025`: gas flared in million "
+        "cubic feet. A 0 means no volume is recorded for the site that year ("
+        "EDF does not say whether that means no flaring or no estimate). Sum a year's "
         "column; never add the years' columns of one site to get a rate.",
         "`OGIM_STATUS` is `N/A` in every row: a detection says flaring happened, not what "
         "state the facility is in. <!-- claim-check: SELECT OGIM_STATUS FROM "
@@ -741,6 +744,9 @@ MEASURE = {
     "flaring-detections": "MMCF_2025", "fields": "AREA_KM2", "license-blocks": "AREA_KM2",
     "basins": "AREA_KM2",
 }
+# The column a collection's own recipe groups by, where COUNTRY says nothing
+# (production is one country).
+MEASURE_GROUP = {"production": "STATE_PROV"}
 # Collections a reader of one usually wants next. No OGIM layer carries a key
 # into another; they meet by location, country or source.
 RELATED = {
