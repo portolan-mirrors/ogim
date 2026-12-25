@@ -655,8 +655,11 @@ AGENT_NOTES: dict[str, list[str]] = {
         "of the layer.",
         "`OGIM_STATUS` is EDF's binning of the source's `FAC_STATUS`; `N/A` means the source "
         "gave no status, not that the well is inactive.",
-        "`SPUD_DATE` and `COMP_DATE` hold 1900-01-01 when missing, and `COMP_DATE` also holds "
-        "1899-12-30 (a spreadsheet zero date). Filter both before taking a year: "
+        "`SPUD_DATE` and `COMP_DATE` hold 1900-01-01 when missing, and both hold some 1899 dates "
+        "(`COMP_DATE` 1899-12-30, a spreadsheet zero date). Filter both before taking a year: "
+        "<!-- claim-check: /* pinned: zenodo.24505991 */ SELECT 1 FROM (SELECT count(*) FILTER "
+        "(WHERE SPUD_DATE LIKE '1899%') AS s, count(*) FILTER (WHERE COMP_DATE LIKE '1899%') AS c "
+        "FROM read_parquet('{url}')) WHERE s = 0 OR c = 0 --> "
         "`WHERE SPUD_DATE > '1900-01-01'`.",
         "Coverage of the dates varies by state: in v3.1 no Texas well has a `SPUD_DATE`, while "
         "most have a `COMP_DATE`. Check a state's fill rate before reading a trend. "
