@@ -55,7 +55,7 @@ The data browser draws a legend only for polygon layers; the point and line styl
 | `REGION` | string | README: "World region in which the record lies. When possible, region aligns with the IEA's Energy Region classifications." |
 | `COUNTRY` | string | README: "Country in which the record resides. Where possible, country name matches the UN Member State list." Lines and polygons in two or more countries list them comma-separated, in alphabetical order (README). |
 | `STATE_PROV` | string | README: "State or province in which the record resides." Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `SRC_REF_ID` | int64 | README: "ID number(s) linking the record to its corresponding source in the “Data_Catalog” table." Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide). |
+| `SRC_REF_ID` | int64 | README: "ID number(s) linking the record to its corresponding source in the “Data_Catalog” table." An integer in this layer: one source per record; join it to `SRC_ID` in the data-catalog collection. |
 | `BBOX_SCORE_GOOGLE` | float64 | A score from 0 to 1 on each machine-learning well pad. Added in OGIM v3; EDF has not documented what it measures, so read it as a ranking within this layer, not as a probability. |
 | `VERIFIED_ML_GOOGLE` | boolean | A true/false flag on each machine-learning well pad. Added in OGIM v3; EDF has not documented it. True in every row of this release. |
 | `LATITUDE` | float64 | README: "Latitude of Point features in decimal degrees." Copied as published; the collection README gives how far it sits from the geometry. |

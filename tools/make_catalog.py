@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -212,10 +213,14 @@ def step_expr(st: dict) -> list:
     return ["case", missing_expr(st), ogim.GREY, classes]
 
 
-def size_for(st: dict, kind: str):
+def size_for(st: dict, kind: str, small: bool = False):
     """Point radius or line width that grows with the class; zoom
-    interpolation must be the outermost expression."""
-    base, grow, lo = (2.5, 1.5, 1.5) if kind == "point" else (0.9, 0.6, 0.5)
+    interpolation must be the outermost expression. A small point layer
+    starts larger, like its other styles (paint())."""
+    if kind == "point":
+        base, grow, lo = (3.4, 1.5, 2.6) if small else (2.5, 1.5, 1.5)
+    else:
+        base, grow, lo = 0.9, 0.6, 0.5
     steps = ["step", st["expr"], lo]
     for i, b in enumerate(st["breaks"]):
         steps += [b, base + grow * i]
@@ -234,7 +239,8 @@ def style_doc(cid: str, sid: str, spec: dict, rep: dict) -> tuple[str, str, dict
     if sid in ogim.STEPS:
         st = ogim.STEPS[sid]
         colour = step_expr(st)
-        size = size_for(st, kind) if sid in MAGNITUDE and kind != "fill" else None
+        size = (size_for(st, kind, small=spec["kind"] == "point-small")
+                if sid in MAGNITUDE and kind != "polygon" else None)
         text, title = st["text"], f"{spec['title']} {st['title']}"
     else:
         m = ogim.MATCHES[sid]
@@ -291,6 +297,10 @@ def table_columns(cid: str, r: dict) -> list[dict]:
         elif name == "bbox":
             desc = ("Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), "
                     "for fast spatial filters.")
+        elif name == "SRC_REF_ID" and t != "VARCHAR":
+            desc = ("README: \"ID number(s) linking the record to its corresponding source in "
+                    "the “Data_Catalog” table.\" An integer in this layer: one source per "
+                    "record; join it to `SRC_ID` in the data-catalog collection.")
         elif cid == ogim.CATALOG_ID and name in ogim.CATALOG_COLUMNS:
             desc = ogim.CATALOG_COLUMNS[name]
         elif ogim.COLUMNS.get(name):
@@ -340,6 +350,19 @@ def readme_asset() -> dict:
                         "column schema (Supplements 1 and 2): the newest version with a README. "
                         "v3.0 and v3.1 on Zenodo ship only the GeoPackage."),
         "roles": ["metadata"], "file:size": int(size), "file:checksum": "1220" + digest}}
+
+
+def data_period(r: dict, up: dict) -> tuple[str, str]:
+    """The temporal extent: the years the values describe where a layer has
+    them (yearly flaring columns MMCF_<year>, the production year), else the
+    range of SRC_DATE (when the sources were published), else the version's
+    publication date."""
+    years = sorted(int(c[5:]) for c, _t in r["columns"] if re.fullmatch(r"MMCF_\d{4}", c))
+    years = years or sorted(int(y) for y, _n in r["distributions"].get("PROD_YEAR", []))
+    if years:
+        return f"{years[0]}-01-01T00:00:00Z", f"{years[-1]}-12-31T23:59:59Z"
+    d0, d1 = (r["src_date"] or [None, None])[:2]
+    return f"{d0 or up['published']}T00:00:00Z", f"{d1 or up['published']}T23:59:59Z"
 
 
 def collection(cid: str, spec: dict | None, rep: dict, up: dict, data_dir: Path | None,
@@ -419,9 +442,7 @@ def collection(cid: str, spec: dict | None, rep: dict, up: dict, data_dir: Path 
             **readme_asset(),
             **versions(cid, archives),
         }
-        d0, d1 = (r["src_date"] or [None, None])[:2]
-        when0 = f"{d0 or up['published']}T00:00:00Z"
-        when1 = f"{d1 or up['published']}T23:59:59Z"
+        when0, when1 = data_period(r, up)
         extent = {"spatial": {"bbox": [r["bbox"]]}, "temporal": {"interval": [[when0, when1]]}}
         links = common_links(cid, title, up) + [
             {"rel": "pmtiles", "href": f"./{cid}.pmtiles", "type": "application/vnd.pmtiles",

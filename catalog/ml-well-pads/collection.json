@@ -270,7 +270,7 @@
     {
       "name": "SRC_REF_ID",
       "type": "int64",
-      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" An integer in this layer: one source per record; join it to `SRC_ID` in the data-catalog collection."
     },
     {
       "name": "BBOX_SCORE_GOOGLE",

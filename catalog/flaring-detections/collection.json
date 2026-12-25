@@ -66,8 +66,8 @@
     "temporal": {
       "interval": [
         [
-          "2026-09-14T00:00:00Z",
-          "2026-09-14T23:59:59Z"
+          "2012-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
         ]
       ]
     }
@@ -116,7 +116,7 @@
         "default"
       ],
       "file:size": 2807,
-      "file:checksum": "1220e31cd59f703b1cfb93c7bbd7ba0c6d6b9cb32478ee02ec2b2c428575fdf63c1c"
+      "file:checksum": "1220ff14ef2fea2cd811a1fefcd21f426e7730924fdb51339f404c5a2fe9d6d9bdff"
     },
     "style-flare-type": {
       "href": "./styles/flare-type.json",
@@ -137,8 +137,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 271305,
-      "file:checksum": "122093ccd51a99285d03f9c0dc9465d7f4a34ae5236515a5c4fc40b4549406ac2dcc"
+      "file:size": 280484,
+      "file:checksum": "122008777bf96a0f0f53b1166eb21384ca40180fd736df06484b19fa406f95414362"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
@@ -281,7 +281,7 @@
     {
       "name": "SRC_REF_ID",
       "type": "int64",
-      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" Text; several ids are comma-separated (with or without a space) when attributes came from different sources. Join to `SRC_ID` in the data-catalog collection (see the agent guide)."
+      "description": "README: \"ID number(s) linking the record to its corresponding source in the “Data_Catalog” table.\" An integer in this layer: one source per record; join it to `SRC_ID` in the data-catalog collection."
     },
     {
       "name": "SRC_DATE",

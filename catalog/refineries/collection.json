@@ -116,7 +116,7 @@
         "default"
       ],
       "file:size": 2684,
-      "file:checksum": "1220359870fd1eb097e9555846ea103ded4c6956ef601efa922556d25aa7d483bb88"
+      "file:checksum": "122052b6be3a17799c4075ab4a76a522662829b77eceb88950e1ae997a1ed1473848"
     },
     "style-status": {
       "href": "./styles/status.json",
@@ -137,8 +137,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 228583,
-      "file:checksum": "1220a976e13f8860eab458ad381c81aec1e1430b6e8c483ed93433cd13926c99418a"
+      "file:size": 236514,
+      "file:checksum": "12200b5ec585849ebb4af16c384b60dfba97a226832a36b8335931b66252a527e183"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
