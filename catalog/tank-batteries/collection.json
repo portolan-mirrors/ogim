@@ -112,8 +112,7 @@
       "title": "Tank batteries by status",
       "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`.",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "file:size": 1840,
       "file:checksum": "122098dd78e999b1fd7b12d3dbaf1af9a87cbf09b678cf94a9a2bf02d0866ac5cbe9"
@@ -124,7 +123,8 @@
       "title": "Tank batteries by data quality score",
       "description": "OGIM's aggregate data quality score (`AGGREGATE_QUALITY_SCORE`, 0 to 1) in four classes: under 0.5, 0.5 to 0.75, 0.75 to 0.9, and 0.9 or more; red is lowest.",
       "roles": [
-        "style"
+        "style",
+        "default"
       ],
       "file:size": 1932,
       "file:checksum": "1220fb4923dcdd91f0c40a6336166574320c8deffeb6f569f0e620d27858911a4dc0"
@@ -137,8 +137,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 224815,
-      "file:checksum": "122085477cf149345454c08432e1afbb842cca83e492321f750a70adb210a2af3b7e"
+      "file:size": 224257,
+      "file:checksum": "1220755a76a6fc146fcc2e5bcb3219b1391653ef6b5beed4408722919769b1d3b908"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",

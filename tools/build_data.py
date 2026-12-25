@@ -257,6 +257,43 @@ def numeric(con, col: str) -> dict:
     return {"quantiles": q, "positive": pos, "zero": zero, "missing": miss}
 
 
+MISSING_DATES = ("1900-01-01", "1899-12-30")
+
+
+def column_fill(con, table: str) -> dict[str, int]:
+    """Rows with a real value in each attribute column: not null and not one
+    of OGIM's missing-value codes (`N/A`, -999, the 1900-01-01 date, and the
+    1899-12-30 spreadsheet zero date)."""
+    cols = [(c, t) for c, t, *_ in con.execute(f"DESCRIBE {table}").fetchall()
+            if c not in ("geometry", "bbox")]
+    parts = []
+    for c, t in cols:
+        q = ident(c)
+        if t == "VARCHAR":
+            cond = f"{q} IS NOT NULL AND {q} NOT IN ('N/A', {', '.join(map(lit, MISSING_DATES))})"
+        elif t in ("BOOLEAN",) or t.startswith("STRUCT"):
+            cond = f"{q} IS NOT NULL"
+        else:
+            cond = f"{q} IS NOT NULL AND {q} <> -999"
+        parts.append(f"count(*) FILTER (WHERE {cond})")
+    row = con.execute(f"SELECT {', '.join(parts)} FROM {table}").fetchone()
+    return {c: n for (c, _t), n in zip(cols, row)}
+
+
+TOP_COLUMNS = ("FAC_TYPE", "OGIM_STATUS", "COMMODITY", "STATE_PROV", "OPERATOR", "DRILL_TYPE",
+               "RESERVOIR_TYPE", "PIPE_MATERIAL")
+
+
+def top_values(con, table: str, k: int = 6) -> dict[str, list]:
+    """The most common real values (not `N/A`) of the descriptive columns,
+    for the agent guides."""
+    names = {c for c, *_ in con.execute(f"DESCRIBE {table}").fetchall()}
+    return {c: [[v, n] for v, n in con.execute(
+        f"SELECT {ident(c)}, count(*) FROM {table} WHERE {ident(c)} IS NOT NULL AND "
+        f"{ident(c)} <> 'N/A' GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT {k}").fetchall()]
+        for c in TOP_COLUMNS if c in names}
+
+
 def build_one(con, src: Path, layer: str, info: dict, out: Path, threads: int) -> dict:
     spec = ogim.LAYERS[layer]
     cid = spec["id"]
@@ -333,6 +370,8 @@ def build_one(con, src: Path, layer: str, info: dict, out: Path, threads: int) -
         # Quantiles of the values above zero (the -999 missing code and
         # zeros excluded) and the count of each, for the numeric styles.
         "numeric": {c: numeric(con, c) for c in ogim.NUMERIC_STYLED if c in names},
+        "filled": column_fill(con, "layer"),
+        "top_values": top_values(con, "layer"),
     }
     # Rows in each class of each classed style; an empty class stops the
     # build (its legend entry would describe nothing).

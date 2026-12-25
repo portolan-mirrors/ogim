@@ -112,8 +112,7 @@
       "title": "Gathering and processing facilities by status",
       "description": "OGIM's standardized status (`OGIM_STATUS`, the authors' bins of the source's own `FAC_STATUS`), one colour per status: greens operating or producing, yellows planned, reds inactive or abandoned, grey `N/A`.",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "file:size": 1897,
       "file:checksum": "1220a42a14394cd3dbb805edee99f04048cb647cb8f35a2d38f8344da37541773b5d"
@@ -124,7 +123,8 @@
       "title": "Gathering and processing facilities by gas throughput",
       "description": "Gas throughput (`GAS_THROUGHPUT_MMCFD`, million cubic feet per day) in three classes: under 1, 1 to 10, and 10 or more. Grey where it is missing (-999) or zero.",
       "roles": [
-        "style"
+        "style",
+        "default"
       ],
       "file:size": 1943,
       "file:checksum": "1220803bc0f9dda66aa1aa024c101aaae70b17a4416c244d062fb2f209453f6caf56"
@@ -148,8 +148,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 236703,
-      "file:checksum": "122085ca3b56d148c3757cfb96c204bd7e5fe1027cd3a62995988f1d900630e397ea"
+      "file:size": 237568,
+      "file:checksum": "12205949aa037e970e37b216e4fa962baeaf0bc7e3cce75fef3ec0d223904ffec440"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",

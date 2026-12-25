@@ -1,60 +1,41 @@
 # Agent guide: OGIM: equipment and components
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet` (98,047 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common commodities (`COMMODITY`): SOUR NATURAL GAS (107); NATURAL GAS (9); OIL-WELL EFFLUENT (7).
+- Most common facility types (`FAC_TYPE`): VALVE (73,294); CRUDE OIL COLLECTOR (7,486); RISER (7,081); PETROLEUM TANK (2,348); PURGE VALVE (1,403); SCRAPPER (1,334).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (510); ABANDONED (190); INACTIVE (111); PERMITTING (13); OTHER (1); UNDER CONSTRUCTION (1).
+- Most common operators (`OPERATOR`, as the sources spell them): SINOPEC ARGENTINA EXPLORATION AND PRODUCTION, INC. (30,360); CGC ENERGIA SAU (30,355); YPF S.A. (11,489); FORTISBC ENERGY INC. (3,284); TOURMALINE OIL CORP. (2,075); ARC RESOURCES LTD. (1,739).
+- Most common states or provinces (`STATE_PROV`): SANTA CRUZ (61,638); BRITISH COLUMBIA (16,874); MENDOZA (6,796); CHUBUT (3,927); NEUQUÉN (3,176); ONTARIO (2,348).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+Records by facility type and status, as the sources describe them:
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT FAC_TYPE, OGIM_STATUS, count(*) AS records
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet')
-GROUP BY COUNTRY
-ORDER BY records DESC
-LIMIT 10;
-```
-
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
-
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
-
-Records with their sources' names (`SRC_REF_ID` can list several ids):
-
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
 GROUP BY ALL
-ORDER BY records DESC;
+ORDER BY records DESC
+LIMIT 15;
 ```
 
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet') GROUP BY 1 HAVING count(*) > 1 -->
+## What is filled in
 
-## Traps that give silently wrong answers
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 97,967 | >99% |
+| `FAC_NAME` | 76,146 | 78% |
+| `FAC_ID` | 17,411 | 18% |
+| `FAC_TYPE` | 97,994 | >99% |
+| `FAC_STATUS` | 826 | <1% |
+| `OGIM_STATUS` | 826 | <1% |
+| `OPERATOR` | 94,509 | 96% |
+| `INSTALL_DATE` | 16,874 | 17% |
+| `COMMODITY` | 123 | <1% |
 
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [gathering-processing](../gathering-processing/AGENTS.md), [compressor-stations](../compressor-stations/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

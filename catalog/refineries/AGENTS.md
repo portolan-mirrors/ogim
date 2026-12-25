@@ -1,60 +1,47 @@
 # Agent guide: OGIM: crude oil refineries
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet` (692 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common commodities (`COMMODITY`): OIL (9); CRUDE OIL (8); GAS (3); GASOLINE, KEROSENE, DIESEL, FUEL OIL, ASPHALT (1).
+- Most common facility types (`FAC_TYPE`): REFINERY (10); ASPHALT REFINERY (2); LUBRICANTS AND PETROLEUM DERIVATIVES (1); SHALE INDUSTRIALIZATION UNIT (1); UPGRADER (1).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (141); OTHER (2); INACTIVE (1).
+- Most common operators (`OPERATOR`, as the sources spell them): SINOPEC (26); CHINA NATIONAL PETROLEUM CORP. (25); EXXONMOBIL REFINING + SUPPLY CO. (12); PETROLEO BRASILEIRO S/A (11); PERTAMINA (8); PHILLIPS 66 COMPANY (8).
+- Most common states or provinces (`STATE_PROV`): TEXAS (34); LOUISIANA (15); CALIFORNIA (14); SÃO PAULO (9); BUENOS AIRES (8); LIAONING (8).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`LIQ_CAPACITY_BPD` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE LIQ_CAPACITY_BPD > 0) AS with_value,
+       round(sum(LIQ_CAPACITY_BPD) FILTER (WHERE LIQ_CAPACITY_BPD > 0)) AS total_liq_capacity_bpd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_liq_capacity_bpd DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 640 | 92% |
+| `FAC_NAME` | 685 | 99% |
+| `FAC_ID` | 211 | 30% |
+| `FAC_TYPE` | 15 | 2% |
+| `FAC_STATUS` | 144 | 21% |
+| `OGIM_STATUS` | 144 | 21% |
+| `OPERATOR` | 589 | 85% |
+| `INSTALL_DATE` | 12 | 2% |
+| `COMMODITY` | 21 | 3% |
+| `LIQ_CAPACITY_BPD` | 609 | 88% |
+| `LIQ_THROUGHPUT_BPD` | 0 | 0% |
+| `NUM_STORAGE_TANKS` | 0 | 0% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
-
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [petroleum-terminals](../petroleum-terminals/AGENTS.md), [pipelines](../pipelines/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

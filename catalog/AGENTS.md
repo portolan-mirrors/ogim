@@ -84,6 +84,52 @@ Without `SET geometry_always_xy = true`, DuckDB 2.0 refuses `ST_Length_Spheroid`
 set to false, reads the coordinates as latitude first and returns wrong lengths). `ST_Length`
 returns degrees. Two sources can draw the same pipe, so a total can count one pipe twice.
 
+## Records in a bounding box
+
+Every GeoParquet has a `bbox` struct column. Filter on it and DuckDB reads only the row groups
+that overlap (rows are in Hilbert order). Swap in any collection id:
+
+<!-- query: no-rows -->
+```sql
+SELECT OGIM_ID, COUNTRY, OGIM_STATUS
+FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet')
+WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
+  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
+LIMIT 10;
+```
+
+## Joining records to their sources
+
+`SRC_REF_ID` names a record's source(s) in the [data-catalog](data-catalog/AGENTS.md)
+collection, comma-separated (with or without a space) when attributes came from several
+sources. It is text in most layers and an integer in flaring-detections and ml-well-pads; the
+cast below handles both. Records per source in one layer:
+
+```sql
+WITH r AS (
+  SELECT OGIM_ID,
+         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
+  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet')
+)
+SELECT c.SRC_ID, c.SRC_NAME, c.SRC_YEAR, count(DISTINCT r.OGIM_ID) AS records
+FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c
+  ON c.SRC_ID = r.id
+GROUP BY ALL
+ORDER BY records DESC;
+```
+
+## Data quality scores
+
+Most facility layers carry `ATTRIBUTE_SCORE`, `DATA_SOURCE_SCORE`, `UPDATE_FREQUENCY_SCORE` and
+`AGGREGATE_QUALITY_SCORE`. They are new in v3, and EDF has not published their definitions (the
+v3 article is in review). The 2023 article's section 2.3 describes the v2 scheme: a source
+reliability score and an update frequency score from 1 to 5, an attribute richness score, and
+a normalized aggregate. In v3.1 the aggregate equals the mean of `ATTRIBUTE_SCORE / 6`,
+`(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4` in every layer that has it.
+<!-- claim-check: SELECT OGIM_ID FROM read_parquet(['https://data.source.coop/portolan-mirrors/ogim/wells/wells.parquet', 'https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet', 'https://data.source.coop/portolan-mirrors/ogim/tank-batteries/tank-batteries.parquet', 'https://data.source.coop/portolan-mirrors/ogim/injection-disposal/injection-disposal.parquet', 'https://data.source.coop/portolan-mirrors/ogim/equipment-components/equipment-components.parquet', 'https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet', 'https://data.source.coop/portolan-mirrors/ogim/compressor-stations/compressor-stations.parquet', 'https://data.source.coop/portolan-mirrors/ogim/gathering-processing/gathering-processing.parquet', 'https://data.source.coop/portolan-mirrors/ogim/stations-other/stations-other.parquet', 'https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet', 'https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet', 'https://data.source.coop/portolan-mirrors/ogim/refineries/refineries.parquet'], union_by_name = true) WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
+Treat the scores as EDF's ranking of its sources, not
+as a measured accuracy.
+
 ## Reading the files
 
 - Coordinates are OGC:CRS84: longitude, latitude, degrees, as in EDF's GeoPackage (EPSG:4326).
@@ -91,9 +137,6 @@ returns degrees. Two sources can draw the same pipe, so a total can count one pi
   attributes, -999 to numerical attributes, and a generic date of “1900-01-01” to date/datetime
   attributes". Filter them before any aggregate.
 - Dates are text, `YYYY-MM-DD`. A source that gives only a year becomes `YYYY-01-01`.
-- `SRC_REF_ID` names a record's source(s) in the data-catalog collection, comma-separated when
-  attributes came from several sources. The [data-catalog guide](data-catalog/AGENTS.md) has the
-  join.
 - `SRC_DATE` is the publication date of the record's source, not when the asset was built or
   last checked. The Zenodo record: "Some records may contain out-of-date information, for
   example, if a facility's status has changed since we last visited a data source."
@@ -107,8 +150,8 @@ CC BY 4.0. Credit EDF and MethaneSAT and cite the articles in the root
 
 ## Structure
 
-Nineteen collections under the root, each with its `collection.json`, `README.md` and this kind
-of guide; the eighteen map collections add styles in `styles/` and a thumbnail. Assets resolve
+Every collection sits directly under the root, with its `collection.json`, `README.md` and
+this kind of guide; the map collections add styles in `styles/` and a thumbnail. Assets resolve
 relative to the object that lists them; the root and each collection carry an absolute `self`
 link. When a sync replaces a data file with one from a newer OGIM version, the previous file stays
 at `<collection>/versions/<sync time>/` and appears as an asset with the role `archive`.

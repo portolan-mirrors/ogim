@@ -1,63 +1,58 @@
 # Agent guide: OGIM: oil and natural gas pipelines
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet` (1,858,109 rows, `table:row_count`). Geometry: MultiLineString, MultiLineString Z in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet`. MultiLineString, MultiLineString Z in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common commodities (`COMMODITY`): NATURAL GAS, GATHERING (334,568); NATURAL GAS (246,353); OIL-WELL EFFLUENT (76,748); NATURAL GAS, TRANSMISSION (57,038); OIL WELL EFFLUENT (46,694); CRUDE OIL, GATHERING (40,900).
+- Most common facility types (`FAC_TYPE`): NATURAL GAS DISTRIBUTION (769,919); GAS GATHERING (350,732); FLOWLINE (92,462); OIL GATHERING PIPELINE (71,405); GAS TRANSMISSION (58,421); CRUDE OIL GATHERING (42,962).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (1,315,851); ABANDONED (305,303); INACTIVE (64,427); PERMITTING (2,213); OTHER (1,785); UNDER CONSTRUCTION (388).
+- Most common operators (`OPERATOR`, as the sources spell them): ATCO (222,650); APEX UTILITIES INC. (219,520); CANADIAN NATURAL RESOURCES LIMITED (77,261); ENERGY TRANSFER COMPANY (53,209); PAN AMERICAN ENERGY SL (41,898); YPF S.A. (34,957).
+- Most common pipe materials (`PIPE_MATERIAL`): POLYETHYLENE (563,291); STEEL (345,528); API 5L GR B (32,811); FIBREGLASS (13,029); COMPOSITE (12,220); CARBON STEEL (12,023).
+- Most common states or provinces (`STATE_PROV`): ALBERTA (1,092,286); TEXAS (490,458); SASKATCHEWAN (96,736); BRITISH COLUMBIA (5,935); OKLAHOMA (3,298); LOUISIANA (2,746).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`PIPE_LENGTH_KM` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE PIPE_LENGTH_KM > 0) AS with_value,
+       round(sum(PIPE_LENGTH_KM) FILTER (WHERE PIPE_LENGTH_KM > 0)) AS total_km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_km DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 1,713,820 | 92% |
+| `FAC_NAME` | 661,566 | 36% |
+| `FAC_ID` | 954,157 | 51% |
+| `FAC_TYPE` | 1,493,385 | 80% |
+| `FAC_STATUS` | 1,689,967 | 91% |
+| `OGIM_STATUS` | 1,689,967 | 91% |
+| `OPERATOR` | 1,835,009 | 99% |
+| `INSTALL_DATE` | 296,796 | 16% |
+| `COMMODITY` | 954,084 | 51% |
+| `LIQ_CAPACITY_BPD` | 81 | <1% |
+| `LIQ_THROUGHPUT_BPD` | 81 | <1% |
+| `GAS_CAPACITY_MMCFD` | 31 | <1% |
+| `GAS_THROUGHPUT_MMCFD` | 0 | 0% |
+| `PIPE_DIAMETER_MM` | 933,190 | 50% |
+| `PIPE_LENGTH_KM` | 1,858,109 | 100% |
+| `PIPE_MATERIAL` | 1,027,178 | 55% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
+## Traps
 
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
 - Lengths: the v2.7 README says `PIPE_LENGTH_KM` "is calculated for each feature in GIS by the OGIM authors, even if the original data source reports a length". To measure a clipped piece yourself, use `ST_Length_Spheroid` after `SET geometry_always_xy = true` (DuckDB 2.0 refuses the call without that setting, and assumes latitude first if it is false).
 - `PIPE_DIAMETER_MM` is -999 (missing) for about half the segments in v3.1; any statistic on diameter covers only the segments that have one. <!-- claim-check: /* pinned: zenodo.24505991 */ SELECT 1 FROM (SELECT count(*) FILTER (WHERE PIPE_DIAMETER_MM = -999) AS m, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet')) WHERE m < 0.4 * n OR m > 0.6 * n -->
 - Segments are as the sources drew them: one pipeline can be many rows, and two sources can draw the same pipe.
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/pipelines/pipelines.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
 
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [compressor-stations](../compressor-stations/AGENTS.md), [stations-other](../stations-other/AGENTS.md), [petroleum-terminals](../petroleum-terminals/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

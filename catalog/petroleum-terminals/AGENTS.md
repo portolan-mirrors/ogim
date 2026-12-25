@@ -1,60 +1,49 @@
 # Agent guide: OGIM: petroleum terminals
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet` (3,661 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common commodities (`COMMODITY`): REFINED (763); REFINED, CHEMICALS (388); CRUDE (189); CRUDE OIL (172); REFINED, BIOFUEL (148); ASPHALT (141).
+- Most common facility types (`FAC_TYPE`): BULK TERMINAL (866); MARINE TERMINAL (566); TANK FARM/OIL LOADING AND UNLOADING TERMINAL (353); TANK FARM (200); REFINERY TERMINAL (146); AIRPORT TERMINAL (122).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (2,851); INACTIVE (212); ABANDONED (53); OTHER (27); PERMITTING (4).
+- Most common operators (`OPERATOR`, as the sources spell them): CENOVUS ENERGY INC. (67); GIBSON ENERGY INC. (63); PLAINS MIDSTREAM CANADA ULC (57); SECURE ENERGY SERVICES INC. (53); PEMBINA PIPELINE CORPORATION (49); INTER PIPELINE LTD. (45).
+- Most common states or provinces (`STATE_PROV`): ALBERTA (667); TEXAS (264); CALIFORNIA (137); LOUISIANA (116); NEW YORK (90); ILLINOIS (88).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`LIQ_CAPACITY_BPD` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE LIQ_CAPACITY_BPD > 0) AS with_value,
+       round(sum(LIQ_CAPACITY_BPD) FILTER (WHERE LIQ_CAPACITY_BPD > 0)) AS total_liq_capacity_bpd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_liq_capacity_bpd DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 3,520 | 96% |
+| `FAC_NAME` | 3,284 | 90% |
+| `FAC_ID` | 3,146 | 86% |
+| `FAC_TYPE` | 3,135 | 86% |
+| `FAC_STATUS` | 3,147 | 86% |
+| `OGIM_STATUS` | 3,147 | 86% |
+| `OPERATOR` | 1,226 | 33% |
+| `INSTALL_DATE` | 437 | 12% |
+| `COMMODITY` | 2,450 | 67% |
+| `LIQ_CAPACITY_BPD` | 2,173 | 59% |
+| `LIQ_THROUGHPUT_BPD` | 0 | 0% |
+| `GAS_CAPACITY_MMCFD` | 82 | 2% |
+| `GAS_THROUGHPUT_MMCFD` | 3 | <1% |
+| `NUM_STORAGE_TANKS` | 102 | 3% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/petroleum-terminals/petroleum-terminals.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
-
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [refineries](../refineries/AGENTS.md), [pipelines](../pipelines/AGENTS.md), [lng-facilities](../lng-facilities/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

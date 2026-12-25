@@ -1,60 +1,42 @@
 # Agent guide: OGIM: LNG facilities
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet` (547 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common facility types (`FAC_TYPE`): IMPORT (309); EXPORT (238).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (380); UNDER CONSTRUCTION (112); INACTIVE (31); ABANDONED (24).
+- Most common operators (`OPERATOR`, as the sources spell them): SONATRACH [100.00%] (21); VENTURE GLOBAL CALCASIEU PASS [100.00%] (18); SOUTHERN LNG COMPANY LLC [100.00%] (11); NEW FORTRESS ENERGY [100.00%] (9); GOVERNMENT OF INDONESIA [100.00%] (8); CORPUS CHRISTI LIQUEFACTION STAGE III, LLC [100.00%] (7).
+- Most common states or provinces (`STATE_PROV`): LOUISIANA (32); TEXAS (24); AL KHAWR (20); JIANGSU (15); WESTERN AUSTRALIA (15); GUANGDONG (14).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`GAS_CAPACITY_MMCFD` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE GAS_CAPACITY_MMCFD > 0) AS with_value,
+       round(sum(GAS_CAPACITY_MMCFD) FILTER (WHERE GAS_CAPACITY_MMCFD > 0)) AS total_gas_capacity_mmcfd
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_gas_capacity_mmcfd DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 512 | 94% |
+| `INSTALL_DATE` | 492 | 90% |
+| `COMMODITY` | 0 | 0% |
+| `LIQ_CAPACITY_BPD` | 0 | 0% |
+| `LIQ_THROUGHPUT_BPD` | 0 | 0% |
+| `GAS_CAPACITY_MMCFD` | 542 | >99% |
+| `GAS_THROUGHPUT_MMCFD` | 0 | 0% |
+| `NUM_STORAGE_TANKS` | 0 | 0% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/lng-facilities/lng-facilities.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
-
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [petroleum-terminals](../petroleum-terminals/AGENTS.md), [pipelines](../pipelines/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

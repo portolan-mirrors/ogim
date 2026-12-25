@@ -49,22 +49,10 @@ The data browser draws a legend only for polygon layers; the point and line styl
 
 ## Schema
 
+Shared with the other layers, described in the root README's [core columns](../README.md#core-columns): `OGIM_ID`, `CATEGORY`, `REGION`, `COUNTRY`, `STATE_PROV`, `SRC_REF_ID`, `SRC_DATE`, `ON_OFFSHORE`, `FAC_NAME`, `FAC_ID`, `FAC_TYPE`, `FAC_STATUS`, `OGIM_STATUS`, `OPERATOR`, `LATITUDE`, `LONGITUDE`. This layer's own columns:
+
 | Column | Type | Description |
 |---|---|---|
-| `OGIM_ID` | int64 | README: "Unique identifier for each record in the geopackage. Values do not repeat across infrastructure categories." EDF does not say whether an id is kept from one OGIM version to the next. |
-| `CATEGORY` | string | README: "Category of O&G infrastructure to which the record belongs." One value per collection. |
-| `REGION` | string | README: "World region in which the record lies. When possible, region aligns with the IEA's Energy Region classifications." |
-| `COUNTRY` | string | README: "Country in which the record resides. Where possible, country name matches the UN Member State list." Lines and polygons in two or more countries list them comma-separated, in alphabetical order (README). |
-| `STATE_PROV` | string | README: "State or province in which the record resides." Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `SRC_REF_ID` | int64 | README: "ID number(s) linking the record to its corresponding source in the “Data_Catalog” table." An integer in this layer: one source per record; join it to `SRC_ID` in the data-catalog collection. |
-| `SRC_DATE` | string | README: "Publication date of the record's original data source". When attributes came from two or more sources, "the most recent source date is listed". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: "a generic date of “1900-01-01” to date/datetime attributes"); an incomplete source date is filled with 01 (README: "if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”"). |
-| `ON_OFFSHORE` | string | README: "Indicates whether the record lies onshore, offshore, or both." `ONSHORE`, `OFFSHORE` or `ONSHORE, OFFSHORE` (lines and polygons only). |
-| `FAC_NAME` | string | README: "Name of the infrastructure asset." Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `FAC_ID` | string | README: "Unique ID used by the original source agency to identify the infrastructure asset." Not unique in OGIM. Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `FAC_TYPE` | string | README: "Detailed information on type of facility." Free text. Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `FAC_STATUS` | string | README: "Operational status of the infrastructure asset, according to the original source." The README: "FAC_STATUS of “N/A” cannot be assumed to mean active or inactive." |
-| `OGIM_STATUS` | string | README: "Standardized version of FAC_STATUS, created by the OGIM authors to “bin” statuses reported by the original source into categories." Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
-| `OPERATOR` | string | README: "Name of the asset's operator, according to the orginal [sic] source at time of publication." Not standardized: "No modifications have been made to standardize operator names or associate subsidiaries with parent companies." Missing values are "N/A" (README: "assigning “N/A” to string attributes"). |
 | `MMCF_2012` | float64 | Estimated gas flared at this location in 2012, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
 | `MMCF_2013` | float64 | Estimated gas flared at this location in 2013, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
 | `MMCF_2014` | float64 | Estimated gas flared at this location in 2014, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
@@ -79,8 +67,6 @@ The data browser draws a legend only for polygon layers; the point and line styl
 | `MMCF_2023` | float64 | Estimated gas flared at this location in 2023, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
 | `MMCF_2024` | float64 | Estimated gas flared at this location in 2024, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
 | `MMCF_2025` | float64 | Estimated gas flared at this location in 2025, million cubic feet (MMcf), from VIIRS detections (Data_Catalog source 301: "global gas flaring data derived from VIIRS satellite observations (Earth Observation Group, Colorado School of Mines) for the years 2012 to 2025"). Added in OGIM v3; 0 where nothing was detected that year. |
-| `LATITUDE` | float64 | README: "Latitude of Point features in decimal degrees." Copied as published; the collection README gives how far it sits from the geometry. |
-| `LONGITUDE` | float64 | README: "Longitude of Point features in decimal degrees." Copied as published; the collection README gives how far it sits from the geometry. |
 | `geometry` | binary | The Point geometry, WKB, in OGC:CRS84 (longitude, latitude: the GeoPackage's EPSG:4326 in the order it stores), unchanged. |
 | `bbox` | struct | Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), for fast spatial filters. |
 

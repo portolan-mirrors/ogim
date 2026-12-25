@@ -358,7 +358,8 @@ def data_period(r: dict, up: dict) -> tuple[str, str]:
     range of SRC_DATE (when the sources were published), else the version's
     publication date."""
     years = sorted(int(c[5:]) for c, _t in r["columns"] if re.fullmatch(r"MMCF_\d{4}", c))
-    years = years or sorted(int(y) for y, _n in r["distributions"].get("PROD_YEAR", []))
+    years = years or sorted(int(y) for y, _n in r["distributions"].get("PROD_YEAR", [])
+                            if isinstance(y, (int, float)) and y > 0)  # not -999 or null
     if years:
         return f"{years[0]}-01-01T00:00:00Z", f"{years[-1]}-12-31T23:59:59Z"
     d0, d1 = (r["src_date"] or [None, None])[:2]
@@ -534,11 +535,22 @@ def styles_section(coll: dict) -> str:
             "styles are described here.\n")
 
 
-def columns_table(coll: dict) -> str:
+def columns_table(coll: dict, core: list[str] | None = None) -> str:
+    """The schema table. With `core`, the shared columns are named in one
+    line that links to the root README's description of them, and only this
+    layer's own columns get a row."""
+    core = core or []
+    shared = [c["name"] for c in coll["table:columns"] if c["name"] in core]
     rows = ["| Column | Type | Description |", "|---|---|---|"]
     for c in coll["table:columns"]:
-        rows.append(f"| `{c['name']}` | {c['type']} | {c['description']} |")
-    return "\n".join(rows)
+        if c["name"] not in core:
+            rows.append(f"| `{c['name']}` | {c['type']} | {c['description']} |")
+    head = ""
+    if shared:
+        head = ("Shared with the other layers, described in the root README's "
+                "[core columns](../README.md#core-columns): "
+                + ", ".join(f"`{c}`" for c in shared) + ". This layer's own columns:\n\n")
+    return head + "\n".join(rows)
 
 
 def coverage(cid: str, r: dict) -> str:
@@ -621,7 +633,7 @@ DuckDB, straight from the bucket. More recipes, and the quirks a query will hit,
 {chr(10) + styles if styles else ''}
 ## Schema
 
-{columns_table(coll)}
+{columns_table(coll, core_columns(rep) if spec is not None else None)}
 
 ## Provenance
 
@@ -637,14 +649,85 @@ SCORE_COLUMNS = ("ATTRIBUTE_SCORE", "DATA_SOURCE_SCORE", "UPDATE_FREQUENCY_SCORE
                  "AGGREGATE_QUALITY_SCORE")
 
 
-def agents_md(cid: str, spec: dict | None, coll: dict, rep: dict, up: dict) -> str:
-    r = rep["collections"][cid]
-    data = f"{PUBLIC}/{cid}/{cid}.parquet"
-    cat = f"{PUBLIC}/{ogim.CATALOG_ID}/{ogim.CATALOG_ID}.parquet"
+def core_columns(rep: dict) -> list[str]:
+    """Attribute columns most map layers share (11 or more of the 18), in
+    the order of the wells layer; the root README describes them once."""
+    maps = [v for c, v in rep["collections"].items() if c != ogim.CATALOG_ID]
+    n = {}
+    for v in maps:
+        for c, _t in v["columns"]:
+            n[c] = n.get(c, 0) + 1
+    order = [c for v in maps for c, _t in v["columns"]]
+    return [c for c in dict.fromkeys(order) if n[c] >= 11 and c not in ("geometry", "bbox")]
+
+
+def fill_table(cid: str, r: dict, core: list[str]) -> str:
+    """How often each column holds a real value, for the columns where it
+    matters: everything not in the core set, plus the core columns that are
+    often missing."""
+    filled, n = r.get("filled") or {}, r["rows"]
+    rows = []
+    for c, _t in r["columns"]:
+        if c not in filled or c in ("OGIM_ID", "CATEGORY", "REGION", "COUNTRY") or c in SCORE_COLUMNS:
+            continue
+        k = filled[c]
+        if c in core and k == n:
+            continue
+        share = 100 * k / n
+        pct = ">99%" if 99 < share < 100 else ("<1%" if 0 < share < 1 else f"{share:.0f}%")
+        rows.append(f"| `{c}` | {k:,} | {pct} |")
+    if not rows:
+        return ""
+    return ("Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at "
+            "build time. Columns not listed are filled in every row.\n\n"
+            "| Column | Rows with a value | Share |\n|---|---|---|\n" + "\n".join(rows) + "\n")
+
+
+def own_recipe(cid: str, r: dict, data: str) -> str:
     names = {c for c, _t in r["columns"]}
-    notes = [n.replace("{url}", data) for n in ogim.AGENT_NOTES.get(cid, [])]
-    if spec is None:
-        recipes = f"""Which sources feed the wells layer, with their update frequency:
+    m = ogim.MEASURE.get(cid)
+    if m:
+        unit = {"PIPE_LENGTH_KM": "km", "AREA_KM2": "km2"}.get(m, "")
+        total = f"total_{unit}" if unit else f"total_{m.lower()}"
+        return f"""`{m}` by country, counting only rows that have a value (-999 is missing):
+
+```sql
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE {m} > 0) AS with_value,
+       round(sum({m}) FILTER (WHERE {m} > 0)) AS {total}
+FROM read_parquet('{data}')
+GROUP BY COUNTRY
+ORDER BY {total} DESC NULLS LAST
+LIMIT 10;
+```
+"""
+    if cid == "wells":
+        return f"""Wells spudded per year in Alberta, skipping the missing date:
+
+```sql
+SELECT substr(SPUD_DATE, 1, 4) AS spud_year, count(*) AS wells
+FROM read_parquet('{data}')
+WHERE STATE_PROV = 'ALBERTA' AND SPUD_DATE > '1900-01-01'
+GROUP BY spud_year
+ORDER BY spud_year DESC
+LIMIT 10;
+```
+"""
+    if cid == "ml-well-pads":
+        return f"""Pad area on the ellipsoid, by country and score class:
+
+```sql
+INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
+SELECT COUNTRY, BBOX_SCORE_GOOGLE >= 0.9 AS high_score, count(*) AS pads,
+       round(median(ST_Area_Spheroid(geometry))) AS median_m2
+FROM read_parquet('{data}')
+GROUP BY ALL
+ORDER BY COUNTRY, high_score;
+```
+"""
+    if cid == ogim.CATALOG_ID:
+        return f"""Which sources feed the wells layer, with their update frequency:
 
 ```sql
 SELECT SRC_ID, SRC_NAME, SRC_TYPE, UPDATE_FREQ, SRC_YEAR, SRC_URL
@@ -652,112 +735,73 @@ FROM read_parquet('{data}')
 WHERE HAS_WELLS = 1
 ORDER BY SRC_ID;
 ```
-
-Records per source in another collection (here the refineries), splitting the comma-separated
-`SRC_REF_ID`:
-
-```sql
-WITH ids AS (
-  SELECT TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('{PUBLIC}/refineries/refineries.parquet')
-)
-SELECT ids.id, c.SRC_NAME, count(*) AS records
-FROM ids LEFT JOIN read_parquet('{data}') c ON c.SRC_ID = ids.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-<!-- claim-check: SELECT SRC_ID FROM read_parquet('{data}') GROUP BY 1 HAVING count(*) > 1 -->
 """
-        geometry = "This table has no geometry: plain Parquet, one row per source."
-    else:
-        recipes = f"""Records by country:
+    group = "FAC_TYPE, OGIM_STATUS" if {"FAC_TYPE", "OGIM_STATUS"} <= names else "COUNTRY"
+    return f"""Records by facility type and status, as the sources describe them:
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT {group}, count(*) AS records
 FROM read_parquet('{data}')
-GROUP BY COUNTRY
+GROUP BY ALL
 ORDER BY records DESC
-LIMIT 10;
+LIMIT 15;
 ```
-
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
-
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY{', OGIM_STATUS' if 'OGIM_STATUS' in names else ''}
-FROM read_parquet('{data}')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
-
-Records with their sources' names (`SRC_REF_ID` can list several ids):
-
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('{data}')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('{cat}') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('{data}') GROUP BY 1 HAVING count(*) > 1 -->
 """
-        geometry = (f"Geometry: {', '.join(r['geometry_types'])} in OGC:CRS84 (longitude, "
-                    "latitude, degrees). Filter on the `bbox` struct column before any geometry "
-                    "function. For lengths and areas in metres, load spatial and run "
-                    "`SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or "
-                    "`ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates "
-                    "return degrees.")
-    if set(SCORE_COLUMNS) <= names:
-        notes.append(
-            "Quality scores are new in v3 and EDF has not defined them yet. In this release "
-            "`AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, "
-            "`(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal "
-            "weight on attribute richness, source reliability and update frequency, as the 2023 "
-            "article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM "
-            f"read_parquet('{data}') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + "
-            "(DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 "
-            "LIMIT 1 -->")
-    common = [
-        "Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in "
-        "dates (EDF's v2.7 README). Filter them before any count, sum or average: "
-        "`WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.",
-        "Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.",
-    ] if spec is not None else []
-    if "SRC_REF_ID" in names and spec is not None:
-        common.append("`SRC_REF_ID` is text with comma-separated ids where several sources "
-                      "fed a record; split it before joining (recipe above)."
-                      if dict(r["columns"]).get("SRC_REF_ID") == "VARCHAR" else
-                      "`SRC_REF_ID` is an integer here; join it to `SRC_ID` in data-catalog.")
-    traps = "\n".join(f"- {n}" for n in common + notes)
-    return f"""# Agent guide: {coll['title']}
 
-Data: `{data}` ({r['rows']:,} rows, `table:row_count`). {geometry}
 
-Built from OGIM {version_label(up)} ([Zenodo record {up['record_id']}]({record_url(up)})).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+TOP_LABELS = {"FAC_TYPE": "facility types (`FAC_TYPE`)", "OGIM_STATUS": "statuses (`OGIM_STATUS`)",
+              "COMMODITY": "commodities (`COMMODITY`)", "STATE_PROV": "states or provinces "
+              "(`STATE_PROV`)", "OPERATOR": "operators (`OPERATOR`, as the sources spell them)",
+              "DRILL_TYPE": "drilling directions (`DRILL_TYPE`)",
+              "RESERVOIR_TYPE": "reservoir types (`RESERVOIR_TYPE`)",
+              "PIPE_MATERIAL": "pipe materials (`PIPE_MATERIAL`)"}
 
-## Recipes
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+def holds(r: dict) -> str:
+    """The most common real values of the descriptive columns, measured at
+    build time: what a reader filters on first."""
+    lines = []
+    for c, vals in (r.get("top_values") or {}).items():
+        if not vals:
+            continue
+        lines.append(f"- Most common {TOP_LABELS[c]}: "
+                     + "; ".join(f"{v} ({n:,})" for v, n in vals) + ".")
+    return "\n".join(lines)
 
-{recipes}
-## Traps that give silently wrong answers
 
-{traps}
-
-## Licence
-
-CC BY 4.0: credit "{ogim.ATTRIBUTION}" and cite the article in the root README.
-"""
+def agents_md(cid: str, spec: dict | None, coll: dict, rep: dict, up: dict) -> str:
+    r = rep["collections"][cid]
+    data = f"{PUBLIC}/{cid}/{cid}.parquet"
+    core = core_columns(rep)
+    notes = [n.replace("{url}", data) for n in ogim.AGENT_NOTES.get(cid, [])]
+    if spec is not None and dict(r["columns"]).get("SRC_REF_ID") != "VARCHAR":
+        notes.append("`SRC_REF_ID` is an integer here (one source per record): join it to "
+                     "`SRC_ID` without splitting.")
+    if spec is None:
+        what = ("Plain Parquet, one row per source; `SRC_ID` is the key the other collections' "
+                "`SRC_REF_ID` points to (the build checks that it is unique).")
+    else:
+        what = (f"{', '.join(r['geometry_types'])} in OGC:CRS84. `OGIM_ID` is the key (the "
+                "build checks that it is unique).")
+    related = ", ".join(f"[{c}](../{c}/AGENTS.md)" for c in ogim.RELATED.get(cid, []))
+    related_line = (f"Related: {related}. They share no key with this one; match by location, "
+                    "`COUNTRY` or source." if related else "")
+    traps = "\n".join(f"- {n}" for n in notes)
+    fills = fill_table(cid, r, core) if spec is not None else ""
+    parts = [f"# Agent guide: {coll['title']}", "",
+             f"Data: `{data}`. {what} The [catalog guide](../AGENTS.md) has the shared recipes "
+             "and the missing-value codes.", ""]
+    held = holds(r)
+    if held:
+        parts += ["## What the layer holds", "", held, ""]
+    parts += ["## Recipe", "", own_recipe(cid, r, data)]
+    if fills:
+        parts += ["## What is filled in", "", fills]
+    if traps:
+        parts += ["## Traps", "", traps, ""]
+    if related_line:
+        parts += [related_line, ""]
+    return "\n".join(parts)
 
 
 def root(colls: list[dict], rep: dict, up: dict) -> None:
@@ -808,6 +852,10 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
         rows.append(f"| [{name[0].upper() + name[1:]}]({link}) | `{r['layer']}` | "
                     f"{c['table:row_count']:,} | {dates} | "
                     f"[README]({c['id']}/README.md) · [agent guide]({c['id']}/AGENTS.md) |")
+    maps = {c: v for c, v in rep["collections"].items() if c != ogim.CATALOG_ID}
+    core_rows = "\n".join(
+        f"| `{c}` | {sum(1 for v in maps.values() if c in dict(v['columns']))} of {len(maps)} | "
+        f"{ogim.COLUMNS[c]} |" for c in core_columns(rep))
     pipes = rep["collections"]["pipelines"]["length_km"]
     comp = rep["collections"]["compressor-stations"]
     comp_countries = ", ".join(f"`{c}`" for c, _n in comp["top_countries"])
@@ -853,6 +901,15 @@ build time).
 - **Undocumented v3 columns.** {ver} adds data quality scores, production volumes, yearly flaring
   volumes and the well-pad detection columns. EDF has not published a schema for them (the v3
   article is in review); the column descriptions say what is known and what is not.
+
+## Core columns
+
+Most layers share these columns (each collection's README lists the ones it has, then its own).
+The descriptions quote EDF's v2.7 README unless they say otherwise.
+
+| Column | In layers | Description |
+|---|---|---|
+{core_rows}
 
 ## The source
 

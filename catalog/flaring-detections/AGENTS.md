@@ -1,61 +1,58 @@
 # Agent guide: OGIM: natural gas flaring detections (VIIRS)
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet` (27,364 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common facility types (`FAC_TYPE`): OIL (18,934); GAS (5,793); LNG (146).
+- Most common operators (`OPERATOR`, as the sources spell them): PetroChina (1,158); CONOCOPHILLIPS (819); EOG (639); DEVON (622); CHORD ENERGY (548); EXXON (519).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`MMCF_2025` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE MMCF_2025 > 0) AS with_value,
+       round(sum(MMCF_2025) FILTER (WHERE MMCF_2025 > 0)) AS total_mmcf_2025
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_mmcf_2025 DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 0 | 0% |
+| `FAC_NAME` | 24,726 | 90% |
+| `FAC_TYPE` | 24,873 | 91% |
+| `FAC_STATUS` | 0 | 0% |
+| `OGIM_STATUS` | 0 | 0% |
+| `OPERATOR` | 24,873 | 91% |
+| `MMCF_2012` | 27,364 | 100% |
+| `MMCF_2013` | 27,364 | 100% |
+| `MMCF_2014` | 27,364 | 100% |
+| `MMCF_2015` | 27,364 | 100% |
+| `MMCF_2016` | 27,364 | 100% |
+| `MMCF_2017` | 27,364 | 100% |
+| `MMCF_2018` | 27,364 | 100% |
+| `MMCF_2019` | 27,364 | 100% |
+| `MMCF_2020` | 27,364 | 100% |
+| `MMCF_2021` | 27,364 | 100% |
+| `MMCF_2022` | 27,364 | 100% |
+| `MMCF_2023` | 27,364 | 100% |
+| `MMCF_2024` | 27,364 | 100% |
+| `MMCF_2025` | 27,364 | 100% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
+## Traps
 
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is an integer here; join it to `SRC_ID` in data-catalog.
 - One column per year, `MMCF_2012` to `MMCF_2025`: estimated gas flared in million cubic feet. A 0 means no flaring was detected at that site that year. Sum a year's column; never add the years' columns of one site to get a rate.
 - `OGIM_STATUS` is `N/A` in every row: a detection says flaring happened, not what state the facility is in. <!-- claim-check: SELECT OGIM_STATUS FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/flaring-detections/flaring-detections.parquet') WHERE OGIM_STATUS <> 'N/A' LIMIT 1 -->
+- `SRC_REF_ID` is an integer here (one source per record): join it to `SRC_ID` without splitting.
 
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [fields](../fields/AGENTS.md), [basins](../basins/AGENTS.md), [gathering-processing](../gathering-processing/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

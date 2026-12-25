@@ -1,60 +1,41 @@
 # Agent guide: OGIM: offshore platforms
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet` (3,903 rows, `table:row_count`). Geometry: Point in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet`. Point in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common commodities (`COMMODITY`): OIL, GAS (431); OIL, GAS, CONDENSATE (265); GAS (178); GAS, CONDENSATE (100); OIL (73); CONDENSATE (3).
+- Most common facility types (`FAC_TYPE`): FIXED LEG PLATFORM (1,079); WELLHEAD PLATFORM (758); CAISSON (280); CENTRAL PROCESSING FACILITY (215); PRODUCTION PLATFORM (178); OFFSHORE PLATFORMS (150).
+- Most common statuses (`OGIM_STATUS`): OPERATIONAL (1,312); INACTIVE (524); PERMITTING (43); ABANDONED (14); UNDER CONSTRUCTION (1).
+- Most common operators (`OPERATOR`, as the sources spell them): ARRAY PETROLEUM, LLC (160); ARENA OFFSHORE, LP (125); ENI (119); APACHE CORPORATION (118); W & T OFFSHORE, INC. (114); MPN (108).
+- Most common states or provinces (`STATE_PROV`): GULF OF MEXICO (1,419); DELTA (21); EDO (11); BAYELSA (9); RIVERS (3); BAKI (2).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+Records by facility type and status, as the sources describe them:
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT FAC_TYPE, OGIM_STATUS, count(*) AS records
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet')
-GROUP BY COUNTRY
-ORDER BY records DESC
-LIMIT 10;
-```
-
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
-
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY, OGIM_STATUS
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
-
-Records with their sources' names (`SRC_REF_ID` can list several ids):
-
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
 GROUP BY ALL
-ORDER BY records DESC;
+ORDER BY records DESC
+LIMIT 15;
 ```
 
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet') GROUP BY 1 HAVING count(*) > 1 -->
+## What is filled in
 
-## Traps that give silently wrong answers
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-- Quality scores are new in v3 and EDF has not defined them yet. In this release `AGGREGATE_QUALITY_SCORE` equals the mean of `ATTRIBUTE_SCORE / 6`, `(DATA_SOURCE_SCORE - 1) / 4` and `(UPDATE_FREQUENCY_SCORE - 1) / 4`: an equal weight on attribute richness, source reliability and update frequency, as the 2023 article's section 2.3 describes for v2. <!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/offshore-platforms/offshore-platforms.parquet') WHERE abs(AGGREGATE_QUALITY_SCORE - (ATTRIBUTE_SCORE / 6 + (DATA_SOURCE_SCORE - 1) / 4 + (UPDATE_FREQUENCY_SCORE - 1) / 4) / 3) > 1e-6 LIMIT 1 -->
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 1,467 | 38% |
+| `FAC_NAME` | 3,274 | 84% |
+| `FAC_ID` | 1,631 | 42% |
+| `FAC_TYPE` | 3,480 | 89% |
+| `FAC_STATUS` | 1,894 | 49% |
+| `OGIM_STATUS` | 1,894 | 49% |
+| `OPERATOR` | 2,227 | 57% |
+| `INSTALL_DATE` | 1,669 | 43% |
+| `COMMODITY` | 1,050 | 27% |
 
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [fields](../fields/AGENTS.md), [license-blocks](../license-blocks/AGENTS.md), [pipelines](../pipelines/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

@@ -83,6 +83,20 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AREA_KM2": 709,
+    "CATEGORY": 709,
+    "COUNTRY": 709,
+    "NAME": 709,
+    "OGIM_ID": 709,
+    "ON_OFFSHORE": 709,
+    "OPERATOR": 0,
+    "REGION": 690,
+    "RESERVOIR_TYPE": 0,
+    "SRC_DATE": 709,
+    "SRC_REF_ID": 709,
+    "STATE_PROV": 27
+   },
    "geometry_types": [
     "MultiPolygon"
    ],
@@ -318,7 +332,37 @@
      "IRELAND, UNITED KINGDOM",
      7
     ]
-   ]
+   ],
+   "top_values": {
+    "OPERATOR": [],
+    "RESERVOIR_TYPE": [],
+    "STATE_PROV": [
+     [
+      "ALBERTA, SASKATCHEWAN",
+      2
+     ],
+     [
+      "COAHUILA, NUEVO LE\u00d3N, TAMAULIPAS, TEXAS",
+      2
+     ],
+     [
+      "COLORADO, NEW MEXICO",
+      2
+     ],
+     [
+      "ALBERTA",
+      1
+     ],
+     [
+      "ALBERTA, BRITISH COLUMBIA",
+      1
+     ],
+     [
+      "ALBERTA, BRITISH COLUMBIA, SASKATCHEWAN",
+      1
+     ]
+    ]
+   }
   },
   "compressor-stations": {
    "bbox": [
@@ -625,6 +669,37 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 12156,
+    "ATTRIBUTE_SCORE": 12156,
+    "CATEGORY": 12156,
+    "COMMODITY": 344,
+    "COUNTRY": 12156,
+    "DATA_SOURCE_SCORE": 12156,
+    "FAC_ID": 11752,
+    "FAC_NAME": 11757,
+    "FAC_STATUS": 9303,
+    "FAC_TYPE": 12022,
+    "GAS_CAPACITY_MMCFD": 465,
+    "GAS_THROUGHPUT_MMCFD": 69,
+    "INSTALL_DATE": 6701,
+    "LATITUDE": 12156,
+    "LIQ_CAPACITY_BPD": 165,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 12156,
+    "NUM_COMPR_UNITS": 1770,
+    "NUM_STORAGE_TANKS": 0,
+    "OGIM_ID": 12156,
+    "OGIM_STATUS": 9303,
+    "ON_OFFSHORE": 12156,
+    "OPERATOR": 11968,
+    "REGION": 12156,
+    "SITE_HP": 3582,
+    "SRC_DATE": 12156,
+    "SRC_REF_ID": 12156,
+    "STATE_PROV": 12149,
+    "UPDATE_FREQUENCY_SCORE": 12156
+   },
    "geometry_types": [
     "Point"
    ],
@@ -927,7 +1002,139 @@
      "VENEZUELA",
      17
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "NATURAL GAS",
+      309
+     ],
+     [
+      "GAS",
+      17
+     ],
+     [
+      "SOUR NATURAL GAS",
+      5
+     ],
+     [
+      "FUEL GAS",
+      3
+     ],
+     [
+      "CO2 DENSE PHASE",
+      2
+     ],
+     [
+      "HVP PRODUCTS",
+      2
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "COMPRESSOR STATION",
+      7031
+     ],
+     [
+      "GATHERING COMPRESSOR STATION",
+      2220
+     ],
+     [
+      "BOOSTER PUMPING STATION, NATURAL GAS TRANSPORTATION",
+      1840
+     ],
+     [
+      "GAS COMPRESSION FACILITY",
+      448
+     ],
+     [
+      "TRANSMISSION COMPRESSOR STATION",
+      179
+     ],
+     [
+      "GAS COMPRESSION PLANT",
+      89
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      5311
+     ],
+     [
+      "INACTIVE",
+      1918
+     ],
+     [
+      "ABANDONED",
+      1824
+     ],
+     [
+      "OTHER",
+      182
+     ],
+     [
+      "PERMITTING",
+      62
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      6
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED",
+      1738
+     ],
+     [
+      "CENOVUS ENERGY INC.",
+      711
+     ],
+     [
+      "DCP MIDSTREAM LP",
+      284
+     ],
+     [
+      "EMBER RESOURCES INC.",
+      234
+     ],
+     [
+      "TORXEN ENERGY LTD.",
+      230
+     ],
+     [
+      "PARAMOUNT RESOURCES LTD.",
+      197
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      6584
+     ],
+     [
+      "OKLAHOMA",
+      1275
+     ],
+     [
+      "TEXAS",
+      561
+     ],
+     [
+      "SASKATCHEWAN",
+      448
+     ],
+     [
+      "BRITISH COLUMBIA",
+      447
+     ],
+     [
+      "LOUISIANA",
+      429
+     ]
+    ]
+   }
   },
   "data-catalog": {
    "columns": [
@@ -1446,6 +1653,30 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 98047,
+    "ATTRIBUTE_SCORE": 98047,
+    "CATEGORY": 98047,
+    "COMMODITY": 123,
+    "COUNTRY": 98047,
+    "DATA_SOURCE_SCORE": 98047,
+    "FAC_ID": 17411,
+    "FAC_NAME": 76146,
+    "FAC_STATUS": 826,
+    "FAC_TYPE": 97994,
+    "INSTALL_DATE": 16874,
+    "LATITUDE": 98047,
+    "LONGITUDE": 98047,
+    "OGIM_ID": 98047,
+    "OGIM_STATUS": 826,
+    "ON_OFFSHORE": 98047,
+    "OPERATOR": 94509,
+    "REGION": 98047,
+    "SRC_DATE": 98047,
+    "SRC_REF_ID": 98047,
+    "STATE_PROV": 97967,
+    "UPDATE_FREQUENCY_SCORE": 98047
+   },
    "geometry_types": [
     "Point"
    ],
@@ -1683,7 +1914,127 @@
      "MEXICO",
      233
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "SOUR NATURAL GAS",
+      107
+     ],
+     [
+      "NATURAL GAS",
+      9
+     ],
+     [
+      "OIL-WELL EFFLUENT",
+      7
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "VALVE",
+      73294
+     ],
+     [
+      "CRUDE OIL COLLECTOR",
+      7486
+     ],
+     [
+      "RISER",
+      7081
+     ],
+     [
+      "PETROLEUM TANK",
+      2348
+     ],
+     [
+      "PURGE VALVE",
+      1403
+     ],
+     [
+      "SCRAPPER",
+      1334
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      510
+     ],
+     [
+      "ABANDONED",
+      190
+     ],
+     [
+      "INACTIVE",
+      111
+     ],
+     [
+      "PERMITTING",
+      13
+     ],
+     [
+      "OTHER",
+      1
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "SINOPEC ARGENTINA EXPLORATION AND PRODUCTION, INC.",
+      30360
+     ],
+     [
+      "CGC ENERGIA SAU",
+      30355
+     ],
+     [
+      "YPF S.A.",
+      11489
+     ],
+     [
+      "FORTISBC ENERGY INC.",
+      3284
+     ],
+     [
+      "TOURMALINE OIL CORP.",
+      2075
+     ],
+     [
+      "ARC RESOURCES LTD.",
+      1739
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "SANTA CRUZ",
+      61638
+     ],
+     [
+      "BRITISH COLUMBIA",
+      16874
+     ],
+     [
+      "MENDOZA",
+      6796
+     ],
+     [
+      "CHUBUT",
+      3927
+     ],
+     [
+      "NEUQU\u00c9N",
+      3176
+     ],
+     [
+      "ONTARIO",
+      2348
+     ]
+    ]
+   }
   },
   "fields": {
    "bbox": [
@@ -1838,6 +2189,20 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AREA_KM2": 17742,
+    "CATEGORY": 17742,
+    "COUNTRY": 17742,
+    "NAME": 16467,
+    "OGIM_ID": 17742,
+    "ON_OFFSHORE": 17742,
+    "OPERATOR": 2919,
+    "REGION": 17742,
+    "RESERVOIR_TYPE": 8813,
+    "SRC_DATE": 17742,
+    "SRC_REF_ID": 17742,
+    "STATE_PROV": 9977
+   },
    "geometry_types": [
     "MultiPolygon",
     "MultiPolygon Z"
@@ -2133,7 +2498,87 @@
      "NORWAY",
      131
     ]
-   ]
+   ],
+   "top_values": {
+    "OPERATOR": [
+     [
+      "SONATRACH",
+      288
+     ],
+     [
+      "NEDERLANDSE AARDOLIE MAATSCHAPPIJ B.V.",
+      181
+     ],
+     [
+      "KHALDA PETROLEUM CO",
+      130
+     ],
+     [
+      "ARABIAN GULF OIL CO",
+      124
+     ],
+     [
+      "WAHA OIL CO",
+      81
+     ],
+     [
+      "HARBOUR ENERGY PLC",
+      66
+     ]
+    ],
+    "RESERVOIR_TYPE": [
+     [
+      "OIL",
+      2486
+     ],
+     [
+      "GAS",
+      1648
+     ],
+     [
+      "OIL FIELD",
+      1060
+     ],
+     [
+      "OIL FIELDS",
+      878
+     ],
+     [
+      "GAS FIELDS",
+      560
+     ],
+     [
+      "RESERVES FIELDS",
+      477
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "COLORADO",
+      1222
+     ],
+     [
+      "WYOMING",
+      1138
+     ],
+     [
+      "KENTUCKY",
+      806
+     ],
+     [
+      "SASKATCHEWAN",
+      769
+     ],
+     [
+      "OHIO",
+      712
+     ],
+     [
+      "PENNSYLVANIA",
+      587
+     ]
+    ]
+   }
   },
   "flaring-detections": {
    "bbox": [
@@ -2294,6 +2739,38 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "CATEGORY": 27364,
+    "COUNTRY": 27364,
+    "FAC_ID": 27364,
+    "FAC_NAME": 24726,
+    "FAC_STATUS": 0,
+    "FAC_TYPE": 24873,
+    "LATITUDE": 27364,
+    "LONGITUDE": 27364,
+    "MMCF_2012": 27364,
+    "MMCF_2013": 27364,
+    "MMCF_2014": 27364,
+    "MMCF_2015": 27364,
+    "MMCF_2016": 27364,
+    "MMCF_2017": 27364,
+    "MMCF_2018": 27364,
+    "MMCF_2019": 27364,
+    "MMCF_2020": 27364,
+    "MMCF_2021": 27364,
+    "MMCF_2022": 27364,
+    "MMCF_2023": 27364,
+    "MMCF_2024": 27364,
+    "MMCF_2025": 27364,
+    "OGIM_ID": 27364,
+    "OGIM_STATUS": 0,
+    "ON_OFFSHORE": 27364,
+    "OPERATOR": 24873,
+    "REGION": 27364,
+    "SRC_DATE": 27364,
+    "SRC_REF_ID": 27364,
+    "STATE_PROV": 0
+   },
    "geometry_types": [
     "Point"
    ],
@@ -2459,7 +2936,51 @@
      "OMAN",
      256
     ]
-   ]
+   ],
+   "top_values": {
+    "FAC_TYPE": [
+     [
+      "OIL",
+      18934
+     ],
+     [
+      "GAS",
+      5793
+     ],
+     [
+      "LNG",
+      146
+     ]
+    ],
+    "OGIM_STATUS": [],
+    "OPERATOR": [
+     [
+      "PetroChina",
+      1158
+     ],
+     [
+      "CONOCOPHILLIPS",
+      819
+     ],
+     [
+      "EOG",
+      639
+     ],
+     [
+      "DEVON",
+      622
+     ],
+     [
+      "CHORD ENERGY",
+      548
+     ],
+     [
+      "EXXON",
+      519
+     ]
+    ],
+    "STATE_PROV": []
+   }
   },
   "gathering-processing": {
    "bbox": [
@@ -2842,6 +3363,37 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 10396,
+    "ATTRIBUTE_SCORE": 10396,
+    "CATEGORY": 10396,
+    "COMMODITY": 105,
+    "COUNTRY": 10396,
+    "DATA_SOURCE_SCORE": 10396,
+    "FAC_ID": 8463,
+    "FAC_NAME": 10074,
+    "FAC_STATUS": 8383,
+    "FAC_TYPE": 9762,
+    "GAS_CAPACITY_MMCFD": 617,
+    "GAS_THROUGHPUT_MMCFD": 3896,
+    "INSTALL_DATE": 8081,
+    "LATITUDE": 10396,
+    "LIQ_CAPACITY_BPD": 74,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 10396,
+    "NUM_COMPR_UNITS": 0,
+    "NUM_STORAGE_TANKS": 0,
+    "OGIM_ID": 10396,
+    "OGIM_STATUS": 8383,
+    "ON_OFFSHORE": 10396,
+    "OPERATOR": 9546,
+    "REGION": 10396,
+    "SITE_HP": 0,
+    "SRC_DATE": 10396,
+    "SRC_REF_ID": 10396,
+    "STATE_PROV": 10371,
+    "UPDATE_FREQUENCY_SCORE": 10396
+   },
    "geometry_types": [
     "Point"
    ],
@@ -3244,7 +3796,127 @@
      "OMAN",
      9
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "GAS",
+      86
+     ],
+     [
+      "OIL",
+      17
+     ],
+     [
+      "OIL/GAS",
+      2
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "GAS GATHERING SYSTEM",
+      6425
+     ],
+     [
+      "GAS PLANT SWEET",
+      821
+     ],
+     [
+      "GATHERING STATION",
+      278
+     ],
+     [
+      "GAS PROCESSING PLANT",
+      247
+     ],
+     [
+      "OIL TREATMENT PLANT",
+      247
+     ],
+     [
+      "GAS PLANT",
+      235
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      4360
+     ],
+     [
+      "OPERATIONAL",
+      3309
+     ],
+     [
+      "ABANDONED",
+      597
+     ],
+     [
+      "OTHER",
+      108
+     ],
+     [
+      "PERMITTING",
+      8
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED",
+      1321
+     ],
+     [
+      "CENOVUS ENERGY INC.",
+      435
+     ],
+     [
+      "TOURMALINE OIL CORP.",
+      370
+     ],
+     [
+      "YPF S.A.",
+      311
+     ],
+     [
+      "OVINTIV CANADA ULC",
+      226
+     ],
+     [
+      "EMBER RESOURCES INC.",
+      214
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      7944
+     ],
+     [
+      "NEUQU\u00c9N",
+      293
+     ],
+     [
+      "TEXAS",
+      176
+     ],
+     [
+      "TAMAULIPAS",
+      168
+     ],
+     [
+      "ONTARIO",
+      160
+     ],
+     [
+      "SANTA CRUZ",
+      147
+     ]
+    ]
+   }
   },
   "injection-disposal": {
    "bbox": [
@@ -3405,6 +4077,35 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 14207,
+    "ATTRIBUTE_SCORE": 14207,
+    "CATEGORY": 14207,
+    "COMMODITY": 0,
+    "COUNTRY": 14207,
+    "DATA_SOURCE_SCORE": 14207,
+    "FAC_ID": 10131,
+    "FAC_NAME": 13370,
+    "FAC_STATUS": 10131,
+    "FAC_TYPE": 14200,
+    "GAS_CAPACITY_MMCFD": 4763,
+    "GAS_THROUGHPUT_MMCFD": 432,
+    "INSTALL_DATE": 4471,
+    "LATITUDE": 14207,
+    "LIQ_CAPACITY_BPD": 2174,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 14207,
+    "NUM_STORAGE_TANKS": 0,
+    "OGIM_ID": 14207,
+    "OGIM_STATUS": 10131,
+    "ON_OFFSHORE": 14207,
+    "OPERATOR": 14162,
+    "REGION": 14207,
+    "SRC_DATE": 14207,
+    "SRC_REF_ID": 14207,
+    "STATE_PROV": 14207,
+    "UPDATE_FREQUENCY_SCORE": 14207
+   },
    "geometry_types": [
     "Point"
    ],
@@ -3615,7 +4316,114 @@
      "SAUDI ARABIA",
      7
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [],
+    "FAC_TYPE": [
+     [
+      "SATELLITE WATER INJECTOR",
+      3139
+     ],
+     [
+      "WATER INJECTION/DISPOSAL FACILITY",
+      2641
+     ],
+     [
+      "INJECTION/PRODUCTION SATELLITE",
+      2291
+     ],
+     [
+      "ENHANCED RECOVERY SCHEME",
+      2114
+     ],
+     [
+      "DISPOSAL",
+      1730
+     ],
+     [
+      "FRESH WATER INJECTION PLANT",
+      344
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      6790
+     ],
+     [
+      "INACTIVE",
+      2607
+     ],
+     [
+      "ABANDONED",
+      391
+     ],
+     [
+      "PERMITTING",
+      204
+     ],
+     [
+      "OTHER",
+      138
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "YPF S.A.",
+      2477
+     ],
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED",
+      944
+     ],
+     [
+      "WHITECAP RESOURCES INC.",
+      797
+     ],
+     [
+      "SATURN OIL & GAS INC.",
+      676
+     ],
+     [
+      "VEREN INC.",
+      646
+     ],
+     [
+      "CENOVUS ENERGY INC.",
+      580
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "SASKATCHEWAN",
+      5109
+     ],
+     [
+      "ALBERTA",
+      4303
+     ],
+     [
+      "SANTA CRUZ",
+      1179
+     ],
+     [
+      "CHUBUT",
+      1156
+     ],
+     [
+      "NEUQU\u00c9N",
+      877
+     ],
+     [
+      "MENDOZA",
+      508
+     ]
+    ]
+   }
   },
   "license-blocks": {
    "bbox": [
@@ -3758,6 +4566,20 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AREA_KM2": 2833,
+    "CATEGORY": 2833,
+    "COUNTRY": 2833,
+    "NAME": 2830,
+    "OGIM_ID": 2833,
+    "ON_OFFSHORE": 2833,
+    "OPERATOR": 175,
+    "REGION": 2833,
+    "RESERVOIR_TYPE": 37,
+    "SRC_DATE": 2833,
+    "SRC_REF_ID": 2833,
+    "STATE_PROV": 1854
+   },
    "geometry_types": [
     "MultiPolygon",
     "MultiPolygon Z"
@@ -3980,7 +4802,79 @@
      "AUSTRALIA, INDONESIA",
      9
     ]
-   ]
+   ],
+   "top_values": {
+    "OPERATOR": [
+     [
+      "YPFB CORPORACION",
+      89
+     ],
+     [
+      "INEOS E&P A/S",
+      11
+     ],
+     [
+      "EQUINOR CANADA LTD.",
+      7
+     ],
+     [
+      "EXXONMOBIL CANADA LTD.",
+      7
+     ],
+     [
+      "TOTAL E&P DANMARK A/S",
+      7
+     ],
+     [
+      "CENOVUS ENERGY INC.",
+      6
+     ]
+    ],
+    "RESERVOIR_TYPE": [
+     [
+      "CONDENSATE, GAS, LPG, OIL, PETROLEUM",
+      16
+     ],
+     [
+      "CONVENTIONAL PETROLEUM (EXCLUDING COAL SEAM GAS AND GAS HYDRATES)",
+      8
+     ],
+     [
+      "CONDENSATE, GAS, OIL",
+      2
+     ],
+     [
+      "PETROLEUM",
+      2
+     ],
+     [
+      "COAL SEAM GAS, CONDENSATE, GAS, LPG, OIL, PETROLEUM",
+      1
+     ],
+     [
+      "CONDENSATE, GAS",
+      1
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "BARENTS SEA",
+      947
+     ],
+     [
+      "NORWEGIAN SEA",
+      596
+     ],
+     [
+      "NORTH SEA",
+      284
+     ],
+     [
+      "NEWFOUNDLAND AND LABRADOR",
+      27
+     ]
+    ]
+   }
   },
   "lng-facilities": {
    "bbox": [
@@ -4139,6 +5033,35 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 547,
+    "ATTRIBUTE_SCORE": 547,
+    "CATEGORY": 547,
+    "COMMODITY": 0,
+    "COUNTRY": 547,
+    "DATA_SOURCE_SCORE": 547,
+    "FAC_ID": 547,
+    "FAC_NAME": 547,
+    "FAC_STATUS": 547,
+    "FAC_TYPE": 547,
+    "GAS_CAPACITY_MMCFD": 542,
+    "GAS_THROUGHPUT_MMCFD": 0,
+    "INSTALL_DATE": 492,
+    "LATITUDE": 547,
+    "LIQ_CAPACITY_BPD": 0,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 547,
+    "NUM_STORAGE_TANKS": 0,
+    "OGIM_ID": 547,
+    "OGIM_STATUS": 547,
+    "ON_OFFSHORE": 547,
+    "OPERATOR": 547,
+    "REGION": 547,
+    "SRC_DATE": 547,
+    "SRC_REF_ID": 547,
+    "STATE_PROV": 512,
+    "UPDATE_FREQUENCY_SCORE": 547
+   },
    "geometry_types": [
     "Point"
    ],
@@ -4318,7 +5241,90 @@
      "NORWAY",
      8
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [],
+    "FAC_TYPE": [
+     [
+      "IMPORT",
+      309
+     ],
+     [
+      "EXPORT",
+      238
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      380
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      112
+     ],
+     [
+      "INACTIVE",
+      31
+     ],
+     [
+      "ABANDONED",
+      24
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "SONATRACH [100.00%]",
+      21
+     ],
+     [
+      "VENTURE GLOBAL CALCASIEU PASS [100.00%]",
+      18
+     ],
+     [
+      "SOUTHERN LNG COMPANY LLC [100.00%]",
+      11
+     ],
+     [
+      "NEW FORTRESS ENERGY [100.00%]",
+      9
+     ],
+     [
+      "GOVERNMENT OF INDONESIA [100.00%]",
+      8
+     ],
+     [
+      "CORPUS CHRISTI LIQUEFACTION STAGE III, LLC [100.00%]",
+      7
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "LOUISIANA",
+      32
+     ],
+     [
+      "TEXAS",
+      24
+     ],
+     [
+      "AL KHAWR",
+      20
+     ],
+     [
+      "JIANGSU",
+      15
+     ],
+     [
+      "WESTERN AUSTRALIA",
+      15
+     ],
+     [
+      "GUANGDONG",
+      14
+     ]
+    ]
+   }
   },
   "ml-well-pads": {
    "bbox": [
@@ -4401,6 +5407,18 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "BBOX_SCORE_GOOGLE": 8992,
+    "CATEGORY": 8992,
+    "COUNTRY": 8992,
+    "LATITUDE": 8992,
+    "LONGITUDE": 8992,
+    "OGIM_ID": 8992,
+    "REGION": 8992,
+    "SRC_REF_ID": 8992,
+    "STATE_PROV": 0,
+    "VERIFIED_ML_GOOGLE": 8992
+   },
    "geometry_types": [
     "Polygon"
    ],
@@ -4475,7 +5493,10 @@
      "TUNISIA",
      308
     ]
-   ]
+   ],
+   "top_values": {
+    "STATE_PROV": []
+   }
   },
   "offshore-platforms": {
    "bbox": [
@@ -4642,6 +5663,30 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 3903,
+    "ATTRIBUTE_SCORE": 3903,
+    "CATEGORY": 3903,
+    "COMMODITY": 1050,
+    "COUNTRY": 3903,
+    "DATA_SOURCE_SCORE": 3903,
+    "FAC_ID": 1631,
+    "FAC_NAME": 3274,
+    "FAC_STATUS": 1894,
+    "FAC_TYPE": 3480,
+    "INSTALL_DATE": 1669,
+    "LATITUDE": 3903,
+    "LONGITUDE": 3903,
+    "OGIM_ID": 3903,
+    "OGIM_STATUS": 1894,
+    "ON_OFFSHORE": 3903,
+    "OPERATOR": 2227,
+    "REGION": 3903,
+    "SRC_DATE": 3903,
+    "SRC_REF_ID": 3903,
+    "STATE_PROV": 1467,
+    "UPDATE_FREQUENCY_SCORE": 3903
+   },
    "geometry_types": [
     "Point"
    ],
@@ -4918,7 +5963,135 @@
      "CAMEROON",
      44
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "OIL, GAS",
+      431
+     ],
+     [
+      "OIL, GAS, CONDENSATE",
+      265
+     ],
+     [
+      "GAS",
+      178
+     ],
+     [
+      "GAS, CONDENSATE",
+      100
+     ],
+     [
+      "OIL",
+      73
+     ],
+     [
+      "CONDENSATE",
+      3
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "FIXED LEG PLATFORM",
+      1079
+     ],
+     [
+      "WELLHEAD PLATFORM",
+      758
+     ],
+     [
+      "CAISSON",
+      280
+     ],
+     [
+      "CENTRAL PROCESSING FACILITY",
+      215
+     ],
+     [
+      "PRODUCTION PLATFORM",
+      178
+     ],
+     [
+      "OFFSHORE PLATFORMS",
+      150
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      1312
+     ],
+     [
+      "INACTIVE",
+      524
+     ],
+     [
+      "PERMITTING",
+      43
+     ],
+     [
+      "ABANDONED",
+      14
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      1
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "ARRAY PETROLEUM, LLC",
+      160
+     ],
+     [
+      "ARENA OFFSHORE, LP",
+      125
+     ],
+     [
+      "ENI",
+      119
+     ],
+     [
+      "APACHE CORPORATION",
+      118
+     ],
+     [
+      "W & T OFFSHORE, INC.",
+      114
+     ],
+     [
+      "MPN",
+      108
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "GULF OF MEXICO",
+      1419
+     ],
+     [
+      "DELTA",
+      21
+     ],
+     [
+      "EDO",
+      11
+     ],
+     [
+      "BAYELSA",
+      9
+     ],
+     [
+      "RIVERS",
+      3
+     ],
+     [
+      "BAKI",
+      2
+     ]
+    ]
+   }
   },
   "petroleum-terminals": {
    "bbox": [
@@ -5527,6 +6700,35 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 3661,
+    "ATTRIBUTE_SCORE": 3661,
+    "CATEGORY": 3661,
+    "COMMODITY": 2450,
+    "COUNTRY": 3661,
+    "DATA_SOURCE_SCORE": 3661,
+    "FAC_ID": 3146,
+    "FAC_NAME": 3284,
+    "FAC_STATUS": 3147,
+    "FAC_TYPE": 3135,
+    "GAS_CAPACITY_MMCFD": 82,
+    "GAS_THROUGHPUT_MMCFD": 3,
+    "INSTALL_DATE": 437,
+    "LATITUDE": 3661,
+    "LIQ_CAPACITY_BPD": 2173,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 3661,
+    "NUM_STORAGE_TANKS": 102,
+    "OGIM_ID": 3661,
+    "OGIM_STATUS": 3147,
+    "ON_OFFSHORE": 3661,
+    "OPERATOR": 1226,
+    "REGION": 3661,
+    "SRC_DATE": 3661,
+    "SRC_REF_ID": 3661,
+    "STATE_PROV": 3520,
+    "UPDATE_FREQUENCY_SCORE": 3661
+   },
    "geometry_types": [
     "Point"
    ],
@@ -5872,7 +7074,135 @@
      "ITALY",
      15
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "REFINED",
+      763
+     ],
+     [
+      "REFINED, CHEMICALS",
+      388
+     ],
+     [
+      "CRUDE",
+      189
+     ],
+     [
+      "CRUDE OIL",
+      172
+     ],
+     [
+      "REFINED, BIOFUEL",
+      148
+     ],
+     [
+      "ASPHALT",
+      141
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "BULK TERMINAL",
+      866
+     ],
+     [
+      "MARINE TERMINAL",
+      566
+     ],
+     [
+      "TANK FARM/OIL LOADING AND UNLOADING TERMINAL",
+      353
+     ],
+     [
+      "TANK FARM",
+      200
+     ],
+     [
+      "REFINERY TERMINAL",
+      146
+     ],
+     [
+      "AIRPORT TERMINAL",
+      122
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      2851
+     ],
+     [
+      "INACTIVE",
+      212
+     ],
+     [
+      "ABANDONED",
+      53
+     ],
+     [
+      "OTHER",
+      27
+     ],
+     [
+      "PERMITTING",
+      4
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "CENOVUS ENERGY INC.",
+      67
+     ],
+     [
+      "GIBSON ENERGY INC.",
+      63
+     ],
+     [
+      "PLAINS MIDSTREAM CANADA ULC",
+      57
+     ],
+     [
+      "SECURE ENERGY SERVICES INC.",
+      53
+     ],
+     [
+      "PEMBINA PIPELINE CORPORATION",
+      49
+     ],
+     [
+      "INTER PIPELINE LTD.",
+      45
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      667
+     ],
+     [
+      "TEXAS",
+      264
+     ],
+     [
+      "CALIFORNIA",
+      137
+     ],
+     [
+      "LOUISIANA",
+      116
+     ],
+     [
+      "NEW YORK",
+      90
+     ],
+     [
+      "ILLINOIS",
+      88
+     ]
+    ]
+   }
   },
   "pipelines": {
    "bbox": [
@@ -6517,6 +7847,35 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 1858109,
+    "ATTRIBUTE_SCORE": 1858109,
+    "CATEGORY": 1858109,
+    "COMMODITY": 954084,
+    "COUNTRY": 1858109,
+    "DATA_SOURCE_SCORE": 1858109,
+    "FAC_ID": 954157,
+    "FAC_NAME": 661566,
+    "FAC_STATUS": 1689967,
+    "FAC_TYPE": 1493385,
+    "GAS_CAPACITY_MMCFD": 31,
+    "GAS_THROUGHPUT_MMCFD": 0,
+    "INSTALL_DATE": 296796,
+    "LIQ_CAPACITY_BPD": 81,
+    "LIQ_THROUGHPUT_BPD": 81,
+    "OGIM_ID": 1858109,
+    "OGIM_STATUS": 1689967,
+    "ON_OFFSHORE": 1858109,
+    "OPERATOR": 1835009,
+    "PIPE_DIAMETER_MM": 933190,
+    "PIPE_LENGTH_KM": 1858109,
+    "PIPE_MATERIAL": 1027178,
+    "REGION": 1858109,
+    "SRC_DATE": 1858109,
+    "SRC_REF_ID": 1858109,
+    "STATE_PROV": 1713820,
+    "UPDATE_FREQUENCY_SCORE": 1858109
+   },
    "geometry_types": [
     "MultiLineString",
     "MultiLineString Z"
@@ -6995,7 +8354,165 @@
      "NORWAY",
      151
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "NATURAL GAS, GATHERING",
+      334568
+     ],
+     [
+      "NATURAL GAS",
+      246353
+     ],
+     [
+      "OIL-WELL EFFLUENT",
+      76748
+     ],
+     [
+      "NATURAL GAS, TRANSMISSION",
+      57038
+     ],
+     [
+      "OIL WELL EFFLUENT",
+      46694
+     ],
+     [
+      "CRUDE OIL, GATHERING",
+      40900
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "NATURAL GAS DISTRIBUTION",
+      769919
+     ],
+     [
+      "GAS GATHERING",
+      350732
+     ],
+     [
+      "FLOWLINE",
+      92462
+     ],
+     [
+      "OIL GATHERING PIPELINE",
+      71405
+     ],
+     [
+      "GAS TRANSMISSION",
+      58421
+     ],
+     [
+      "CRUDE OIL GATHERING",
+      42962
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      1315851
+     ],
+     [
+      "ABANDONED",
+      305303
+     ],
+     [
+      "INACTIVE",
+      64427
+     ],
+     [
+      "PERMITTING",
+      2213
+     ],
+     [
+      "OTHER",
+      1785
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      388
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "ATCO",
+      222650
+     ],
+     [
+      "APEX UTILITIES INC.",
+      219520
+     ],
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED",
+      77261
+     ],
+     [
+      "ENERGY TRANSFER COMPANY",
+      53209
+     ],
+     [
+      "PAN AMERICAN ENERGY SL",
+      41898
+     ],
+     [
+      "YPF S.A.",
+      34957
+     ]
+    ],
+    "PIPE_MATERIAL": [
+     [
+      "POLYETHYLENE",
+      563291
+     ],
+     [
+      "STEEL",
+      345528
+     ],
+     [
+      "API 5L GR B",
+      32811
+     ],
+     [
+      "FIBREGLASS",
+      13029
+     ],
+     [
+      "COMPOSITE",
+      12220
+     ],
+     [
+      "CARBON STEEL",
+      12023
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      1092286
+     ],
+     [
+      "TEXAS",
+      490458
+     ],
+     [
+      "SASKATCHEWAN",
+      96736
+     ],
+     [
+      "BRITISH COLUMBIA",
+      5935
+     ],
+     [
+      "OKLAHOMA",
+      3298
+     ],
+     [
+      "LOUISIANA",
+      2746
+     ]
+    ]
+   }
   },
   "production": {
    "bbox": [
@@ -7220,6 +8737,33 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "CATEGORY": 870921,
+    "COMP_DATE": 109952,
+    "CONDENSATE_BBL": 341475,
+    "COUNTRY": 870921,
+    "DRILL_TYPE": 391749,
+    "ENTITY_TYPE": 870921,
+    "FAC_ID": 870921,
+    "FAC_NAME": 567499,
+    "FAC_STATUS": 460019,
+    "FAC_TYPE": 551611,
+    "GAS_MCF": 870921,
+    "LATITUDE": 870921,
+    "LONGITUDE": 870921,
+    "OGIM_ID": 870921,
+    "OIL_BBL": 870921,
+    "ON_OFFSHORE": 870921,
+    "OPERATOR": 870878,
+    "PROD_DAYS": 451020,
+    "PROD_YEAR": 870921,
+    "REGION": 870921,
+    "SPUD_DATE": 285950,
+    "SRC_DATE": 870921,
+    "SRC_REF_ID": 870921,
+    "STATE_PROV": 870921,
+    "WATER_BBL": 0
+   },
    "geometry_types": [
     "Point"
    ],
@@ -7487,7 +9031,109 @@
      "UNITED STATES OF AMERICA",
      870921
     ]
-   ]
+   ],
+   "top_values": {
+    "DRILL_TYPE": [
+     [
+      "VERTICAL",
+      313925
+     ],
+     [
+      "HORIZONTAL",
+      67138
+     ],
+     [
+      "DIRECTIONAL",
+      10447
+     ],
+     [
+      "DEVIATED",
+      179
+     ],
+     [
+      "OTHER HORIZONTAL",
+      60
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "GAS",
+      147364
+     ],
+     [
+      "OIL",
+      100611
+     ],
+     [
+      "OIL & GAS",
+      66987
+     ],
+     [
+      "OIL AND GAS",
+      63389
+     ],
+     [
+      "GAS PRODUCTION",
+      53809
+     ],
+     [
+      "NATURAL GAS",
+      36460
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "DIVERSIFIED PRODUCTION LLC",
+      32635
+     ],
+     [
+      "DIVERSIFIED PROD LLC",
+      21467
+     ],
+     [
+      "CHEVRON U.S.A. INC.",
+      21189
+     ],
+     [
+      "HILCORP ENERGY COMPANY",
+      21054
+     ],
+     [
+      "AERA ENERGY LLC",
+      16958
+     ],
+     [
+      "SCOUT ENERGY MANAGEMENT LLC",
+      15002
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "TEXAS",
+      233909
+     ],
+     [
+      "PENNSYLVANIA",
+      90738
+     ],
+     [
+      "CALIFORNIA",
+      80890
+     ],
+     [
+      "OHIO",
+      63463
+     ],
+     [
+      "WEST VIRGINIA",
+      62603
+     ],
+     [
+      "OKLAHOMA",
+      52841
+     ]
+    ]
+   }
   },
   "refineries": {
    "bbox": [
@@ -7628,6 +9274,33 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 692,
+    "ATTRIBUTE_SCORE": 692,
+    "CATEGORY": 692,
+    "COMMODITY": 21,
+    "COUNTRY": 692,
+    "DATA_SOURCE_SCORE": 692,
+    "FAC_ID": 211,
+    "FAC_NAME": 685,
+    "FAC_STATUS": 144,
+    "FAC_TYPE": 15,
+    "INSTALL_DATE": 12,
+    "LATITUDE": 692,
+    "LIQ_CAPACITY_BPD": 609,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 692,
+    "NUM_STORAGE_TANKS": 0,
+    "OGIM_ID": 692,
+    "OGIM_STATUS": 144,
+    "ON_OFFSHORE": 692,
+    "OPERATOR": 589,
+    "REGION": 692,
+    "SRC_DATE": 692,
+    "SRC_REF_ID": 692,
+    "STATE_PROV": 640,
+    "UPDATE_FREQUENCY_SCORE": 692
+   },
    "geometry_types": [
     "Point"
    ],
@@ -8014,7 +9687,115 @@
      "ROMANIA",
      10
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "OIL",
+      9
+     ],
+     [
+      "CRUDE OIL",
+      8
+     ],
+     [
+      "GAS",
+      3
+     ],
+     [
+      "GASOLINE, KEROSENE, DIESEL, FUEL OIL, ASPHALT",
+      1
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "REFINERY",
+      10
+     ],
+     [
+      "ASPHALT REFINERY",
+      2
+     ],
+     [
+      "LUBRICANTS AND PETROLEUM DERIVATIVES",
+      1
+     ],
+     [
+      "SHALE INDUSTRIALIZATION UNIT",
+      1
+     ],
+     [
+      "UPGRADER",
+      1
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      141
+     ],
+     [
+      "OTHER",
+      2
+     ],
+     [
+      "INACTIVE",
+      1
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "SINOPEC",
+      26
+     ],
+     [
+      "CHINA NATIONAL PETROLEUM CORP.",
+      25
+     ],
+     [
+      "EXXONMOBIL REFINING + SUPPLY CO.",
+      12
+     ],
+     [
+      "PETROLEO BRASILEIRO S/A",
+      11
+     ],
+     [
+      "PERTAMINA",
+      8
+     ],
+     [
+      "PHILLIPS 66 COMPANY",
+      8
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "TEXAS",
+      34
+     ],
+     [
+      "LOUISIANA",
+      15
+     ],
+     [
+      "CALIFORNIA",
+      14
+     ],
+     [
+      "S\u00c3O PAULO",
+      9
+     ],
+     [
+      "BUENOS AIRES",
+      8
+     ],
+     [
+      "LIAONING",
+      8
+     ]
+    ]
+   }
   },
   "stations-other": {
    "bbox": [
@@ -8363,6 +10144,30 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 8468,
+    "ATTRIBUTE_SCORE": 8468,
+    "CATEGORY": 8468,
+    "COMMODITY": 6212,
+    "COUNTRY": 8468,
+    "DATA_SOURCE_SCORE": 8468,
+    "FAC_ID": 6854,
+    "FAC_NAME": 3670,
+    "FAC_STATUS": 4933,
+    "FAC_TYPE": 8468,
+    "INSTALL_DATE": 139,
+    "LATITUDE": 8468,
+    "LONGITUDE": 8468,
+    "OGIM_ID": 8468,
+    "OGIM_STATUS": 4933,
+    "ON_OFFSHORE": 8468,
+    "OPERATOR": 8394,
+    "REGION": 8468,
+    "SRC_DATE": 8468,
+    "SRC_REF_ID": 8468,
+    "STATE_PROV": 8456,
+    "UPDATE_FREQUENCY_SCORE": 8468
+   },
    "geometry_types": [
     "Point"
    ],
@@ -8599,7 +10404,135 @@
      "VENEZUELA",
      15
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [
+     [
+      "NATURAL GAS",
+      3778
+     ],
+     [
+      "CRUDE",
+      586
+     ],
+     [
+      "REFINED PRODUCT",
+      520
+     ],
+     [
+      "CRUDE OIL",
+      455
+     ],
+     [
+      "NGL",
+      284
+     ],
+     [
+      "HVP PRODUCTS",
+      135
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "REGULATOR STATION",
+      2223
+     ],
+     [
+      "PETROLEUM, OIL, AND LUBRICANTS PUMPING STATION",
+      1623
+     ],
+     [
+      "METER STATION",
+      1483
+     ],
+     [
+      "PUMP STATION",
+      924
+     ],
+     [
+      "GAS FISCAL MEASUREMENT POINT (PIST)",
+      570
+     ],
+     [
+      "CRUDE FISCAL MEASUREMENT POINT (LACT)",
+      487
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "OPERATIONAL",
+      4767
+     ],
+     [
+      "ABANDONED",
+      86
+     ],
+     [
+      "INACTIVE",
+      58
+     ],
+     [
+      "PERMITTING",
+      20
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      2
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "NOVA GAS TRANSMISSION LTD.",
+      949
+     ],
+     [
+      "YPF S.A.",
+      416
+     ],
+     [
+      "PAN AMERICAN ENERGY (SUCURSAL ARGENTINA) LLC",
+      351
+     ],
+     [
+      "PAN AMERICAN ENERGY SL",
+      333
+     ],
+     [
+      "PEMBINA PIPELINE CORPORATION",
+      250
+     ],
+     [
+      "APEX UTILITIES INC.",
+      190
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      4785
+     ],
+     [
+      "CHUBUT",
+      558
+     ],
+     [
+      "NEUQU\u00c9N",
+      428
+     ],
+     [
+      "TEXAS",
+      407
+     ],
+     [
+      "SANTA CRUZ",
+      212
+     ],
+     [
+      "BRITISH COLUMBIA",
+      139
+     ]
+    ]
+   }
   },
   "tank-batteries": {
    "bbox": [
@@ -8760,6 +10693,35 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 132219,
+    "ATTRIBUTE_SCORE": 132219,
+    "CATEGORY": 132219,
+    "COMMODITY": 0,
+    "COUNTRY": 132219,
+    "DATA_SOURCE_SCORE": 132219,
+    "FAC_ID": 112279,
+    "FAC_NAME": 116709,
+    "FAC_STATUS": 111422,
+    "FAC_TYPE": 111516,
+    "GAS_CAPACITY_MMCFD": 2996,
+    "GAS_THROUGHPUT_MMCFD": 375,
+    "INSTALL_DATE": 115366,
+    "LATITUDE": 132219,
+    "LIQ_CAPACITY_BPD": 1347,
+    "LIQ_THROUGHPUT_BPD": 0,
+    "LONGITUDE": 132219,
+    "NUM_STORAGE_TANKS": 261,
+    "OGIM_ID": 132219,
+    "OGIM_STATUS": 111422,
+    "ON_OFFSHORE": 132219,
+    "OPERATOR": 117467,
+    "REGION": 132219,
+    "SRC_DATE": 132219,
+    "SRC_REF_ID": 132219,
+    "STATE_PROV": 131000,
+    "UPDATE_FREQUENCY_SCORE": 132219
+   },
    "geometry_types": [
     "Point"
    ],
@@ -9013,7 +10975,114 @@
      "MEXICO",
      187
     ]
-   ]
+   ],
+   "top_values": {
+    "COMMODITY": [],
+    "FAC_TYPE": [
+     [
+      "CRUDE OIL SINGLE-WELL BATTERY",
+      44044
+     ],
+     [
+      "GAS SINGLE-WELL BATTERY",
+      20746
+     ],
+     [
+      "GAS MULTIWELL GROUP BATTERY",
+      7395
+     ],
+     [
+      "CRUDE BITUMEN SINGLE-WELL BATTERY",
+      6577
+     ],
+     [
+      "CRUDE OIL MULTIWELL PRORATION BATTERY",
+      4339
+     ],
+     [
+      "GAS TEST BATTERY",
+      3349
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "INACTIVE",
+      78955
+     ],
+     [
+      "OPERATIONAL",
+      27041
+     ],
+     [
+      "ABANDONED",
+      3719
+     ],
+     [
+      "OTHER",
+      1456
+     ],
+     [
+      "PERMITTING",
+      234
+     ],
+     [
+      "UNDER CONSTRUCTION",
+      17
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED",
+      16909
+     ],
+     [
+      "CENOVUS ENERGY INC.",
+      8796
+     ],
+     [
+      "TOURMALINE OIL CORP.",
+      2945
+     ],
+     [
+      "TORXEN ENERGY LTD.",
+      2720
+     ],
+     [
+      "OBSIDIAN ENERGY LTD.",
+      2593
+     ],
+     [
+      "WHITECAP RESOURCES INC.",
+      2591
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "ALBERTA",
+      99360
+     ],
+     [
+      "SHANDONG",
+      4625
+     ],
+     [
+      "SANTA CRUZ",
+      3075
+     ],
+     [
+      "SASKATCHEWAN",
+      3044
+     ],
+     [
+      "COLORADO",
+      2562
+     ],
+     [
+      "MICHIGAN",
+      2280
+     ]
+    ]
+   }
   },
   "wells": {
    "bbox": [
@@ -9216,6 +11285,31 @@
     ]
    },
    "empty_geometries": 0,
+   "filled": {
+    "AGGREGATE_QUALITY_SCORE": 4537369,
+    "ATTRIBUTE_SCORE": 4537369,
+    "CATEGORY": 4537369,
+    "COMP_DATE": 2184505,
+    "COUNTRY": 4537369,
+    "DATA_SOURCE_SCORE": 4537369,
+    "DRILL_TYPE": 2536613,
+    "FAC_ID": 4440486,
+    "FAC_NAME": 4437362,
+    "FAC_STATUS": 3956464,
+    "FAC_TYPE": 3646975,
+    "LATITUDE": 4537369,
+    "LONGITUDE": 4537369,
+    "OGIM_ID": 4537369,
+    "OGIM_STATUS": 3951098,
+    "ON_OFFSHORE": 4537369,
+    "OPERATOR": 3877390,
+    "REGION": 4537369,
+    "SPUD_DATE": 1943688,
+    "SRC_DATE": 4537369,
+    "SRC_REF_ID": 4537369,
+    "STATE_PROV": 4508633,
+    "UPDATE_FREQUENCY_SCORE": 4537369
+   },
    "geometry_types": [
     "Point"
    ],
@@ -9939,7 +12033,139 @@
      "SAUDI ARABIA",
      2033
     ]
-   ]
+   ],
+   "top_values": {
+    "DRILL_TYPE": [
+     [
+      "VERTICAL",
+      2022154
+     ],
+     [
+      "HORIZONTAL",
+      332840
+     ],
+     [
+      "DIRECTIONAL",
+      98198
+     ],
+     [
+      "CONVENTIONAL",
+      57743
+     ],
+     [
+      "SLANT",
+      11660
+     ],
+     [
+      "DEVIATED",
+      9729
+     ]
+    ],
+    "FAC_TYPE": [
+     [
+      "OIL WELL",
+      408218
+     ],
+     [
+      "DRY HOLE",
+      406844
+     ],
+     [
+      "OIL",
+      337162
+     ],
+     [
+      "PLUGGED OIL WELL",
+      247890
+     ],
+     [
+      "OIL AND GAS",
+      244546
+     ],
+     [
+      "GAS",
+      216562
+     ]
+    ],
+    "OGIM_STATUS": [
+     [
+      "ABANDONED",
+      2213676
+     ],
+     [
+      "PRODUCING",
+      1063441
+     ],
+     [
+      "INACTIVE",
+      239178
+     ],
+     [
+      "OTHER",
+      182098
+     ],
+     [
+      "PROPOSED",
+      85479
+     ],
+     [
+      "INJECTING",
+      80306
+     ]
+    ],
+    "OPERATOR": [
+     [
+      "CANADIAN NATURAL RESOURCES LIMITED(0HE9)",
+      89936
+     ],
+     [
+      "CHEVRON U.S.A. INC.",
+      58980
+     ],
+     [
+      "AERA ENERGY LLC",
+      55972
+     ],
+     [
+      "YPF S.A.",
+      37805
+     ],
+     [
+      "DIVERSIFIED PRODUCTION LLC",
+      35989
+     ],
+     [
+      "CENOVUS ENERGY INC.(A5D4)",
+      32808
+     ]
+    ],
+    "STATE_PROV": [
+     [
+      "TEXAS",
+      970144
+     ],
+     [
+      "ALBERTA",
+      478663
+     ],
+     [
+      "OKLAHOMA",
+      403968
+     ],
+     [
+      "KANSAS",
+      403635
+     ],
+     [
+      "OHIO",
+      236057
+     ],
+     [
+      "CALIFORNIA",
+      230673
+     ]
+    ]
+   }
   }
  },
  "record_id": 24505991,

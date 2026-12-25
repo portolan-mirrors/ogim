@@ -69,6 +69,24 @@ expect(expr[0] == "to-number" and expr[1][0] == "slice" and expr[1][2:] == [0, 4
 expect("substr(SRC_DATE, 1, 4)" in ogim.STEPS["source-age"]["sql"],
        "source-age SQL must read the first four characters of SRC_DATE")
 
+import make_catalog  # noqa: E402
+
+# The temporal extent: yearly columns, then the production year (missing
+# codes skipped), then the SRC_DATE range, then the publication date.
+up_stub = {"published": "2026-11-24"}
+base = {"columns": [["OGIM_ID", "BIGINT"]], "distributions": {}, "src_date": None}
+for rep, want in [
+    ({**base, "columns": [["MMCF_2012", "DOUBLE"], ["MMCF_2025", "DOUBLE"]]},
+     ("2012-01-01T00:00:00Z", "2025-12-31T23:59:59Z")),
+    ({**base, "distributions": {"PROD_YEAR": [[2022, 5], [-999, 1], [None, 1]]}},
+     ("2022-01-01T00:00:00Z", "2022-12-31T23:59:59Z")),
+    ({**base, "distributions": {"PROD_YEAR": [[-999, 1]]}, "src_date": ["2014-01-01", "2025-02-10", 0]},
+     ("2014-01-01T00:00:00Z", "2025-02-10T23:59:59Z")),
+    (base, ("2026-11-24T00:00:00Z", "2026-11-24T23:59:59Z")),
+]:
+    got = make_catalog.data_period(rep, up_stub)
+    expect(got == want, f"data_period gave {got}, expected {want}")
+
 import build_data  # noqa: E402
 
 with tempfile.TemporaryDirectory() as tmp:

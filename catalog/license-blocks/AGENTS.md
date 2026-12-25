@@ -1,59 +1,38 @@
 # Agent guide: OGIM: oil and natural gas license blocks
 
-Data: `https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet` (2,833 rows, `table:row_count`). Geometry: MultiPolygon, MultiPolygon Z in OGC:CRS84 (longitude, latitude, degrees). Filter on the `bbox` struct column before any geometry function. For lengths and areas in metres, load spatial and run `SET geometry_always_xy = true` first, then use `ST_Length_Spheroid` or `ST_Area_Spheroid`; `ST_Distance` and `ST_Length` on these coordinates return degrees.
+Data: `https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet`. MultiPolygon, MultiPolygon Z in OGC:CRS84. `OGIM_ID` is the key (the build checks that it is unique). The [catalog guide](../AGENTS.md) has the shared recipes and the missing-value codes.
 
-Built from OGIM v3.1 ([Zenodo record 24505991](https://zenodo.org/records/24505991)).
-Column descriptions are in [collection.json](collection.json) (`table:columns`) and the
-[README](README.md#schema); the catalog-wide guide is [../AGENTS.md](../AGENTS.md).
+## What the layer holds
 
-## Recipes
+- Most common operators (`OPERATOR`, as the sources spell them): YPFB CORPORACION (89); INEOS E&P A/S (11); EQUINOR CANADA LTD. (7); EXXONMOBIL CANADA LTD. (7); TOTAL E&P DANMARK A/S (7); CENOVUS ENERGY INC. (6).
+- Most common reservoir types (`RESERVOIR_TYPE`): CONDENSATE, GAS, LPG, OIL, PETROLEUM (16); CONVENTIONAL PETROLEUM (EXCLUDING COAL SEAM GAS AND GAS HYDRATES) (8); CONDENSATE, GAS, OIL (2); PETROLEUM (2); COAL SEAM GAS, CONDENSATE, GAS, LPG, OIL, PETROLEUM (1); CONDENSATE, GAS (1).
+- Most common states or provinces (`STATE_PROV`): BARENTS SEA (947); NORWEGIAN SEA (596); NORTH SEA (284); NEWFOUNDLAND AND LABRADOR (27).
 
-DuckDB with `INSTALL httpfs; LOAD httpfs;` (and `spatial` for geometry functions).
+## Recipe
 
-Records by country:
+`AREA_KM2` by country, counting only rows that have a value (-999 is missing):
 
 ```sql
-SELECT COUNTRY, count(*) AS records
+SELECT COUNTRY,
+       count(*) AS records,
+       count(*) FILTER (WHERE AREA_KM2 > 0) AS with_value,
+       round(sum(AREA_KM2) FILTER (WHERE AREA_KM2 > 0)) AS total_km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet')
 GROUP BY COUNTRY
-ORDER BY records DESC
+ORDER BY total_km2 DESC NULLS LAST
 LIMIT 10;
 ```
 
-Records in a bounding box (west, south, east, north), reading only the row groups it needs:
+## What is filled in
 
-<!-- query: no-rows -->
-```sql
-SELECT OGIM_ID, COUNTRY
-FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet')
-WHERE bbox.xmin <= -100.5 AND bbox.xmax >= -104.5
-  AND bbox.ymin <= 33.5 AND bbox.ymax >= 30.5
-LIMIT 10;
-```
+Rows with a real value (not null and not `N/A`, -999 or a 1900 date), counted at build time. Columns not listed are filled in every row.
 
-Records with their sources' names (`SRC_REF_ID` can list several ids):
+| Column | Rows with a value | Share |
+|---|---|---|
+| `STATE_PROV` | 1,854 | 65% |
+| `NAME` | 2,830 | >99% |
+| `RESERVOIR_TYPE` | 37 | 1% |
+| `OPERATOR` | 175 | 6% |
+| `AREA_KM2` | 2,833 | 100% |
 
-```sql
-WITH r AS (
-  SELECT OGIM_ID,
-         TRY_CAST(trim(unnest(string_split(CAST(SRC_REF_ID AS VARCHAR), ','))) AS INTEGER) AS id
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet')
-)
-SELECT c.SRC_NAME, count(DISTINCT r.OGIM_ID) AS records
-FROM r LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/ogim/data-catalog/data-catalog.parquet') c ON c.SRC_ID = r.id
-GROUP BY ALL
-ORDER BY records DESC;
-```
-
-`OGIM_ID` is unique in this collection.
-<!-- claim-check: SELECT OGIM_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ogim/license-blocks/license-blocks.parquet') GROUP BY 1 HAVING count(*) > 1 -->
-
-## Traps that give silently wrong answers
-
-- Missing values are codes, not nulls: `N/A` in text, -999 in numbers, `1900-01-01` in dates (EDF's v2.7 README). Filter them before any count, sum or average: `WHERE x > 0`, `WHERE d > '1900-01-01'`, `WHERE s <> 'N/A'`.
-- Dates are text (`YYYY-MM-DD`); compare them as strings or `TRY_CAST` them.
-- `SRC_REF_ID` is text with comma-separated ids where several sources fed a record; split it before joining (recipe above).
-
-## Licence
-
-CC BY 4.0: credit "OGIM database, Environmental Defense Fund (EDF) and MethaneSAT, LLC" and cite the article in the root README.
+Related: [fields](../fields/AGENTS.md), [basins](../basins/AGENTS.md), [offshore-platforms](../offshore-platforms/AGENTS.md). They share no key with this one; match by location, `COUNTRY` or source.

@@ -151,7 +151,7 @@ LAYERS: dict[str, dict] = {
         "id": "tank-batteries", "title": "Tank batteries", "category": "TANK BATTERIES",
         "kind": "point-dense", "geometry_types": ["Point"],
         "styled": ["OGIM_STATUS"], "profile": ["OGIM_STATUS"],
-        "styles": ["status", "quality"], "default": "status",
+        "styles": ["status", "quality"], "default": "quality",
         "what": ("a system or group of storage tanks receiving oil and gas produced from one or "
                  "multiple wellheads. May be located at a well site or at a major O&G "
                  "gathering/processing facility (e.g., central gathering facility, compressor "
@@ -219,7 +219,7 @@ LAYERS: dict[str, dict] = {
         "kind": "point-small", "geometry_types": ["Point"],
         "tile_columns": ["GAS_CAPACITY_MMCFD", "GAS_THROUGHPUT_MMCFD"],
         "styled": ["OGIM_STATUS"], "profile": ["OGIM_STATUS", "FAC_TYPE"],
-        "styles": ["status", "gas-throughput", "quality"], "default": "status",
+        "styles": ["status", "gas-throughput", "quality"], "default": "gas-throughput",
         "what": ("facilities designed to \u201cgather\u201d and treat or process O&G products, for "
                  "example, to produce pipeline-quality natural gas, or remove impurities and "
                  "other entrained hydrocarbons in the oil and gas stream. Examples include "
@@ -655,6 +655,11 @@ AGENT_NOTES: dict[str, list[str]] = {
         "`SPUD_DATE` and `COMP_DATE` hold 1900-01-01 when missing, and `COMP_DATE` also holds "
         "1899-12-30 (a spreadsheet zero date). Filter both before taking a year: "
         "`WHERE SPUD_DATE > '1900-01-01'`.",
+        "Coverage of the dates varies by state: in v3.1 no Texas well has a `SPUD_DATE`, while "
+        "most have a `COMP_DATE`. Check a state's fill rate before reading a trend. "
+        "<!-- claim-check: " + PIN + " SELECT 1 FROM (SELECT count(*) FILTER (WHERE SPUD_DATE > "
+        "'1900-01-01') AS s, count(*) FILTER (WHERE COMP_DATE > '1900-01-01') AS c, count(*) AS n "
+        "FROM read_parquet('{url}') WHERE STATE_PROV = 'TEXAS') WHERE s > 0 OR 2 * c <= n -->",
     ],
     "production": [
         "In v3.1 every row is in the United States and has `PROD_YEAR` 2022. "
@@ -668,9 +673,11 @@ AGENT_NOTES: dict[str, list[str]] = {
         "goes negative.",
     ],
     "ml-well-pads": [
-        "These polygons are well pads detected by a machine-learning model on imagery, not "
-        "reported by an operator or regulator; the source is `SRC_REF_ID` 300 in the "
-        "data-catalog collection. <!-- claim-check: SELECT SRC_REF_ID FROM read_parquet('{url}') "
+        "EDF named the layer `ML_Oil_and_Natural_Gas_Well_Pads`, and every pad cites "
+        "`SRC_REF_ID` 300, which the data-catalog collection names \"THE AUTHORS "
+        "(ENVIRONMENTAL DEFENSE FUND)\": the pads are EDF's own product, not an operator's or "
+        "a regulator's. EDF has not documented the model, its input or its accuracy. "
+        "<!-- claim-check: SELECT SRC_REF_ID FROM read_parquet('{url}') "
         "WHERE SRC_REF_ID <> 300 LIMIT 1 -->",
         "There is no `SRC_DATE` in this layer. `BBOX_SCORE_GOOGLE` and `VERIFIED_ML_GOOGLE` are "
         "undocumented; read the score as a ranking within this layer.",
@@ -724,4 +731,36 @@ AGENT_NOTES: dict[str, list[str]] = {
         "`SRC_YEAR` and `SRC_MNTH` are the publication year and month of the source; "
         "`LASTVISIT` is when EDF last downloaded it.",
     ],
+}
+
+# The column a collection's own recipe totals, by collection (tools/make_catalog.py).
+MEASURE = {
+    "production": "GAS_MCF", "pipelines": "PIPE_LENGTH_KM", "compressor-stations": "SITE_HP",
+    "gathering-processing": "GAS_THROUGHPUT_MMCFD", "petroleum-terminals": "LIQ_CAPACITY_BPD",
+    "refineries": "LIQ_CAPACITY_BPD", "lng-facilities": "GAS_CAPACITY_MMCFD",
+    "flaring-detections": "MMCF_2025", "fields": "AREA_KM2", "license-blocks": "AREA_KM2",
+    "basins": "AREA_KM2",
+}
+# Collections a reader of one usually wants next. No OGIM layer carries a key
+# into another; they meet by location, country or source.
+RELATED = {
+    "wells": ["production", "ml-well-pads", "tank-batteries", "fields"],
+    "production": ["wells"],
+    "ml-well-pads": ["wells", "fields"],
+    "offshore-platforms": ["fields", "license-blocks", "pipelines"],
+    "tank-batteries": ["wells", "gathering-processing"],
+    "injection-disposal": ["wells"],
+    "equipment-components": ["gathering-processing", "compressor-stations"],
+    "flaring-detections": ["fields", "basins", "gathering-processing"],
+    "pipelines": ["compressor-stations", "stations-other", "petroleum-terminals"],
+    "compressor-stations": ["pipelines", "stations-other"],
+    "gathering-processing": ["pipelines", "tank-batteries"],
+    "stations-other": ["pipelines", "compressor-stations"],
+    "petroleum-terminals": ["refineries", "pipelines", "lng-facilities"],
+    "lng-facilities": ["petroleum-terminals", "pipelines"],
+    "refineries": ["petroleum-terminals", "pipelines"],
+    "fields": ["basins", "license-blocks", "wells"],
+    "license-blocks": ["fields", "basins", "offshore-platforms"],
+    "basins": ["fields", "license-blocks"],
+    "data-catalog": [],
 }
