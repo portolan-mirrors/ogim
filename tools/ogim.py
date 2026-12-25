@@ -355,7 +355,7 @@ COLUMNS: dict[str, str] = {
     "INSTALL_DATE": ("README (as `INSTL_DATE`): \"Date the facility or asset was installed\"."
                      + MISSING_DATE),
     "SPUD_DATE": ("README: \"Date that well was first spudded (i.e., drilling began)\"."
-                  + MISSING_DATE),
+                  + MISSING_DATE + " A few rows hold 1899 dates, copied as published."),
     "COMP_DATE": ("README: \"Date that well construction was completed\"." + MISSING_DATE
                   + " Some rows hold 1899-12-30, a spreadsheet zero date, copied as published."),
     "DRILL_TYPE": ("README: \"Drilling direction of the well.\" The README: \"\u2018Conventional\u2019 "
@@ -657,7 +657,7 @@ AGENT_NOTES: dict[str, list[str]] = {
         "gave no status, not that the well is inactive.",
         "`SPUD_DATE` and `COMP_DATE` hold 1900-01-01 when missing, and both hold some 1899 dates "
         "(`COMP_DATE` 1899-12-30, a spreadsheet zero date). Filter both before taking a year: "
-        "<!-- claim-check: /* pinned: zenodo.24505991 */ SELECT 1 FROM (SELECT count(*) FILTER "
+        "<!-- claim-check: " + PIN + " SELECT 1 FROM (SELECT count(*) FILTER "
         "(WHERE SPUD_DATE LIKE '1899%') AS s, count(*) FILTER (WHERE COMP_DATE LIKE '1899%') AS c "
         "FROM read_parquet('{url}')) WHERE s = 0 OR c = 0 --> "
         "`WHERE SPUD_DATE > '1900-01-01'`.",

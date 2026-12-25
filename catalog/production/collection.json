@@ -327,7 +327,7 @@
     {
       "name": "SPUD_DATE",
       "type": "string",
-      "description": "README: \"Date that well was first spudded (i.e., drilling began)\". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a generic date of “1900-01-01” to date/datetime attributes\"); an incomplete source date is filled with 01 (README: \"if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”\")."
+      "description": "README: \"Date that well was first spudded (i.e., drilling began)\". Text, YYYY-MM-DD. Missing dates are 1900-01-01 (README: \"a generic date of “1900-01-01” to date/datetime attributes\"); an incomplete source date is filled with 01 (README: \"if a source indicates a facility was installed in the year 2017, we record this date as “2017-01-01.”\"). A few rows hold 1899 dates, copied as published."
     },
     {
       "name": "COMP_DATE",
