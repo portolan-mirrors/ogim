@@ -137,8 +137,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 421842,
-      "file:checksum": "12202ed1b6d26df0eade35ef6d10e4c10b53776cea0ea15500b4fe6f372859bbc49f"
+      "file:size": 397458,
+      "file:checksum": "122036c265c007ce42ff582a0390d6cafa8318f60d3c8bf2fef7a999f7ae20f7267e"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
