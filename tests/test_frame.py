@@ -2,8 +2,8 @@
 """The thumbnail frame: world-width frames stay 3:2, tall ones keep their data.
 
 tools/thumbnail.py's frame() trims the height of a frame clamped to the
-world's width back to 3:2, and widens a tall frame that max_context kept
-short of 3:2, so the browser's 3:2 card never crops a collection.
+world's width back to 3:2, and always widens a tall frame to 3:2, so the
+browser's 3:2 card never crops a collection.
 
 No network, no chiitiler. Run: python3 tests/test_frame.py
 """
@@ -23,13 +23,16 @@ def aspect(b):
 
 
 failed = []
-world = thumb.frame(-180, -60, 180, 84)
+# render() clamps latitude to 60 S..78 N before it calls frame().
+world = thumb.frame(-180, -60, 180, 78)
+if world[1] > -60 or world[3] < 78:
+    failed.append(f"world frame {world} crops 60 S..78 N")
 if abs(aspect(world) - 1.5) > 1e-6:
     failed.append(f"world frame is {aspect(world):.3f}:1, not 3:2")
 if abs(world[0] + 180) > 1e-6 or abs(world[2] - 180) > 1e-6:
     failed.append(f"world frame does not span every longitude: {world}")
 
-# Great Britain: tall in Web Mercator, so max_context caps the padding.
+# Great Britain: tall in Web Mercator.
 tall_in = (-7.5, 49.9, 1.8, 60.8)
 tall = thumb.frame(*tall_in)
 if tall[1] > tall_in[1] or tall[3] < tall_in[3] or tall[0] > tall_in[0] or tall[2] < tall_in[2]:

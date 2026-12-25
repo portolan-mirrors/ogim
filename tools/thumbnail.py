@@ -63,13 +63,17 @@ def inv_my(y: float) -> float:
 
 
 def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_context=2.5):
-    """The skill's frame.py: margin, then grow the short axis toward 3:2."""
+    """The skill's frame.py: margin, then grow the short axis to 3:2 (a wide
+    frame's height growth is capped by max_context; a tall frame always
+    reaches 3:2)."""
     x0, x1, y0, y1 = mx(w), mx(e), my(s), my(n)
     dx, dy = (x1 - x0) * margin, (y1 - y0) * margin
     x0, x1, y0, y1 = x0 - dx, x1 + dx, y0 - dy, y1 + dy
     width, height = x1 - x0, y1 - y0
     if width / height < target:
-        pad = (min(height * target, width * max_context) - width) / 2
+        # No max_context cap here: a tall frame short of 3:2 would be cropped
+        # top and bottom by the browser's 3:2 card, cutting off data.
+        pad = (height * target - width) / 2
         x0, x1 = x0 - pad, x1 + pad
     elif width / height > target:
         pad = (min(width / target, height * max_context) - height) / 2
@@ -96,14 +100,6 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     if clamped and (x1 - x0) / (y1 - y0) < target:
         cy, half_h = (y0 + y1) / 2, (x1 - x0) / target / 2
         y0, y1 = cy - half_h, cy + half_h
-    # A tall bbox whose padding max_context capped is narrower than 3:2, and
-    # the browser's 3:2 card crops such an image top and bottom, cutting off
-    # data. Widen it to 3:2 instead (more context, all of the data).
-    elif (x1 - x0) / (y1 - y0) < target - 1e-9:
-        cx, half_w = (x0 + x1) / 2, (y1 - y0) * target / 2
-        x0, x1 = max(cx - half_w, -half), min(cx + half_w, half)
-        if x1 - x0 < 2 * half_w:  # pushed against the world edge: shift back inside
-            x0, x1 = (-half, -half + 2 * half_w) if x0 == -half else (half - 2 * half_w, half)
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 
